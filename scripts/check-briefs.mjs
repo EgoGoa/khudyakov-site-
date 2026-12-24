@@ -78,6 +78,13 @@ for (const id of [...BRIEF_IDS, "general"]) {
   });
   // однострочные showIf-константы (ai.ts)
   for (const m of text.matchAll(/stepId:\s*"([^"]+)"/g)) if (!ids.includes(m[1])) fail(`${id}: showIf на несуществующий шаг «${m[1]}»`);
+  // короткий бриф: каждый id существует, контакт на месте
+  const short = text.slice(0, stepsAt).match(/short:\s*\[([^\]]*)\]/);
+  if (short) {
+    const list = [...short[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    for (const s of list) if (!ids.includes(s)) fail(`${id}: short ссылается на шаг «${s}», которого нет`);
+    if (!list.includes("contact")) fail(`${id}: в short нет шага contact`);
+  }
   if (!ids.length) fail(`${id}: шаги не найдены`);
   else if (types[types.length - 1] !== "contact") fail(`${id}: последний шаг должен быть contact`);
 }

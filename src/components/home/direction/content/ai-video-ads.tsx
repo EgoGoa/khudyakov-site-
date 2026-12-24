@@ -30,7 +30,7 @@ export const aiVideoAdsContent: DirectionContent = {
     lead: (
       <>
         Ролик под рекламу без съёмочной группы, кастинга и студии. <Accent>AI-креативы
-        показывают CTR не ниже человеческих</Accent>, а стоят на порядок меньше — значит
+        показывают CTR не ниже человеческих</Accent>, а стоят меньше съёмки — значит
         тестировать можно линейку, а не одну ставку.
       </>
     ),
@@ -48,9 +48,9 @@ export const aiVideoAdsContent: DirectionContent = {
   backdrop: ACCENT,
 
   stats: [
-    { value: "0,76%", label: "CTR AI-креативов против 0,65% у обычных" },
-    { value: "×4", label: "CTR подачи от первого лица против брендового ролика" },
-    { value: "−50%", label: "цена клика на такой подаче" },
+    { value: "0,76%", label: "CTR AI-креативов против 0,65% у обычных · Taboola и Колумбийский университет" },
+    { value: "До 10", label: "вариантов в линейке под тест" },
+    { value: "0", label: "съёмочных дней" },
     { value: "5 дней", label: "до первой линейки роликов" },
   ],
   statsMedia: { photo: "/images/stock/man-laptop-dark.webp", gradient: ACCENT, intensity: "quiet", sharp: true, scrim: "full" },
@@ -288,7 +288,7 @@ export const aiVideoAdsContent: DirectionContent = {
         accent: "переделывать придётся за свой счёт",
       },
       {
-        anchor: "×10",
+        anchor: "До 10",
         title: "Экономика итерации",
         text: "Вместо одного дорогого дубля получается десяток вариантов, из которых выбирают. Стоимость повторного захода падает почти до нуля — и это меняет саму логику работы с рекламой.",
         accent: "меняет саму логику работы с рекламой",
@@ -435,12 +435,12 @@ export const aiVideoAdsContent: DirectionContent = {
           label: "до первой линейки роликов"
         },
         {
-          value: "×4",
-          label: "CTR подачи от первого лица"
+          value: "Крючки",
+          label: "разные под разные сегменты"
         },
         {
-          value: "−50%",
-          label: "цена клика на такой подаче"
+          value: "До 10",
+          label: "вариантов в линейке"
         }
       ]
     },
@@ -450,7 +450,7 @@ export const aiVideoAdsContent: DirectionContent = {
       own: {
         label: "Экономика итерации",
         value: "0,76%",
-        note: "CTR AI-креативов против 0,65%",
+        note: "CTR AI-креативов против 0,65% · Taboola",
         text: "Новый ролик стоит как правка, а не как новый съёмочный день. Поэтому креатив можно обновлять раньше, чем он выгорит.",
         accent: "раньше, чем он выгорит"
       },

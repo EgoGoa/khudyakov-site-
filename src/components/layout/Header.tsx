@@ -1,5 +1,6 @@
 "use client";
 
+import { callOrForm } from "@/lib/lead";
 import { Link } from "@/i18n/navigation";
 import CabinetWindow, { openCabinet } from "@/components/cabinet/CabinetWindow";
 import LiveBrandWord from "@/components/layout/LiveBrandWord";
@@ -222,6 +223,7 @@ export default function Header() {
         <div className="header-tools flex shrink-0 items-center gap-3 sm:gap-4">
           <a
             href="tel:+79925111812"
+            onClick={callOrForm}
             aria-label={t("call", { phone: "+7 992 511-18-12" })}
             title="+7 992 511-18-12"
             // Только значок, без номера (просьба Егора): номер остаётся в

@@ -69,6 +69,27 @@ if (typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").ma
   });
 }
 
+/** Первая глава после перехода с другой страницы (lib/nav-pace): посетитель
+ *  уже нажал и ждёт содержимое, поэтому пауз «смотрим ролик» нет, элементы
+ *  идут плотной волной. При листании глав ритм прежний. Значения читаются при
+ *  рендере главы, поэтому подмены на время перехода достаточно. */
+const FAST_BEAT = { eyebrow: 0, title: 0, intro: 0.05, content: 0.18, controls: 0.32, cta: 0.36 };
+const FAST_STAGGER = { tight: 0.07, normal: 0.1 };
+let calm: { beat: typeof BEAT; stagger: { tight: number; normal: number } } | null = null;
+
+export function setFastBeat(on: boolean) {
+  if (on === !!calm) return;
+  if (on) {
+    calm = { beat: { ...BEAT }, stagger: { ...STAGGER } };
+    Object.assign(BEAT, FAST_BEAT);
+    Object.assign(STAGGER, FAST_STAGGER);
+  } else if (calm) {
+    Object.assign(BEAT, calm.beat);
+    Object.assign(STAGGER, calm.stagger);
+    calm = null;
+  }
+}
+
 /** How long each kind of element takes to settle.
  *
  *  These are /smm's numbers, adopted for every service page. /smm used to

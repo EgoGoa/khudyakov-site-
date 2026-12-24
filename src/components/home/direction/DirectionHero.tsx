@@ -1,5 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { mobileBackgroundFocus, mobilePhotoFocus } from "./mobilePhoto";
+
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { briefHrefForRoute } from "@/features/brief/registry";
@@ -14,11 +17,13 @@ import TeamAskCard from "@/components/home/TeamAskCard";
 import { TEAM } from "@/lib/team";
 import ServiceDeepDive from "./ServiceDeepDive";
 import HeroDeepInline from "./HeroDeepInline";
+import VisiblePhoto from "./VisiblePhoto";
 import TeamPulse from "@/components/home/team-pulse/TeamPulse";
 import { findPulse } from "@/components/home/team-pulse/registry";
 import { directionDeep } from "@/components/home/ai/spotlightDirections";
 import { spotlightFor } from "@/components/home/ai/spotlightData";
 import type { DirectionContent } from "./types";
+import StatValue from "./blocks/StatValue";
 
 // Первый экран страницы направления.
 //
@@ -46,6 +51,7 @@ export default function DirectionHero({
   stats?: DirectionContent["stats"];
 }) {
   const pathname = usePathname() ?? "";
+  const mobileFocus = mobilePhotoFocus(hero.photo);
   // У подстраниц /sites и /smm графика заведена с приставкой раздела
   // («site-landing», «smm-reels»), у /content и /ai — по самому slug. Без
   // приставки шапка /sites и /smm не находила сцены и показывала старую
@@ -60,14 +66,16 @@ export default function DirectionHero({
     <section className="dir-hero relative flex min-h-[88svh] items-end pb-16 pt-32 sm:pb-24">
       <div
         className="absolute inset-x-0 -top-px -z-10 overflow-hidden"
+        data-phone-photo={mobileFocus ? (hero.visiblePhoto?.src === hero.photo ? "duplicate" : "frame") : undefined}
         style={{
           // Тот же вылет и та же альфа-маска, что у BlockMedia: низ кадра
           // становится прозрачным, и под ним проступает фон следующего
           // блока. Дальше два кадра лежат друг на друге и переливаются.
+          "--photo-focus": mobileFocus ?? mobileBackgroundFocus(hero.photo),
           bottom: "-14vh",
           maskImage: "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
           WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 82%, transparent 100%)",
-        }}
+        } as CSSProperties}
       >
         {/* Ролик работы, а если своей работы под формат нет — стоковый
             кадр. Стоковый кадр слегка размывается (4px) — обратная просьба
@@ -84,7 +92,7 @@ export default function DirectionHero({
             src={hero.photo}
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover"
+            className="direction-photo h-full w-full object-cover"
             style={{ objectPosition: hero.photoPosition ?? "center", filter: "blur(4px)", transform: "scale(1.03)" }}
           />
         ) : (
@@ -133,7 +141,7 @@ export default function DirectionHero({
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.05, ease: EASE }}
-          className="max-w-4xl [text-shadow:0_2px_28px_rgba(11,11,16,0.95)]"
+          className={`max-w-4xl [text-shadow:0_2px_28px_rgba(11,11,16,0.95)] ${hero.visiblePhoto ? "lg:flex lg:flex-col" : ""}`}
         >
           {/* Ссылка «← Раздел» и строка-метка над заголовком убраны: путь
               и возврат теперь в общих хлебных крошках под шапкой
@@ -155,6 +163,13 @@ export default function DirectionHero({
               Егор просил, чтобы подзаголовки на страницах направлений
               читались так же, как на /content, /ai, /sites и /smm. */}
           <p className={`mt-7 max-w-3xl ${HERO_LEAD}`}>{hero.lead}</p>
+          {/* На компьютере кадр стоит под окошком «Обсудить»: иначе он
+              выталкивает его с первого экрана. */}
+          {hero.visiblePhoto ? (
+            <div className="lg:order-last">
+              <VisiblePhoto photo={hero.visiblePhoto} />
+            </div>
+          ) : null}
 
           {/* «Получить смету» и Telegram раньше стояли отдельной строкой
               кнопок под лидом. Егор попросил свести оба действия в одно
@@ -220,9 +235,7 @@ export default function DirectionHero({
             <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-8">
               {stats.map((stat) => (
                 <div key={stat.label} className="relative">
-                  <div className="break-words font-display text-xl uppercase leading-none text-white sm:text-2xl">
-                    {stat.value}
-                  </div>
+                  <StatValue value={stat.value} className="[--stat:1.25rem] sm:[--stat:1.5rem]" />
                   <div className="mt-1.5 break-words font-display text-[calc(9*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white/70">
                     {stat.label}
                   </div>

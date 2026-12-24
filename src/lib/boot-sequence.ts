@@ -76,6 +76,8 @@ function tryContent() {
   if (stage >= BOOT.content || !mediaReady || !minPassed || welcomeBlocking()) return;
   observer?.disconnect();
   setStage(BOOT.content);
+  // Первый экран встал: дальше его ведут анимации (смена заголовка).
+  window.setTimeout(() => document.documentElement.removeAttribute("data-quick"), 2200);
   const next = (i: number) => {
     const step = STEPS[i];
     if (step) after(step[1], () => {
@@ -90,9 +92,11 @@ function start() {
   if (started) return;
   started = true;
   setStage(BOOT.media);
-  // Ждать нечего: страница без фонового видео или слабое устройство (там
+  // Ждать нечего: переход по сайту обычной загрузкой (data-quick, SiteShell),
+  // страница без фонового видео или слабое устройство (там
   // MediaGovernor видео не грузит вовсе, остаётся кадр-заставка).
-  if (!MEDIA_PAGES.test(window.location.pathname) || document.documentElement.hasAttribute("data-lite")) {
+  const html = document.documentElement;
+  if (!MEDIA_PAGES.test(window.location.pathname) || html.hasAttribute("data-lite") || html.hasAttribute("data-quick")) {
     mediaReady = true;
     minPassed = true;
   }

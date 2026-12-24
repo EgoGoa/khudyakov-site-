@@ -103,7 +103,7 @@ const AI_SEGMENTS_BLOCK: PageBlock = {
 const AI_TRUST_BLOCK: PageBlock = {
   id: "trust",
   label: "Почему мы",
-  description: "Продюсерский центр полного цикла — 60% заказов возвращаются.",
+  description: "Продюсерский центр полного цикла — клиенты возвращаются.",
   icon: "boomerang",
 };
 

@@ -44,7 +44,7 @@ export default function Trust({
   index = 2,
   chapter = "03",
   title = "Именно мы",
-  intro = "Продюсерский центр полного цикла: от идеи до готового ролика. Около 60% заказов — клиенты, которые возвращаются.",
+  intro = "Продюсерский центр полного цикла: от идеи до готового ролика. Клиенты возвращаются к нам снова.",
   minimal = false,
 }: {
   /** Окошко услуги внизу главы — см. ToolSpotlight. Необязательно:
@@ -164,7 +164,8 @@ export default function Trust({
             more breathing room per row is what makes the block "dышать",
             and left-aligning keeps it flush with the Telegram/Promo pair
             underneath instead of centered off from them. */}
-        <div className={`lg:max-w-[calc(540*var(--s))] xl:max-w-[calc(580*var(--s))] lg:self-start ${minimal ? "lg:order-1 lg:pt-4" : "lg:mt-8"}`}>
+        {/* На /content список занимает высоту соседнего FAQ до ряда с акцией. */}
+        <div className={`lg:max-w-[calc(540*var(--s))] xl:max-w-[calc(580*var(--s))] ${minimal ? "min-w-0 lg:order-1 lg:flex lg:flex-col lg:py-4" : "lg:mt-8 lg:self-start"}`}>
           {/* Five separate cards, one shared accent (orange, the same one
               FaqAside's own pills and "+" use right next to this) instead
               of a rainbow per card — Egor's call after the multicolour pass
@@ -173,11 +174,13 @@ export default function Trust({
               fallback scaled the same way (gap-1.5/6px -> 9px) — Egor's ask
               for more air between rows. */}
           <div
-            className={`flex flex-col [@media(max-height:760px)]:gap-[calc(9*var(--s))] ${
+            className={`flex flex-col ${
               // Глава с кнопкой услуги отдаёт ей часть межстрочного воздуха
               // этого списка: пять строк по 4px — ровно та высота, которую
               // кнопка забрала, когда её увеличили.
-              minimal ? "gap-3 sm:gap-[calc(22*var(--s))]" : footer ? "gap-[calc(13*var(--s))]" : "gap-[calc(18*var(--s))]"
+              minimal
+                ? "gap-1.5 lg:flex-1 lg:justify-between"
+                : `[@media(max-height:760px)]:gap-[calc(9*var(--s))] ${footer ? "gap-[calc(13*var(--s))]" : "gap-[calc(18*var(--s))]"}`
             }`}
           >
             {why.reasons.map((reason, i) => {
@@ -192,7 +195,7 @@ export default function Trust({
                       type="button"
                       onClick={() => setOpenReason(isOpen ? null : i)}
                       aria-expanded={isOpen}
-                      className={`flex w-full items-center text-left ${minimal ? "gap-4 py-0.5" : "gap-3 px-3.5 py-1"}`}
+                      className={`flex w-full items-center text-left ${minimal ? "min-h-[clamp(44px,7svh,60px)] gap-3 py-1.5 sm:gap-4 lg:min-h-11" : "gap-3 px-3.5 py-1"}`}
                     >
                       <span
                         className={`shrink-0 font-display ${minimal ? "min-w-8 text-[calc(15*var(--s))] leading-none sm:min-w-11 sm:text-[calc(22*var(--s))]" : "text-[calc(10*var(--s))] tracking-[0.2em]"}`}
@@ -207,7 +210,7 @@ export default function Trust({
                       >
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className={`flex-1 font-display uppercase leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(11,11,16,0.9)] ${minimal ? "text-[calc(12.5*var(--s))] sm:text-[calc(17*var(--s))]" : "text-xs"}`}>
+                      <span className={`flex-1 font-display uppercase leading-tight tracking-tight text-white [text-shadow:0_2px_16px_rgba(11,11,16,0.9)] ${minimal ? "min-w-0 text-[1rem] sm:text-[max(1rem,calc(17*var(--s)))]" : "text-xs"}`}>
                         {reason.title}
                       </span>
                       {!minimal && <span
@@ -232,7 +235,7 @@ export default function Trust({
                           transition={{ duration: 0.35, ease: REASON_EASE }}
                           className="max-w-lg overflow-hidden"
                         >
-                          <p className={`body-small pb-2.5 ${minimal ? "pl-12 pt-1.5 !text-[calc(12*var(--s))] sm:pl-[3.75rem]" : "px-3.5 pl-[3rem]"}`}>
+                          <p className={`body-small pb-2.5 ${minimal ? "pl-11 pt-1.5 !text-[max(0.9rem,calc(12*var(--s)))] sm:pl-[3.75rem]" : "px-3.5 pl-[3rem]"}`}>
                             {reason.description}
                           </p>
                         </motion.div>
@@ -294,12 +297,7 @@ export default function Trust({
           {/* /ai's own September offer. Photo swapped for a stock shot of
               an AI assistant/automation panel — closer to "AI-чат" than the
               generic service-ai.jpg (Egor's ask, applied site-wide). Priced
-              off the same real budget figure already published on this
-              page's own portfolio chapter (AiPortfolio's e-commerce
-              chat-bot case — "от 50 000 ₽"), not the page's cheapest
-              tariff — the two happen to be the same tier ("Старт") here,
-              so the number itself is unchanged: 50 000 → 40 000 ₽ at 20%
-              off. */}
+              against the matching tariff, see lib/promos.ts. */}
           {active === "ai" && (
             <PromoCard
               glow

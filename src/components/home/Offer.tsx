@@ -344,7 +344,7 @@ export default function Offer({
                     // AI feature pitched at them mid-page. Same low-friction
                     // offer (skip the form, get a fast answer), no self-promo.
                     <p className="text-sm leading-relaxed text-paper/75">
-                      Опишите задачу в двух словах — продюсер вернётся с форматом и бюджетом в течение дня.
+                      Опишите задачу в двух словах — продюсер вернётся с форматом и бюджетом в течение рабочего дня.
                     </p>
                   ) : (
                     <>

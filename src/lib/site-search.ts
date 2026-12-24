@@ -200,7 +200,6 @@ function buildIndex(): SearchEntry[] {
     { id: "brief-sites", title: "Бриф на сайт", sub: "Vibe сайты · бриф", href: "/brief/sites", icon: "brief", keys: "бриф анкета сайт тз", rank: 45 },
     { id: "brief-smm", title: "Бриф на SMM", sub: "SMM · бриф", href: "/brief/smm", icon: "brief", keys: "бриф анкета smm смм", rank: 40 },
     { id: "brief-hotel", title: "Бриф на видео для отеля", sub: "Создание контента · бриф", href: "/brief/hotel-video", icon: "brief", keys: "бриф отель гостиница видео", rank: 30 },
-    { id: "smm-cases", title: "Кейсы SMM", sub: "SMM · результаты проектов", href: "/smm/cases", icon: "gallery", keys: "кейсы примеры результаты smm смм", rank: 55 },
     { id: "smm-pricing", title: "Цены на SMM", sub: "SMM · пакеты ведения", href: "/smm/pricing", icon: "tiers", keys: "цена цены стоимость тарифы пакеты smm смм ведение", rank: 66 },
     { id: "offer", title: "Твой лендинг", sub: "Предложение", href: "/offer", icon: "gift", keys: "лендинг предложение оффер", rank: 30 },
     { id: "bonus", title: "Подарок за регистрацию", sub: "Бонус", href: "/bonus", icon: "gift", keys: "подарок бонус регистрация скидка", rank: 35 },

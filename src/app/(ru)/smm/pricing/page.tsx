@@ -45,7 +45,7 @@ export default function SmmPricingPage() {
         className="pointer-events-none fixed inset-0 z-0 h-full w-full object-cover opacity-40"
       />
       <div className="relative z-10">
-      <section className="py-16 sm:py-24">
+      <section className="mobile-crumb-entry py-16 sm:py-24">
         <Container>
           <Reveal>
             <Eyebrow label="Цены на SMM" tone="glow" />
@@ -68,7 +68,7 @@ export default function SmmPricingPage() {
             {tiers.map((tier, i) => (
               <Reveal key={tier.name} delay={i * 0.08}>
                 <div
-                  className={`tier-glow-${i} flex h-full flex-col rounded-3xl border p-6 backdrop-blur-md ${
+                  className={`smm-price-card tier-glow-${i} flex h-full flex-col rounded-3xl border p-6 backdrop-blur-md ${
                     tier.pro ? "border-glow/50 bg-glow/[0.06]" : "border-paper/15 bg-ink/45"
                   }`}
                 >
@@ -93,7 +93,7 @@ export default function SmmPricingPage() {
 
                   <ul className="flex-1 space-y-2.5">
                     {tier.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5 text-[0.7rem] leading-snug text-paper/70">
+                      <li key={feature} className="flex items-start gap-2.5 text-sm leading-snug text-paper/85 sm:text-[0.7rem]">
                         <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-glow/20 text-glow">
                           <CheckIcon />
                         </span>
@@ -104,7 +104,7 @@ export default function SmmPricingPage() {
 
                   <Link
                     href="/brief/smm"
-                    className={`mt-6 w-full rounded-[calc(14*var(--s))] px-6 py-2 text-center text-[0.7rem] font-semibold transition ${
+                    className={`mt-6 flex min-h-[44px] w-full items-center justify-center sm:min-h-0 rounded-[calc(14*var(--s))] px-6 py-2 text-center text-[0.7rem] font-semibold transition ${
                       tier.pro ? "bg-glow text-ink hover:opacity-90" : "bg-paper text-ink hover:bg-white"
                     }`}
                   >

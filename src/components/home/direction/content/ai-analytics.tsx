@@ -29,8 +29,8 @@ export const aiAnalyticsContent: CompactToolContent = {
     lead: (
       <>
         Один дашборд вместо скриншотов из десяти рекламных кабинетов, который
-        сам находит аномалии и объясняет их словами. <Accent>Один кейс —
-        месячная отчётность сократилась с 3 дней до 15 минут.</Accent>
+        сам находит аномалии и объясняет их словами. <Accent>Отчёт
+        собирается сам, без выгрузок и ручных таблиц.</Accent>
       </>
     ),
     photo: "/images/stock/platform-speed.webp",
@@ -44,7 +44,7 @@ export const aiAnalyticsContent: CompactToolContent = {
     },
   },
   stats: [
-    { value: "3 дня → 15 мин", label: "подготовка отчёта в одном кейсе" },
+    { value: "1 дашборд", label: "вместо десяти рекламных кабинетов" },
     { value: "AI", label: "сам находит аномалии в данных" },
     { value: "0", label: "ручного сведения таблиц" },
     { value: "10 дней", label: "до первого рабочего дашборда" },
@@ -354,8 +354,8 @@ export const aiAnalyticsContent: CompactToolContent = {
       memberId: "egor",
       own: {
         label: "Свести данные",
-        value: "15 мин",
-        note: "вместо трёх дней на отчёт",
+        value: "1 дашборд",
+        note: "вместо десяти рекламных кабинетов",
         text: "Директ, VK, CRM и Метрика сходятся в один дашборд. Все источники в одном месте, без вкладок и выгрузок в таблицы.",
         accent: "без вкладок и выгрузок"
       },
@@ -415,8 +415,8 @@ export const aiAnalyticsContent: CompactToolContent = {
           label: "этапа до передачи"
         },
         {
-          value: "15 мин",
-          label: "вместо трёх дней"
+          value: "График",
+          label: "отчёт приходит сам"
         },
         {
           value: "Проверка",

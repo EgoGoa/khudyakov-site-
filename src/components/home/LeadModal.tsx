@@ -6,6 +6,7 @@ import { OPEN_VIBE_EVENT } from "@/lib/voice/store";
 import CenterModal from "@/components/ui/CenterModal";
 import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
 import { DocumentIcon, MicIcon, PhoneIcon, TelegramIcon, UserIcon } from "@/components/ui/Icons";
+import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { useDictation } from "@/lib/use-dictation";
 import { useResetAfterClose } from "@/lib/use-reset-after-close";
@@ -203,7 +204,10 @@ export default function LeadModal({
   onClose,
   prefill,
   briefHref = "/brief",
+  initialScreen = "choice",
 }: {
+  /** С какого экрана открыть: выбор способа или сразу форма звонка. */
+  initialScreen?: "choice" | "call";
   open: boolean;
   onClose: () => void;
   /** Бриф направления, с которого открыли окно (Егор, 2026-10-03: одна
@@ -216,7 +220,7 @@ export default function LeadModal({
    *  defaults) for the plain "Обсудить" entry point on a work card. */
   prefill?: Record<string, string>;
 }) {
-  const [screen, setScreen] = useState<Screen>("choice");
+  const [screen, setScreen] = useState<Screen>(initialScreen);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [values, setValues] = useState<Record<string, string>>(prefill ?? {});
@@ -229,7 +233,7 @@ export default function LeadModal({
   useBodyScrollLock(open);
 
   const reset = () => {
-    setScreen("choice");
+    setScreen(initialScreen);
     setName("");
     setPhone("");
     setValues(prefill ?? {});
@@ -252,7 +256,7 @@ export default function LeadModal({
 
   const formType: "call" | "consult" | null = screen === "call" ? "call" : screen === "consult" ? "consult" : null;
   const fieldsFor = formType === "call" ? CALL_FIELDS : formType === "consult" ? CONSULT_FIELDS : null;
-  const canSend = name.trim() && phone.trim() && consent;
+  const canSend = name.trim() && validContact(phone) && consent;
 
   return (
     <CenterModal open={open} onClose={close} ariaLabel="Связаться с HUD.SERVICE" compact>
@@ -314,6 +318,9 @@ export default function LeadModal({
                 <DictateField value={name} onChange={setName} placeholder="Как к вам обращаться" />
                 <DictateField value={phone} onChange={setPhone} placeholder="Телефон или Telegram" />
               </div>
+              {phone.trim() && !validContact(phone) && (
+                <p role="status" className="text-xs text-paper/75">{CONTACT_HINT}</p>
+              )}
               {fieldsFor.map((f) => (
                 <div key={f.id}>
                   <label className="mb-1.5 block font-display text-[calc(11*var(--s))] uppercase tracking-[0.1em] text-paper/45">

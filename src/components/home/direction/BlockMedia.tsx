@@ -1,5 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
+import { mobileBackgroundFocus, mobilePhotoFocus } from "./mobilePhoto";
+
 import { useBootPreload } from "@/lib/boot-sequence";
 import { useEffect, useRef, useState } from "react";
 import { useChapterActive } from "@/components/ui/Appear";
@@ -123,6 +126,7 @@ export default function BlockMedia({ media }: { media: BlockMediaSpec }) {
     ? { opacity: base.opacity, veil: Math.min(base.veil + 0.24, 0.8) }
     : base;
   const frame = media.video ?? media.photo;
+  const mobileFocus = media.video ? undefined : mobilePhotoFocus(media.photo);
   // Чистая градиентная заливка не размывается: размывать нечего, а лишний
   // blur на полноэкранном слое стоит кадров на скролле. Если под градиентом
   // лежит кадр — размытие обычное, оно нужно кадру.
@@ -157,8 +161,10 @@ export default function BlockMedia({ media }: { media: BlockMediaSpec }) {
   return (
     <div
       className="pointer-events-none absolute inset-x-0 -z-10 overflow-hidden"
+      data-phone-photo={mobileFocus ? "frame" : undefined}
       aria-hidden="true"
       style={{
+        "--photo-focus": mobileFocus ?? mobileBackgroundFocus(media.photo),
         top: `-${OVERFLOW}`,
         bottom: `-${OVERFLOW}`,
         // Края контейнера прозрачные — здесь кадр растворяется в кадре
@@ -166,7 +172,7 @@ export default function BlockMedia({ media }: { media: BlockMediaSpec }) {
         // иначе затемнение соседа гасило бы чужую картинку.
         maskImage: `linear-gradient(to bottom, transparent 0%, #000 ${FADE}, #000 calc(100% - ${FADE}), transparent 100%)`,
         WebkitMaskImage: `linear-gradient(to bottom, transparent 0%, #000 ${FADE}, #000 calc(100% - ${FADE}), transparent 100%)`,
-      }}
+      } as CSSProperties}
     >
       {/* Блок проявляется из размытия, когда доезжает до экрана, — тот же
           приём, что у <Appear> для текста. Без этого кадр «включается»
@@ -261,7 +267,7 @@ export default function BlockMedia({ media }: { media: BlockMediaSpec }) {
             src={media.photo}
             alt=""
             loading="lazy"
-            className="block-media-drift relative h-full w-full object-cover"
+            className="direction-photo block-media-drift relative h-full w-full object-cover"
             style={{ opacity: tone.opacity, objectPosition: media.position ?? "center" }}
           />
         ) : null}

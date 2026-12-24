@@ -47,13 +47,14 @@ export const sitesLandingContent: CompactToolContent = {
     ),
     lead: (
       <>
-        Средняя конверсия лендинга — 6,6%, а лучшие 10% страниц берут{" "}
-        <Accent>11% и выше — втрое больше среднего.</Accent> Разница почти
-        всегда не в дизайне, а в скорости загрузки и длине страницы.
+        Половина лендингов конвертирует не больше 6,6% посетителей.{" "}
+        <Accent>Наша задача — верхняя половина.</Accent> Разница
+        чаще не в дизайне, а в скорости загрузки и длине страницы.
       </>
     ),
-    photo: "/images/stock/hologram-laptop.webp",
-    photoPosition: "55% 40%",
+    photo: "/images/directions/landing/hero.webp",
+    photoPosition: "70% center",
+    visiblePhoto: { src: "/images/directions/landing/hero.webp", position: "75% center" },
     teamAsk: {
       memberId: "egor",
       question: "Куда сейчас ведёт трафик?",
@@ -63,9 +64,9 @@ export const sitesLandingContent: CompactToolContent = {
     },
   },
   stats: [
-    { value: "6,6%", label: "средняя конверсия лендинга по рынку" },
-    { value: "11%+", label: "конверсия лучших 10% страниц" },
-    { value: "−7%", label: "конверсии на каждую лишнюю секунду загрузки" },
+    { value: "6,6%", label: "медианная конверсия лендинга · Unbounce, 2024" },
+    { value: "1", label: "оффер на странице, без лишних кнопок" },
+    { value: "−7%", label: "конверсии за лишнюю секунду загрузки · Aberdeen, 2008" },
     { value: "5 дней", label: "срок в нашем стартовом пакете" },
   ],
 
@@ -112,7 +113,8 @@ export const sitesLandingContent: CompactToolContent = {
   taskMedia: { photo: "/images/stock/devs-night.webp", gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "quiet", sharp: true, scrim: "full" },
 
   audience: {
-    media: { photo: "/images/stock/desk-aerial.webp", gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium", sharp: true, scrim: "left", panel: true, tone: "light" },
+    media: { gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium" },
+    visiblePhoto: { src: "/images/directions/landing/audience.webp", position: "left center" },
     eyebrow: "Кому подходит",
     align: "left",
     title: (
@@ -186,12 +188,12 @@ export const sitesLandingContent: CompactToolContent = {
       },
       {
         label: "Скорость",
-        text: "Изображения и шрифты оптимизированы под загрузку меньше секунды — именно то, что теряет до 7% конверсии за каждую лишнюю.",
+        text: "Изображения и шрифты оптимизированы под загрузку меньше секунды — каждая лишняя стоит около 7% конверсии.",
         accent: "меньше секунды",
       },
       {
         label: "Адаптивность",
-        text: "Мобильная версия — не уменьшенная десктопная: с мобильных лендинг в среднем конвертит вдвое ниже, если вёрстка не сделана под телефон отдельно.",
+        text: "Мобильная версия — не уменьшенная десктопная: если вёрстка не сделана под телефон отдельно, заявки теряются именно там.",
         accent: "не уменьшенная десктопная",
       },
       {
@@ -228,7 +230,8 @@ export const sitesLandingContent: CompactToolContent = {
   },
 
   process: {
-    media: { photo: "/images/stock/woman-coffee-desk.webp", gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium", sharp: true, scrim: "full", position: "75% 45%" },
+    media: { gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium" },
+    visiblePhoto: { src: "/images/directions/landing/process.webp", position: "right center" },
     eyebrow: "Как это делается",
     align: "sticky",
     typed: "Как оффер становится страницей",
@@ -322,14 +325,14 @@ export const sitesLandingContent: CompactToolContent = {
       own: {
         label: "Заявки с рекламы",
         value: "6,6%",
-        note: "средняя конверсия лендинга по рынку",
+        note: "медианная конверсия лендинга · Unbounce, 2024",
         text: "Трафик уже оплачен, и посадочная решает, станет ли клик заявкой. Страница доводит клик до заявки, а не теряет его на полпути.",
         accent: "доводит клик до заявки"
       },
       facts: [
         {
-          value: "11%+",
-          label: "у лучших 10% страниц"
+          value: "Скорость",
+          label: "заложена в вёрстку"
         },
         {
           value: "Деплой",
@@ -347,7 +350,7 @@ export const sitesLandingContent: CompactToolContent = {
       own: {
         label: "Скорость",
         value: "−7%",
-        note: "конверсии за каждую лишнюю секунду",
+        note: "конверсии за лишнюю секунду · Aberdeen, 2008",
         text: "Каждая лишняя секунда загрузки срезает конверсию. Поэтому структура, скорость, адаптивность и форма заявки закладываются в вёрстку, а не чинятся после запуска.",
         accent: "а не чинятся после запуска"
       },

@@ -5,6 +5,7 @@ import { isSiteFrozen } from "@/lib/welcome-freeze";
 import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { useRouter } from "@/i18n/navigation";
+import { whenRoutesReady } from "@/lib/nav-pace";
 import { sureNavigate } from "@/lib/sure-nav";
 import { useCleanPathname } from "@/lib/use-clean-pathname";
 import Container from "@/components/ui/Container";
@@ -174,9 +175,11 @@ export function NeonChevron({
 //    (public/images/bg-<ключ>-first.jpg), и лежит она под видео постоянно, а
 //    не как атрибут poster, который браузер роняет при первом кадре. Если
 //    слой видео на секунду ничего не рисует, под ним тот же кадр, а не скачок;
-//  * ролик при каждом выходе на экран встаёт в начало и играет сразу: все
-//    четыре подгружены заранее (preload auto, как только очередь дошла до
-//    блоков), так что смена направления не ждёт сети;
+//  * ролик при каждом выходе на экран встаёт в начало и играет сразу. Грузим
+//    по очереди: ролик текущего направления — когда блок подъезжает к экрану,
+//    остальные три — когда блок уже на экране и текущий играет. Смена
+//    направления по-прежнему не ждёт сети, но тот, кто до блока не дошёл,
+//    не качает 3,5 МБ при открытии страницы;
 //  * проявление и лёгкий масштаб стоят на обёртке, а не на самом <video>:
 //    Safari собирает аппаратное видео в отдельный слой и при transform/opacity
 //    прямо на нём рисует горизонтальный шов посередине блока;
@@ -184,13 +187,26 @@ export function NeonChevron({
 //    его не трогает): пока MediaGovernor был хозяином, на средних устройствах
 //    он ставил зацикленные ролики на паузу и не будил их без autoplay —
 //    блок вставал на заглушке и больше не оживал.
-function SlideVideo({ src, poster, active }: { src: string; poster: string; active: boolean }) {
+function SlideVideo({
+  src,
+  poster,
+  active,
+  load,
+  onReady,
+}: {
+  src: string;
+  poster: string;
+  active: boolean;
+  /** Очередь этого ролика дошла — можно качать. */
+  load: boolean;
+  onReady: () => void;
+}) {
   const bootPreload = useBootPreload();
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   // play() качает ролик в обход preload="none" — до блоков не запускаем.
-  const ready = bootPreload !== "none";
+  const ready = bootPreload !== "none" && load;
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -258,6 +274,7 @@ function SlideVideo({ src, poster, active }: { src: string; poster: string; acti
         loop
         playsInline
         preload={ready ? "auto" : "none"}
+        onCanPlayThrough={active ? onReady : undefined}
         aria-hidden="true"
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -282,6 +299,24 @@ export default function ServicePicker() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resyncs local preview state to the route for back/forward and header-link navigation (see comment above)
     setPreviewKey(currentKey);
   }, [currentKey]);
+  // Очередь загрузки фоновых роликов — см. SlideVideo. Оба флага только
+  // включаются: загруженное назад не выгружаем.
+  const sectionRef = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+  const [seen, setSeen] = useState(false);
+  const [activeReady, setActiveReady] = useState(false);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const nearIo = new IntersectionObserver(([e]) => e.isIntersecting && whenRoutesReady(() => setNear(true)), { rootMargin: "50% 0px" });
+    const seenIo = new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true), { threshold: 0.3 });
+    nearIo.observe(el);
+    seenIo.observe(el);
+    return () => {
+      nearIo.disconnect();
+      seenIo.disconnect();
+    };
+  }, []);
   const index = serviceOrder.indexOf(previewKey);
   const count = serviceOrder.length;
   const previewMeta = serviceMeta[previewKey];
@@ -302,13 +337,14 @@ export default function ServicePicker() {
 
   return (
     <section
+      ref={sectionRef}
       id="service-picker"
       // 60svh — cut back by 40% from the full-screen version. Filling the
       // whole viewport made the block read as stretched: the copy and the
       // controls sit in a compact stack in the middle, so the extra height
       // went entirely into empty footage above and below them rather than
       // into anything to look at.
-      className="relative flex min-h-[60svh] items-center overflow-hidden"
+      className="relative flex sm:min-h-[60svh] items-center overflow-hidden"
     >
             <div className="absolute inset-0 -z-10">
         {serviceOrder.map((key) =>
@@ -318,6 +354,8 @@ export default function ServicePicker() {
               src={serviceMeta[key].video!}
               poster={`/images/bg-${key}-first.jpg`}
               active={key === previewKey}
+              load={key === previewKey ? near : seen && activeReady}
+              onReady={() => setActiveReady(true)}
             />
           ) : (
             <img
@@ -405,7 +443,7 @@ export default function ServicePicker() {
         {/* On phones the prev/next controls join the dots in one row under the
             copy instead of floating over it. Same buttons, same order, just
             somewhere they cannot cover the heading. */}
-        <div className="mt-5 flex items-center gap-2">
+        <div className="mt-2 flex items-center gap-1 sm:mt-5 sm:gap-2">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -418,17 +456,20 @@ export default function ServicePicker() {
             </svg>
           </button>
 
-          <div className="flex gap-2">
+          <div className="flex sm:gap-2">
             {serviceOrder.map((key) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => goTo(key)}
                 aria-label={serviceMeta[key].label}
-                className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                aria-pressed={key === previewKey}
+                className="grid h-[44px] w-[36px] place-items-center sm:h-auto sm:w-auto"
+              >
+                <span aria-hidden="true" className={`block h-2.5 w-2.5 rounded-full transition-colors ${
                   key === previewKey ? "bg-glow" : "bg-paper/25 hover:bg-paper/50"
-                }`}
-              />
+                }`} />
+              </button>
             ))}
           </div>
 
@@ -447,7 +488,7 @@ export default function ServicePicker() {
 
         <Link
           href={`/${previewMeta.slug}`}
-          className="grad-border mt-6 inline-flex items-center gap-2 rounded-[calc(14*var(--s))] border px-6 py-3 text-sm font-medium text-paper transition hover:border-glow hover:bg-glow/10"
+          className="grad-border mt-2 inline-flex sm:mt-6 items-center gap-2 rounded-[calc(14*var(--s))] border px-6 py-3 text-sm font-medium text-paper transition hover:border-glow hover:bg-glow/10"
         >
           Подробнее об услуге →
         </Link>

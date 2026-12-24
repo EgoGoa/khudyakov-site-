@@ -13,7 +13,7 @@ export const PAGE_BLOCK_COPY_EN: Record<string, Copy> = {
   "/ai#pitch": { label: "AI solutions", description: "Your pain points, 10 AI services and our track record." },
   "/ai#portfolio": { label: "AI portfolio", description: "AI project cases — the first ones are in progress." },
   "/ai#segments": { label: "Who it's for", description: "4 business segments and a case for each." },
-  "/ai#trust": { label: "Why us", description: "Full-cycle production house — 60% of clients come back." },
+  "/ai#trust": { label: "Why us", description: "Full-cycle production house — clients come back." },
   "/ai#offer": { label: "What we do", description: "10 AI services: bots, content, analytics." },
   "/ai#guarantees": { label: "Terms & guarantees", description: "Rights, SLA, timelines and the team behind it." },
   "/ai#process": { label: "How rollout works", description: "Six steps, from process audit to ongoing support." },

@@ -10,6 +10,7 @@ import type { Work } from "@/lib/types";
 import TeamAskCard from "@/components/home/TeamAskCard";
 import ReelsDeck from "@/components/home/content/ReelsDeck";
 import { TEAM } from "@/lib/team";
+import { cardImage } from "@/lib/card-image";
 
 // Picks one work per direction, greedily excluding whatever an earlier
 // direction already claimed. Several works[] categories share pieces via
@@ -78,7 +79,7 @@ function DirectionCard({ direction }: { direction: ContentDirection; work?: Work
           видео-превью (Егор): кадр виден, но плотное затемнение не даёт ему
           перебить текст. */}
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-2xl">
-        <img src={DIRECTION_BG[direction.slug] ?? "/images/stock/night-lights.webp"} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
+        <img src={cardImage(DIRECTION_BG[direction.slug] ?? "/images/stock/night-lights.webp")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
         <span className="absolute inset-0 bg-[linear-gradient(100deg,rgba(11,11,16,0.9)_0%,rgba(11,11,16,0.7)_55%,rgba(11,11,16,0.45)_100%)]" />
       </span>
       <Link

@@ -11,6 +11,7 @@ import HeroWordmark from "@/components/home/HeroWordmark";
 import HeroHeadline from "@/components/home/HeroHeadline";
 import HeroReel from "@/components/home/HeroReel";
 import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { callOrForm } from "@/lib/lead";
 import { HERO_LEAD } from "@/lib/typography";
 import { BOOT, useBootStage } from "@/lib/boot-sequence";
 
@@ -200,6 +201,7 @@ export default function Hero() {
         >
           <a
             href="tel:+79925111812"
+            onClick={callOrForm}
             className="btn-neon grid h-12 w-12 place-items-center !p-0 !text-[calc(9*var(--s))] sm:flex sm:h-auto sm:w-auto sm:!px-4 sm:!py-2"
             style={{ "--btn-neon-delay": "0s" } as CSSProperties}
           >

@@ -20,6 +20,8 @@ const eslintConfig = [
   {
     ignores: [
       "_backups/**",
+      "khudyakov-site-codex/**",
+      ".next-*/**",
       ".next/**",
       "next-env.d.ts",
       // Plain Node tooling, not app code. These are CommonJS by design, so

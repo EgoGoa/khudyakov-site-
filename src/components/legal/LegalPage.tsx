@@ -6,9 +6,9 @@ export type LegalSection = { title: string; body: string[] };
 
 export default function LegalPage({ title, since, sections }: { title: string; since: string; sections: LegalSection[] }) {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="mobile-crumb-entry py-24 sm:py-32">
       <Container className="max-w-3xl">
-        <h1 className="font-display text-[1.688rem] uppercase tracking-tight text-paper sm:text-[2.025rem]">{title}</h1>
+        <h1 className="font-display text-[clamp(1.25rem,5.85vw,1.688rem)] uppercase tracking-tight text-paper sm:text-[2.025rem]">{title}</h1>
         <p className="mt-4 text-sm text-paper">{since}</p>
         <div className="mt-12 space-y-10">
           {sections.map((s) => (

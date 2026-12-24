@@ -49,6 +49,8 @@ export const advertisingContent: DirectionContent = {
     ),
     video: "/video/works/showreel-2021-hero.mp4",
     poster: "/images/works/showreel-2021-hero.jpg",
+    photo: "/images/directions/advertising/hero.webp",
+    photoPosition: "50% center",
     teamAsk: {
       memberId: "egor",
       question: "Нужен ролик под конкретный канал?",
@@ -109,10 +111,10 @@ export const advertisingContent: DirectionContent = {
       promise: "быстрый ролик, чтобы проверить идею до больших вложений",
     },
   ],
-  taskMedia: { gradient: TASK_GRADIENT, intensity: "medium" },
+  taskMedia: { photo: "/images/directions/advertising/task.webp", gradient: TASK_GRADIENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
 
   audience: {
-    media: { photo: "/images/stock/platform-speed.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
+    media: { photo: "/images/directions/advertising/audience.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
     eyebrow: "Начинаем с вашей цели",
     align: "left",
     title: (
@@ -201,10 +203,10 @@ export const advertisingContent: DirectionContent = {
   },
 
   budgetMedia:
-  { photo: "/images/stock/desk-aerial.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/advertising/budget.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   pricing: {
-    media: { photo: "/images/stock/flower-neon.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+    media: { photo: "/images/directions/advertising/pricing.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "Три пути старта",
     align: "right",
     title: (
@@ -269,9 +271,10 @@ export const advertisingContent: DirectionContent = {
 
   why: {
     media: {
-      video: "/video/works/polyana.mp4",
-      poster: "/images/works/polyana.jpg",
+      photo: "/images/directions/advertising/why.webp",
       intensity: "medium",
+      sharp: true,
+      scrim: "full",
     },
     eyebrow: "Почему мы",
     align: "center",
@@ -283,7 +286,7 @@ export const advertisingContent: DirectionContent = {
     sub: (
       <>
         Соединяем креатив и продакшн полного цикла — от идеи до адаптаций под
-        каждую площадку. <Accent>Около 60% заказов — клиенты, которые вернулись.</Accent>
+        каждую площадку. <Accent>Клиенты возвращаются к нам с новыми задачами.</Accent>
       </>
     ),
     items: [
@@ -315,7 +318,7 @@ export const advertisingContent: DirectionContent = {
   },
 
   process: {
-    media: { photo: "/images/stock/statue-torn-paper.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/directions/advertising/process.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Производство",
     align: "sticky",
     // Печатающийся элемент этой страницы — заголовок процесса, а не героя:
@@ -373,7 +376,7 @@ export const advertisingContent: DirectionContent = {
   },
 
   faq: {
-    media: { gradient: ACCENT, intensity: "medium" },
+    media: { photo: "/images/directions/advertising/faq.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "FAQ",
     align: "right",
     title: (
@@ -410,7 +413,7 @@ export const advertisingContent: DirectionContent = {
   },
 
   assetsMedia:
-  { photo: "/images/stock/wave-abstract.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/advertising/assets.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   // Те же четыре сцены окошка ToolSpotlight (slug "advertising"), развёрнутые
   // в постоянные блоки — по аналогии с /content/presentation.
@@ -454,7 +457,7 @@ export const advertisingContent: DirectionContent = {
   ],
 
   close: {
-    media: { photo: "/images/stock/night-lights.webp", intensity: "loud" },
+      media: { photo: "/images/directions/advertising/close.webp", intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "С чего начнём",
     align: "center",
     title: (

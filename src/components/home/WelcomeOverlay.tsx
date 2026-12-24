@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { MicIcon } from "@/components/ui/Icons";
 import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { OPEN_WELCOME_EVENT, useWelcomeGate } from "@/lib/welcome-gate";
-import { SOFT_NAV_KEY } from "@/lib/sure-nav";
+import { hasNavigated } from "@/lib/nav-pace";
 import { CloseIcon } from "@/components/ui/Icons";
 import { playUi } from "@/lib/sound";
 import { useDialogFocus } from "@/lib/use-dialog-focus";
@@ -275,40 +275,11 @@ export function VoiceMicButton({ onTranscript }: { onTranscript: (transcript: st
   );
 }
 
-// Сколько помнится отказ от сцены. Пять минут, а не неделя — прямое
-// требование Егора: «после каждого обновления, если прошло более 5 минут,
-// опять появлялось вводное окно с выбором категорий».
-//
-// Почему это не назойливо. Пауза здесь защищает ровно один сценарий —
-// человек закрыл сцену и ходит по сайту, перезагружая страницы и переходя
-// по ссылкам; всё это время сцена молчит. Но если он отвлёкся и вернулся
-// к вкладке позже, он уже не «в середине просмотра», и вводный выбор снова
-// уместен: сцена — главный вход в разделы, а не всплывающее объявление.
-//
-// Выбор направления и блока по-прежнему ничего не пишет: это реальный
-// переход, а не отказ. Отметку ставят только выходы «мимо» — крестик,
-// Escape, клик по подложке и «Перейти на сайт».
-const SNOOZE_MINUTES = 5;
-const SNOOZE_KEY = "hdkv_welcome_snoozed_until";
-
-// Shared with ServiceMenuOverlay, the second guided screen that follows this
-// one on every service page — both write and read the same key so
-// dismissing either is remembered for the whole guided flow, not just half
-// of it.
-export function isSnoozed(): boolean {
-  if (typeof window === "undefined") return false;
-  const until = Number(window.localStorage.getItem(SNOOZE_KEY));
-  return Number.isFinite(until) && until > Date.now();
-}
-
-export function snooze() {
-  try {
-    window.localStorage.setItem(SNOOZE_KEY, String(Date.now() + SNOOZE_MINUTES * 60_000));
-  } catch {
-    /* localStorage unavailable (private mode, quota) — the overlay just
-       reappears next visit, no worse than before this change */
-  }
-}
+// Когда окно показывать, решает скрипт в <head> (SiteShell): только при
+// открытии или обновлении сайта и не чаще раза в сутки. Не положено — на
+// <html> стоит SNOOZED_ATTR. Клик по логотипу открывает окно всегда.
+const SNOOZED_ATTR = "data-welcome-snoozed";
+const snoozed = () => document.documentElement.hasAttribute(SNOOZED_ATTR);
 
 export default function WelcomeOverlay() {
   // Заставка: пока створки стекла не пошли врозь, окна на экране нет.
@@ -328,27 +299,17 @@ export default function WelcomeOverlay() {
   // кадры, и карточки меню дёргались (Егор, 2026-10-04).
   const [menuGate, setMenuGate] = useState(true);
 
-  // Starts true on the server (and for the very first client render, to
-  // match it and avoid a hydration mismatch) so a first-time visitor still
-  // sees the overlay; the snooze check runs one effect tick later and
-  // closes it immediately, before paint is noticeable, if it's still active.
-  const [visible, setVisible] = useState(true);
+  // На сервере и при гидратации — true, иначе разметка разойдётся; если окно
+  // не положено, его прячет CSS, а эффект ниже сразу закрывает. При переходе
+  // внутри сайта (раздел открыли, например, из /works) окна нет вовсе.
+  const [visible, setVisible] = useState(() => !hasNavigated());
 
   useEffect(() => {
-    // Ссылка с ?vibe=1 сразу открывает вайб-окно (VibeRail) — стартовое окно
-    // под ним не показываем: иначе сайт «замирает» под ним, и сфера с
-    // приветствием в вайб-окне не рисуются.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time mount check, localStorage read has to happen post-hydration (see comment above on the initial useState)
-    if (new URLSearchParams(window.location.search).has("vibe")) setVisible(false);
-    // Перезагрузка по ходу перехода из шапки (sure-nav) — не новый заход.
-    try {
-      if (sessionStorage.getItem(SOFT_NAV_KEY)) {
-        sessionStorage.removeItem(SOFT_NAV_KEY);
-        setVisible(false);
-      }
-    } catch {
-      /* без хранилища — как обычно */
-    }
+    // Скрипты пришли: дальше крестик обслуживает React, а не ранний
+    // обработчик из <head> (SiteShell, EARLY_CLOSE_SNIPPET).
+    document.documentElement.setAttribute("data-welcome-ready", "");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- разовая проверка после гидратации, см. useState выше
+    if (snoozed()) setVisible(false);
   }, []);
 
   // Блокировка прокрутки снимается не в момент закрытия, а после того, как
@@ -361,7 +322,7 @@ export default function WelcomeOverlay() {
       setScrollLocked(true);
       return;
     }
-    const id = window.setTimeout(() => setScrollLocked(false), 450);
+    const id = window.setTimeout(() => setScrollLocked(false), snoozed() ? 0 : 450);
     return () => window.clearTimeout(id);
   }, [visible]);
   useBodyScrollLock(scrollLocked);
@@ -374,27 +335,19 @@ export default function WelcomeOverlay() {
 
   // Picking an actual service (a Link inside the widget) just closes this
   // overlay and lets the navigation land on that page's ServiceMenuOverlay —
-  // it must NOT snooze, or that next screen sees isSnoozed() and hides
-  // itself before it can render. selectService is what WelcomeWidget's
-  // onClose does for that case. A plain dismiss (Escape, the × button,
-  // clicking the backdrop) is a different intent: the visitor isn't
-  // choosing anything, they're leaving the flow, so it goes straight to the
-  // site and is remembered for next visit — same as the explicit "Обычная
-  // версия" / "Перейти на сайт" choice, not an intermediate guide screen.
+  // selectService is what WelcomeWidget's onClose does for that case. A plain
+  // dismiss (Escape, the × button, clicking the backdrop) goes straight to
+  // the site.
   const selectService = () => {
     setVisible(false);
   };
 
-  const close = () => {
-    snooze();
-    setVisible(false);
-  };
+  const close = () => setVisible(false);
 
   // Голосовой ассистент ушёл по сайту («открой сайты», «дальше») — сцена
   // закрывается и не всплывает снова на следующей странице.
   useEffect(() => {
     const leave = () => {
-      snooze();
       setSkippedToSite(true);
       setVisible(false);
     };
@@ -421,14 +374,14 @@ export default function WelcomeOverlay() {
   };
 
   // Окно держится в дереве, пока доигрывает уход, и только потом снимается.
-  const [present, setPresent] = useState(true);
+  const [present, setPresent] = useState(visible);
 
   // Клик по логотипу в шапке: окно открывается снова, плавно, сразу с меню.
   useEffect(() => {
     const open = () => {
       // Клик по логотипу — тот же путь, что при заходе на сайт: знак, три
       // вводных окна, затем меню (Егор, 2026-10-04).
-      document.documentElement.removeAttribute("data-welcome-snoozed");
+      document.documentElement.removeAttribute(SNOOZED_ATTR);
       setQuick(false);
       setSkipped(false);
       setSettled(false);
@@ -446,7 +399,11 @@ export default function WelcomeOverlay() {
       setPresent(true);
       return;
     }
-    const id = window.setTimeout(() => setPresent(false), 500);
+    const id = window.setTimeout(() => {
+      setPresent(false);
+      // Закрыли — до следующего открытия сайта окна больше нет.
+      document.documentElement.setAttribute(SNOOZED_ATTR, "");
+    }, 500);
     return () => window.clearTimeout(id);
   }, [visible]);
 

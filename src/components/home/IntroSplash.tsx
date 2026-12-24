@@ -53,7 +53,6 @@ const HOLD = 1.5;
 /** В режиме приложения (иконка на рабочем столе) знак стоит заметно короче:
  *  человек запускает приложение десятки раз, повторно ждать ему незачем. */
 const HOLD_APP = 0.35;
-const T_TIMES = { vanish: T_SETTLED + HOLD, reveal: 0, doneMs: 0 };
 /** Уход знака (Егор, 2026-09-26, вариант «A — мягкий» из макета): весь знак
  *  целиком летит на зрителя с разгоном — ×1.8 за 0.9с, размываясь и
  *  растворяясь, — а на его месте вспыхивает и медленно расходится мягкая
@@ -65,8 +64,6 @@ const D_ZOOM = 0.5;
 const ZOOM_TO = 1.8;
 const ZOOM_EASE = [0.45, 0, 0.55, 1] as const;
 const D_HAZE = 0.9;
-/** Сколько длится весь уход — до последней капли дымки. */
-const D_DISSOLVE = D_HAZE;
 /** Меню открывается сразу, как знак полностью растворился — не раньше:
  *  на экране не должно быть одновременно и остатков знака, и уже открытого
  *  меню (просьба Егора после проверки живьём). Дымка — тоже остаток знака,
@@ -74,13 +71,16 @@ const D_DISSOLVE = D_HAZE;
 // Меню встаёт, как только знак улетел и погас (конец рывка D_ZOOM), — пауза
 // почти нулевая (Егор, 2026-09-27); дымка доживает уже над меню.
 
-/** Стекло уходит вместе с появлением меню — меню проступает сквозь него. */
-function tuneTimes(hold: number) {
-  T_TIMES.vanish = T_SETTLED + hold;
-  T_TIMES.reveal = T_TIMES.vanish + D_ZOOM * 0.85;
-  T_TIMES.doneMs = (T_TIMES.vanish + D_DISSOLVE + 0.1) * 1000;
+/** Знак собирается CSS-анимацией (globals.css, .splash-*) и есть уже в HTML
+ *  с сервера: на медленной сети он виден с первого кадра, а не после
+ *  загрузки скриптов. Когда скрипты пришли, спрашиваем у анимации, сколько
+ *  она уже идёт, и ждём только остаток. */
+function elapsedOf(el: Element | null): number {
+  const t = el?.getAnimations?.()[0]?.currentTime;
+  return typeof t === "number" ? t / 1000 : 0;
 }
-tuneTimes(HOLD);
+/** Если знак давно собран — пауза перед уходом, с: чтобы не дёрнулся. */
+const MIN_HOLD = 0.15;
 
 /** Слово знака посимвольно. Градиент `.brand-word` идёт по всему слову
  *  сразу, а посимвольная анимация требует отдельного элемента на букву —
@@ -117,7 +117,8 @@ export default function IntroSplash({
    *  открывается сразу. */
   skip?: boolean;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const lastChar = useRef<HTMLSpanElement>(null);
   const [playing, setPlaying] = useState(true);
   const timers = useRef<number[]>([]);
   const revealed = useRef(false);
@@ -129,12 +130,11 @@ export default function IntroSplash({
   const cb = useRef({ onReveal });
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- разовая отметка монтирования
-    setMounted(true);
     const nav = navigator as Navigator & { standalone?: boolean };
-    tuneTimes(window.matchMedia("(display-mode: standalone)").matches || nav.standalone ? HOLD_APP : HOLD);
+    const hold = window.matchMedia("(display-mode: standalone)").matches || nav.standalone ? HOLD_APP : HOLD;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- разовая проверка при монтировании
       setPlaying(false);
       cb.current.onReveal();
       return;
@@ -142,13 +142,18 @@ export default function IntroSplash({
     // Ветер на появлении знака. На самом первом заходе браузер его не
     // пропустит (звук разрешается только после клика), зато слышно при
     // повторном показе заставки в той же вкладке.
-    const wind = window.setTimeout(() => sound()?.introWind(), T_DOT * 1000);
+    const elapsed = elapsedOf(lastChar.current);
+    const vanish = Math.max(T_SETTLED + hold - elapsed, MIN_HOLD);
+    const wind = window.setTimeout(() => {
+      if (elapsed < T_CHARS) sound()?.introWind();
+    }, Math.max(T_DOT - elapsed, 0) * 1000);
+    const leave = window.setTimeout(() => setLeaving(true), vanish * 1000);
     const a = window.setTimeout(() => {
       revealed.current = true;
       cb.current.onReveal();
-    }, T_TIMES.reveal * 1000);
-    const b = window.setTimeout(() => setPlaying(false), T_TIMES.doneMs);
-    timers.current = [wind, a, b];
+    }, (vanish + D_ZOOM * 0.85) * 1000);
+    const b = window.setTimeout(() => setPlaying(false), (vanish + D_HAZE + 0.2) * 1000);
+    timers.current = [wind, leave, a, b];
     return () => timers.current.forEach((t) => window.clearTimeout(t));
   }, []);
 
@@ -163,7 +168,7 @@ export default function IntroSplash({
     return () => window.clearTimeout(t);
   }, [skip]);
 
-  if (!mounted || !playing) return null;
+  if (!playing) return null;
 
   return (
     // Заставка всегда играет полностью, на любом уровне устройства: в режиме
@@ -181,7 +186,8 @@ export default function IntroSplash({
       // с ними нет.
       // Живёт внутри стеклянного стартового окна (WelcomeOverlay), а не на
       // весь экран: стекло даёт само окно, своего слоя стекла тут больше нет.
-      className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center overflow-hidden"
+      initial={false}
+      className="splash-root pointer-events-none absolute inset-0 z-[2] flex items-center justify-center overflow-hidden"
       aria-hidden="true"
     >
       <div className="relative grid place-items-center">
@@ -197,8 +203,8 @@ export default function IntroSplash({
           className="pointer-events-none absolute flex items-center gap-[0.3em] text-[clamp(1.5rem,5.6vw,3.4rem)] sm:gap-[0.35em]"
           style={{ filter: "blur(16px)" }}
           initial={{ opacity: 0, scale: 1 }}
-          animate={{ opacity: [0, 0.3, 0], scale: [1, 1.45, 2.3] }}
-          transition={{ duration: D_HAZE, times: [0, 0.29, 1], ease: ["easeOut", "easeOut"], delay: T_TIMES.vanish + 0.08 }}
+          animate={leaving ? { opacity: [0, 0.3, 0], scale: [1, 1.45, 2.3] } : { opacity: 0, scale: 1 }}
+          transition={{ duration: D_HAZE, times: [0, 0.29, 1], ease: ["easeOut", "easeOut"], delay: leaving ? 0.08 : 0 }}
           aria-hidden="true"
         >
           <span className="inline-block h-[0.2em] w-[0.2em] shrink-0 rounded-full brand-dot" />
@@ -214,8 +220,8 @@ export default function IntroSplash({
         <motion.div
           className="relative flex flex-col items-center"
           initial={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
-          animate={{ scale: ZOOM_TO, opacity: 0, filter: "blur(12px)" }}
-          transition={{ duration: D_ZOOM, ease: ZOOM_EASE, delay: T_TIMES.vanish }}
+          animate={leaving ? { scale: ZOOM_TO, opacity: 0, filter: "blur(12px)" } : { scale: 1, opacity: 1, filter: "blur(0px)" }}
+          transition={{ duration: D_ZOOM, ease: ZOOM_EASE }}
         >
         {/* Размер знака. Нижняя граница clamp рассчитана на телефон: корневой
             размер там 14.4px, поэтому 2.1rem даёт ~30px — знак остаётся
@@ -226,36 +232,18 @@ export default function IntroSplash({
           {/* Точка. Приходит первой и бьёт двумя расходящимися кольцами —
               это отсчёт, после которого начинают вставать буквы. На выходе
               тает первой же, тем же приёмом, что и буквы (см. lifespan). */}
-          <motion.span
-            className="relative inline-block h-[0.2em] w-[0.2em] shrink-0 rounded-full brand-dot"
-            initial={{ opacity: 0, scale: 0.2 }}
-            animate={{ opacity: 1, scale: 1 }}
-            // Один `ease` на четыре ключевых кадра — это была настоящая
-            // причина, по которой HOLD на глаз почти не менялся, сколько его
-            // ни увеличивай: framer-motion в этом случае гонит один и тот же
-            // изогнутый прогресс через ВСЮ шкалу времени целиком, а не по
-            // каждому отрезку своей кривой. Массив из трёх eases — по одному
-            // на отрезок (появление / плато / растворение) — держит плато
-            // ровно плоским. Отрезок растворения — не EASE: у EASE
-            // (0.22,1,0.36,1) обе Y-точки контроля равны 1, то есть кривая
-            // почти мгновенно долетает до конца и там же стоит — на входе
-            // это читается как бодрый разгон, а на 1→0 тот же профиль
-            // читается как рывок в никуда, а не таяние. easeInOut — ровная
-            // симметричная кривая, поэтому знак действительно тает, а не
-            // обрывается.
-            transition={{ duration: 0.55, delay: T_DOT, ease: EASE }}
+          <span
+            className="splash-dot relative inline-block h-[0.2em] w-[0.2em] shrink-0 rounded-full brand-dot"
+            style={{ animationDelay: `${T_DOT}s` }}
           >
             {[0, 0.28].map((off) => (
-              <motion.span
+              <span
                 key={off}
-                className="absolute inset-0 rounded-full"
-                style={{ border: "2px solid rgba(52,211,153,0.75)" }}
-                initial={{ opacity: 0, scale: 1 }}
-                animate={{ opacity: [0, 0.85, 0], scale: [1, 3.4] }}
-                transition={{ duration: 1.1, ease: "easeOut", delay: T_DOT + 0.25 + off }}
+                className="splash-ring absolute inset-0 rounded-full"
+                style={{ border: "2px solid rgba(52,211,153,0.75)", animationDelay: `${T_DOT + 0.25 + off}s` }}
               />
             ))}
-          </motion.span>
+          </span>
 
           {/* Буквы. На входе каждая встаёт из размытия, снизу и с наклоном
               по оси X, волной слева направо (STAGGER). На выходе — та же
@@ -268,19 +256,19 @@ export default function IntroSplash({
               ниже в transition) — форму движения трогать не нужно было. */}
           <span className="font-display uppercase leading-none tracking-tight" style={{ perspective: 600 }}>
             {CHARS.map((c, i) => (
-              <motion.span
+              <span
                 key={i}
-                className="inline-block"
+                ref={i === CHARS.length - 1 ? lastChar : undefined}
+                className="splash-char inline-block"
                 style={{
                   color: c.color,
                   textShadow: `0 0 28px ${c.glow}, 0 0 70px rgba(0,0,0,0.5)`,
+                  animationDuration: `${CHAR_DUR}s`,
+                  animationDelay: `${(T_CHARS + i * STAGGER).toFixed(3)}s`,
                 }}
-                initial={{ opacity: 0, y: "0.45em", rotateX: -70, filter: "blur(16px)" }}
-                animate={{ opacity: 1, y: "0em", rotateX: 0, filter: "blur(0px)" }}
-                transition={{ duration: CHAR_DUR, delay: T_CHARS + i * STAGGER, ease: EASE }}
               >
                 {c.ch}
-              </motion.span>
+              </span>
             ))}
           </span>
 

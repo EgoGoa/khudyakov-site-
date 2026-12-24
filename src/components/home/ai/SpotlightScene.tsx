@@ -212,7 +212,7 @@ function SceneGrowth({ mini }: SceneProps) {
   const bars = [34, 46, 58, 72, 86, 96];
   return (
     <Frame>
-      <Headline value="80%+" note="обращений без менеджера" mini={mini} />
+      <Headline value="Разбор" note="диалогов каждый месяц" mini={mini} />
       {bars.map((h, i) => (
         <In key={i} at={1 + i}>
           <rect x={30 + i * 34} y={162 - h} width="18" height={h} rx="5" fill="url(#sp-ramp)" fillOpacity={0.25 + i * 0.13} />
@@ -252,7 +252,7 @@ function AgentChannels({ mini }: SceneProps) {
   const windows = ["Мессенджер", "Виджет на сайте", "Директ"];
   return (
     <Frame>
-      <Headline value="78%" note="покупают у того, кто ответил первым" mini={mini} />
+      <Headline value="1 ответ" note="одинаковый во всех каналах" mini={mini} />
       {windows.map((name, i) => {
         const y = 68 + i * 40;
         return (
@@ -424,7 +424,7 @@ function VideoScript({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="×4" note="CTR подачи от первого лица" mini={mini} />
+      <Headline value="3 шага" note="крючок, аргумент, действие" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="312" height="8" rx="4" fill="rgba(255,255,255,0.07)" />
         <rect x="14" y="62" width="126" height="8" rx="4" fill="url(#sp-ramp)" className="sp-stack" />
@@ -526,7 +526,7 @@ function VideoVersions({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="−50%" note="цена клика на такой подаче" mini={mini} />
+      <Headline value="3 версии" note="из одного исходника" mini={mini} />
       <In at={1}>
         <rect x="14" y="70" width="74" height="60" rx="10" fill="url(#sp-ramp)" fillOpacity="0.22" stroke="var(--sp-from)" strokeOpacity="0.5" />
         <text x="51" y="96" textAnchor="middle" fill="#fff" fontSize="12.4" fontFamily="inherit">
@@ -563,7 +563,7 @@ const VIDEO = [VideoScript, VideoLook, VideoAvatar, VideoVersions];
 function ContentTemplate({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="−70…90%" note="себестоимость против съёмки" mini={mini} />
+      <Headline value="1 шаблон" note="на всю партию карточек" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="96" height="96" rx="12" fill="rgba(255,255,255,0.06)" stroke="var(--sp-from)" strokeOpacity="0.55" strokeDasharray="5 5" />
         <text x="62" y="80" textAnchor="middle" fill="rgba(255,255,255,0.5)" fontSize="10.9" letterSpacing="1.2" fontFamily="inherit">
@@ -625,7 +625,7 @@ function ContentTexts({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="×10" note="вариантов на том же бюджете" mini={mini} />
+      <Headline value="1 база" note="товаров — тексты на все карточки" mini={mini} />
       <In at={1}>
         <rect x="14" y="60" width="130" height="100" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" />
         <text x="26" y="76" fill="rgba(255,255,255,0.45)" fontSize="10.9" letterSpacing="1.2" fontFamily="inherit">
@@ -738,7 +738,7 @@ function VoiceTranscript({ mini }: SceneProps) {
 function VoiceTranslate({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="×10" note="разница в цене со студией" mini={mini} />
+      <Headline value="Живая речь" note="а не подстрочник" mini={mini} />
       <In at={1}>
         <rect x="14" y="66" width="140" height="42" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" />
         <text x="26" y="82" fill="rgba(255,255,255,0.4)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
@@ -750,7 +750,7 @@ function VoiceTranslate({ mini }: SceneProps) {
       </In>
       <In at={2}>
         <rect x="14" y="116" width="140" height="42" rx="10" fill="rgba(255,255,255,0.07)" stroke="var(--sp-from)" strokeOpacity="0.55" />
-        <text x="26" y="132" fill="var(--sp-from)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
+        <text x="26" y="132" fill="var(--sp-from)" fontSize="10" letterSpacing="0.6" fontFamily="inherit">
           ПЕРЕПИСАНО ПОД ЯЗЫК
         </text>
         <text x="26" y="148" fill="#fff" fontSize="11.6" fontFamily="inherit">
@@ -934,7 +934,7 @@ function OpsAccess({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="46%" note="компаний в России уже внедряют" mini={mini} />
+      <Headline value="По ролям" note="каждому — свой доступ" mini={mini} />
       <In at={1}>
         <circle cx="52" cy="110" r="26" fill="url(#sp-glow)" />
         <circle cx="52" cy="110" r="17" fill="rgba(10,13,16,0.92)" stroke="url(#sp-ramp)" strokeWidth="1.3" />
@@ -962,7 +962,7 @@ function OpsAccess({ mini }: SceneProps) {
 function OpsOutput({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="70%+" note="компаний уже встроили ИИ в процесс" mini={mini} />
+      <Headline value="71%" note="крупных компаний с ИИ · Яндекс, 2025" mini={mini} />
       <In at={1}>
         <circle cx="52" cy="108" r="30" fill="url(#sp-glow)" />
         <circle cx="52" cy="108" r="19" fill="rgba(10,13,16,0.92)" stroke="url(#sp-ramp)" strokeWidth="1.4" />

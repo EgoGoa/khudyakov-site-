@@ -30,7 +30,7 @@ const PLACEHOLDER_CASES = [
 export default function SmmCasesPage() {
   return (
     <>
-      <section className="py-16 sm:py-24">
+      <section className="mobile-crumb-entry py-16 sm:py-24">
         <Container>
           <Reveal>
             <Eyebrow label="Кейсы SMM" tone="glow" />
@@ -53,7 +53,7 @@ export default function SmmCasesPage() {
             {PLACEHOLDER_CASES.map((item) => (
               <div
                 key={item.category}
-                className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-paper/20 bg-ink/40 p-6 text-center"
+                className="flex sm:aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-paper/20 bg-ink/40 p-6 text-center"
               >
                 <span className={`${EYEBROW} text-paper/40`}>
                   {item.category}

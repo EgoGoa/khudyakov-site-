@@ -49,3 +49,6 @@ reference/scroll-scrub-demo/assets/
 /_audit/
 /.next-dev2/
 /.next-dbg/
+
+# старая копия для Codex, в сайт не входит
+/khudyakov-site-codex/

@@ -1,5 +1,6 @@
 "use client";
 
+import { validPhone } from "@/lib/lead";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -83,7 +84,7 @@ export default function OrderMenu({
     }
   };
 
-  const canSend = name.trim() && phone.trim() && consent && (kind === "call" || (day && time));
+  const canSend = name.trim() && validPhone(phone) && consent && (kind === "call" || (day && time));
   const item =
     "flex w-full items-center justify-between gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 text-left font-display text-[calc(13*var(--s))] uppercase tracking-tight text-white ring-1 ring-white/15 transition hover:bg-white/[0.12] hover:ring-white/35";
   const chip = (on: boolean) =>
@@ -167,6 +168,7 @@ export default function OrderMenu({
               )}
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Как вас зовут" autoComplete="name" className="team-pulse-input" />
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Телефон" autoComplete="tel" inputMode="tel" className="team-pulse-input" />
+              {phone.trim() && !validPhone(phone) && <p role="status" className="text-xs text-white">Проверьте номер: в нём не хватает цифр.</p>}
               <ConsentCheckbox checked={consent} onChange={setConsent} accent="glow" />
               <button type="button" disabled={!canSend || view === "sending"} onClick={send} className="team-pulse-send">
                 {view === "sending" ? "Отправляю…" : "Отправить"}

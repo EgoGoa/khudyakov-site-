@@ -11,6 +11,7 @@ import SpotlightScene from "@/components/home/ai/SpotlightScene";
 import SpotlightCopy from "@/components/home/ai/SpotlightCopy";
 import { spotlightFor } from "@/components/home/ai/spotlightData";
 import { SITES_ACCENT, SITE_SPOTLIGHT_PREFIX } from "@/components/home/ai/spotlightSites";
+import { cardImage } from "@/lib/card-image";
 
 // Cyan — the site-wide `glow` accent /sites already uses for hover states
 // (ROUND below). See .deck-card-glow in globals.css for the hand-off.
@@ -100,7 +101,7 @@ function SitesCardFace({ id, image, step }: { id: string; image: string; step: n
       style={{ "--sp-from": SITES_ACCENT.from, "--sp-to": SITES_ACCENT.to } as CSSProperties}
     >
       <img
-        src={image}
+        src={cardImage(image)}
         alt=""
         aria-hidden="true"
         loading="lazy"

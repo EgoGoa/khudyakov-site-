@@ -10,6 +10,7 @@ import SpotlightScene from "@/components/home/ai/SpotlightScene";
 import SoonCardFace from "@/components/ui/SoonCardFace";
 import SpotlightCopy from "@/components/home/ai/SpotlightCopy";
 import { spotlightFor } from "@/components/home/ai/spotlightData";
+import { cardImage } from "@/lib/card-image";
 
 // The service carousel on /ai's chapter 01.
 //
@@ -127,7 +128,7 @@ function AiCardFace({
       {/* Кадр-подложка. Оставлен по решению Егора: он связывает карточку со
           страницей инструмента, куда она ведёт (см. поле `image`). */}
       <img
-        src={image}
+        src={cardImage(image)}
         alt=""
         aria-hidden="true"
         loading="lazy"

@@ -30,8 +30,8 @@ export const aiOpsContent: DirectionContent = {
     lead: (
       <>
         Расшифровки встреч, отчёты, поиск по своим же документам, ответы на
-        одни и те же вопросы команды. <Accent>Семь из десяти компаний уже
-        встроили ИИ хотя бы в один процесс</Accent> — обычно начинают именно
+        одни и те же вопросы команды. <Accent>Семь из десяти крупных компаний
+        уже применяют ИИ хотя бы в одной функции</Accent> — обычно начинают именно
         отсюда.
       </>
     ),
@@ -53,9 +53,9 @@ export const aiOpsContent: DirectionContent = {
   backdrop: ACCENT,
 
   stats: [
-    { value: "70%+", label: "компаний встроили ИИ хотя бы в один процесс" },
-    { value: "39%", label: "используют агентов для автоматизации операций" },
-    { value: "46%", label: "компаний в России внедряют или тестируют" },
+    { value: "71%", label: "крупных компаний РФ применяют генеративный ИИ · Яндекс, 2025" },
+    { value: "1", label: "процесс на старте, а не всё сразу" },
+    { value: "46%", label: "крупных компаний РФ внедрили или тестируют ИИ-агентов · «Яков и Партнёры», 2025" },
     { value: "2 недели", label: "до первого работающего процесса" },
   ],
   statsMedia: { video: "/video/works/showreel-2024-mood-hero.mp4", poster: "/images/works/showreel-2024-mood-hero.jpg", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
@@ -441,12 +441,12 @@ export const aiOpsContent: DirectionContent = {
           label: "до первого процесса"
         },
         {
-          value: "70%+",
-          label: "компаний встроили ИИ в процессы"
+          value: "71%",
+          label: "крупных компаний уже с ИИ"
         },
         {
-          value: "39%",
-          label: "используют агентов в операциях"
+          value: "Задачи",
+          label: "сразу у исполнителей"
         }
       ]
     },
@@ -470,8 +470,8 @@ export const aiOpsContent: DirectionContent = {
           label: "в документах до запуска"
         },
         {
-          value: "46%",
-          label: "компаний в России тестируют"
+          value: "Ссылка",
+          label: "на документ в каждом ответе"
         }
       ]
     },

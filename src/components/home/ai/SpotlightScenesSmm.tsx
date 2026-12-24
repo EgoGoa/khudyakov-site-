@@ -23,7 +23,7 @@ function ReelsScript({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="×2" note="охват выше любого другого поста" mini={mini} />
+      <Headline value="×2" note="к охвату каруселей и фото · Socialinsider" mini={mini} />
       <In at={1}>
         <rect x="14" y="60" width="312" height="8" rx="4" fill="rgba(255,255,255,0.07)" />
         <rect x="14" y="60" width="140" height="8" rx="4" fill="url(#sp-ramp)" className="sp-stack" />
@@ -82,7 +82,7 @@ function ReelsRetention({ mini }: SceneProps) {
   const bars = [42, 58, 70, 88, 96];
   return (
     <Frame>
-      <Headline value="30,8%" note="средний охват Reels" mini={mini} />
+      <Headline value="30,8%" note="средний охват Reels · Socialinsider, 2023" mini={mini} />
       {bars.map((h, i) => (
         <In key={i} at={1 + i}>
           <rect x={26 + i * 60} y={162 - h} width="42" height={h} rx="8" fill="url(#sp-ramp)" fillOpacity={0.24 + i * 0.15} />
@@ -246,7 +246,7 @@ function CarouselStructure({ mini }: SceneProps) {
   const slides = ["Проблема", "Разбор", "Пример", "Вывод", "Призыв"];
   return (
     <Frame>
-      <Headline value="0,50–0,55%" note="вовлечённость выше, чем у Reels" mini={mini} />
+      <Headline value="0,50–0,55%" note="вовлечённость выше Reels · Socialinsider" mini={mini} />
       {slides.map((label, i) => (
         <In key={label} at={1 + i}>
           <rect x={16 + i * 63} y="62" width="56" height="86" rx="10" fill={i === 0 ? "url(#sp-ramp)" : "rgba(255,255,255,0.05)"} fillOpacity={i === 0 ? 0.3 : 1} stroke="var(--sp-from)" strokeOpacity={i === 0 ? 0.7 : 0.3} />
@@ -268,7 +268,7 @@ function CarouselStructure({ mini }: SceneProps) {
 function CarouselText({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="3–4×" note="дольше держит внимание, чем видео 15 сек" mini={mini} />
+      <Headline value="Тезисы" note="вместо абзацев на слайде" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="140" height="98" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.13)" />
         <text x="26" y="80" fill="rgba(255,255,255,0.4)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
@@ -362,7 +362,7 @@ function AdsPlatforms({ mini }: SceneProps) {
   const platforms = ["VK Реклама", "Telegram Ads"];
   return (
     <Frame>
-      <Headline value="93,6 млн" note="пользователей Telegram в России" mini={mini} />
+      <Headline value="VK и TG" note="там, где ваша аудитория" mini={mini} />
       {platforms.map((name, i) => (
         <In key={name} at={1 + i}>
           <rect x="14" y={62 + i * 52} width="150" height="42" rx="12" fill="rgba(255,255,255,0.06)" stroke="var(--sp-from)" strokeOpacity="0.5" />
@@ -377,13 +377,13 @@ function AdsPlatforms({ mini }: SceneProps) {
       <In at={3}>
         <rect x="220" y="82" width="106" height="52" rx="12" fill="rgba(255,255,255,0.06)" stroke="var(--sp-to)" strokeOpacity="0.5" />
         <text x="232" y="100" fill="rgba(255,255,255,0.5)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
-          €3–10
+          БЮДЖЕТ
         </text>
         <text x="232" y="114" fill="#fff" fontSize="11.6" fontFamily="inherit">
-          CPM по
+          только туда,
         </text>
         <text x="232" y="126" fill="#fff" fontSize="11.6" fontFamily="inherit">
-          тематике
+          где заявки
         </text>
       </In>
       <BeforeAfter before="Реклама везде подряд" after="Только там, где аудитория" mini={mini} />
@@ -422,7 +422,7 @@ function AdsCreatives({ mini }: SceneProps) {
 function AdsFunnel({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="до 90%" note="теряется на переходе на внешний сайт" mini={mini} />
+      <Headline value="Внутри" note="площадки, без внешнего сайта" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="96" height="30" rx="9" fill="rgba(255,255,255,0.08)" stroke="var(--sp-from)" strokeOpacity="0.5" />
         <text x="24" y="81" fill="#fff" fontSize="12.4" fontFamily="inherit">
@@ -488,7 +488,7 @@ const ADS = [AdsPlatforms, AdsCreatives, AdsFunnel, AdsBudget];
 function BloggersFit({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="94%" note="блогеров РФ — с бюджетом до 100 тыс. ₽" mini={mini} />
+      <Headline value="94%" note="бюджет до 100 тыс. ₽ · Kokoc Group, 2025" mini={mini} />
       <In at={1}>
         <circle cx="66" cy="106" r="34" fill="url(#sp-glow)" />
         <circle cx="66" cy="106" r="22" fill="rgba(10,13,16,0.92)" stroke="url(#sp-ramp)" strokeWidth="1.5" />
@@ -527,7 +527,7 @@ function BloggersBrief({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="57 млрд ₽" note="рынок инфлюенс-маркетинга РФ" mini={mini} />
+      <Headline value="1 бриф" note="до съёмки интеграции" mini={mini} />
       <In at={1}>
         <rect x="14" y="60" width="312" height="106" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.13)" />
         <text x="26" y="78" fill="rgba(255,255,255,0.45)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
@@ -553,7 +553,7 @@ function BloggersBrief({ mini }: SceneProps) {
 function BloggersApproval({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="+20%" note="рост рынка блогеров за 2025 год" mini={mini} />
+      <Headline value="Сценарий" note="утверждён до публикации" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="150" height="98" rx="12" fill="rgba(255,255,255,0.05)" stroke="var(--sp-from)" strokeOpacity="0.5" />
         <text x="26" y="80" fill="rgba(255,255,255,0.45)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">
@@ -592,7 +592,7 @@ function BloggersMetrics({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="⅓" note="россиян покупали по рекомендации блогера" mini={mini} />
+      <Headline value="⅓" note="покупали по совету блогера · Rambler&Co" mini={mini} />
       <In at={1}>
         <rect x="14" y="60" width="312" height="106" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.13)" />
       </In>

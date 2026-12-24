@@ -8,6 +8,7 @@ export const ai: BriefConfig = {
   id: "ai",
   title: "Бриф: AI-инструменты",
   intro: "Расскажите о задаче — подберём AI-решение под ваш бизнес",
+  short: ["service", "industry", "tasks", "channels", "content_type", "deadline", "budget", "contact"],
   steps: [
     {
       id: "service",

@@ -201,6 +201,7 @@ export type DirectionSectionHead = {
   sub?: ReactNode;
   align?: HeadAlign;
   media?: BlockMediaSpec;
+  visiblePhoto?: { src: string; position?: string };
 };
 
 export type DirectionContent = {
@@ -239,6 +240,7 @@ export type DirectionContent = {
      *  обычно сдвигается вправо, чтобы человек или объект не оказались
      *  под заголовком. */
     photoPosition?: string;
+    visiblePhoto?: { src: string; position?: string };
     /** Если задано — эта строка печатается в заголовке первого экрана.
      *  Ровно один печатающийся элемент на страницу: либо здесь, либо
      *  `typed` у одного из блоков ниже. */

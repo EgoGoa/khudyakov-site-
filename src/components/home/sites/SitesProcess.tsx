@@ -60,7 +60,7 @@ export default function SitesProcess() {
           <>
             <div>
               <PromoCard
-                {...promo("site-card")}
+                {...promo("site-turnkey")}
               />
             </div>
             <div className="mt-4">

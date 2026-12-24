@@ -127,12 +127,12 @@ export default function SitesMethodAudience() {
         <div className="mt-10 lg:mt-0 lg:flex-1 land:mt-0 land:min-w-0 land:flex-1">
           <Appear from="right" delay={BEAT.content}>
             <div className="overflow-x-auto rounded-2xl bg-white/[0.045] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl backdrop-saturate-150">
-              <table className="w-full min-w-[calc(520*var(--s))] border-collapse text-left text-xs">
+              <table className="w-full min-w-[calc(520*var(--s))] lg:min-w-0 border-collapse text-left text-xs">
                 <thead>
                   <tr className="border-b border-paper/15">
                     <th
                       scope="col"
-                      className="px-3 py-2.5 font-display font-normal uppercase tracking-[0.1em] text-paper/40"
+                      className="px-3 py-2.5 lg:max-xl:px-2 font-display font-normal uppercase tracking-[0.1em] text-paper/40"
                     >
                       &nbsp;
                     </th>
@@ -140,7 +140,7 @@ export default function SitesMethodAudience() {
                       <th
                         key={col}
                         scope="col"
-                        className={`px-3 py-2.5 font-display font-normal uppercase leading-tight tracking-tight ${
+                        className={`px-3 py-2.5 lg:max-xl:px-2 font-display font-normal uppercase leading-tight tracking-tight ${
                           i === 2 ? "text-glow" : "text-paper/70"
                         }`}
                       >
@@ -152,13 +152,13 @@ export default function SitesMethodAudience() {
                 <tbody>
                   {COMPARE_ROWS.map((row) => (
                     <tr key={row.label} className="border-b border-paper/10 last:border-0">
-                      <th scope="row" className="px-3 py-2.5 font-sans font-medium text-paper/85">
+                      <th scope="row" className="px-3 py-2.5 lg:max-xl:px-2 font-sans font-medium text-paper/85">
                         {row.label}
                       </th>
                       {row.values.map((value, i) => (
                         <td
                           key={i}
-                          className={`px-3 py-2.5 leading-snug ${i === 2 ? "text-white" : "text-paper/60"}`}
+                          className={`px-3 py-2.5 lg:max-xl:px-2 leading-snug ${i === 2 ? "text-white" : "text-paper/60"}`}
                         >
                           {value}
                         </td>

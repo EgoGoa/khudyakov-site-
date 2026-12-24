@@ -48,6 +48,8 @@ export const aiVideoContent: DirectionContent = {
     ),
     video: "/video/works/showreel-2026-hero.mp4",
     poster: "/images/works/showreel-2026-hero.jpg",
+    photo: "/images/directions/ai-video/hero.webp",
+    photoPosition: "50% center",
     teamAsk: {
       memberId: "egor",
       question: "Хотите понять, что реально умеет AI-видео?",
@@ -65,10 +67,10 @@ export const aiVideoContent: DirectionContent = {
   stats: [
     { value: "2024", label: "внедряем AI в продакшн" },
     { value: "дни", label: "вместо недель на первую версию" },
-    { value: "×3", label: "больше вариантов на том же бюджете" },
+    { value: "Выбор", label: "из нескольких вариантов, а не один дубль" },
     { value: "8 лет", label: "снимаем видео" },
   ],
-  statsMedia: { photo: "/images/stock/paint-pastel.webp", gradient: ACCENT, intensity: "quiet", sharp: true, scrim: "full", tone: "light" },
+  statsMedia: { photo: "/images/directions/ai-video/stats.webp", gradient: ACCENT, intensity: "quiet", sharp: true, scrim: "full" },
 
   taskPrompt: "Что нужно получить",
   taskNote:
@@ -108,10 +110,10 @@ export const aiVideoContent: DirectionContent = {
       promise: "картинка уровня съёмки без съёмочной сметы",
     },
   ],
-  taskMedia: { gradient: TASK_GRADIENT, intensity: "medium" },
+  taskMedia: { photo: "/images/directions/ai-video/task.webp", gradient: TASK_GRADIENT, intensity: "medium", sharp: true, scrim: "full" },
 
   audience: {
-    media: { photo: "/images/stock/ai-wireframe-face.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
+    media: { photo: "/images/directions/ai-video/audience.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Когда это работает",
     align: "left",
     title: (
@@ -163,7 +165,7 @@ export const aiVideoContent: DirectionContent = {
   },
 
   cases: {
-    media: { gradient: CASES_GRADIENT, intensity: "loud" },
+    media: { photo: "/images/directions/ai-video/cases.webp", gradient: CASES_GRADIENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Наши работы",
     align: "center",
     title: (
@@ -188,10 +190,10 @@ export const aiVideoContent: DirectionContent = {
   },
 
   budgetMedia:
-  { photo: "/images/stock/hologram-laptop.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/ai-video/versions.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   pricing: {
-    media: { photo: "/images/stock/arch-3d-hand.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+    media: { photo: "/images/directions/ai-video/pricing.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Три пути старта",
     align: "right",
     title: (
@@ -255,9 +257,10 @@ export const aiVideoContent: DirectionContent = {
 
   why: {
     media: {
-      video: "/video/works/maya.mp4",
-      poster: "/images/works/maya.jpg",
+      photo: "/images/directions/ai-video/why.webp",
       intensity: "medium",
+      sharp: true,
+      scrim: "full",
     },
     eyebrow: "Почему мы",
     align: "center",
@@ -280,7 +283,7 @@ export const aiVideoContent: DirectionContent = {
         accent: "переделывать придётся за свой счёт",
       },
       {
-        anchor: "×3",
+        anchor: "Выбор",
         title: "Больше вариантов на том же бюджете",
         text: "Генерация меняет экономику: вместо одного дорогого дубля получается десяток вариантов, из которых выбирают. Стоимость итерации падает почти до нуля.",
         accent: "Стоимость итерации падает почти до нуля",
@@ -301,7 +304,7 @@ export const aiVideoContent: DirectionContent = {
   },
 
   process: {
-    media: { photo: "/images/stock/dj-neon.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", position: "25% 45%" },
+    media: { photo: "/images/directions/ai-video/process.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", position: "50% center" },
     eyebrow: "Производство",
     align: "sticky",
     // Печатающийся элемент этой страницы.
@@ -354,7 +357,7 @@ export const aiVideoContent: DirectionContent = {
   },
 
   faq: {
-    media: { gradient: ACCENT, intensity: "medium" },
+    media: { photo: "/images/directions/ai-video/faq.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "FAQ",
     align: "right",
     title: (
@@ -391,7 +394,7 @@ export const aiVideoContent: DirectionContent = {
   },
 
   assetsMedia:
-  { photo: "/images/stock/collage-laptop-head.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+  { photo: "/images/directions/ai-video/assets.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   // Окошки услуги как постоянные блоки — та же механика, что на
   // presentation.tsx. Порядок массива обязан совпадать с порядком тезисов
@@ -414,7 +417,7 @@ export const aiVideoContent: DirectionContent = {
       facts: [
         { value: "1:05", label: "наш AI-шоурил без камеры" },
         { value: "6", label: "работ в подборке AI-видео" },
-        { value: "×3", label: "втрое больше готовых идей" },
+        { value: "Выбор", label: "из нескольких готовых идей" },
       ],
     },
     {
@@ -439,9 +442,10 @@ export const aiVideoContent: DirectionContent = {
 
   close: {
     media: {
-      video: "/video/works/showreel24.mp4",
-      poster: "/images/works/showreel24.jpg",
-      intensity: "loud",
+      photo: "/images/directions/ai-video/close.webp",
+      intensity: "medium",
+      sharp: true,
+      scrim: "full",
     },
     eyebrow: "С чего начнём",
     align: "center",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import CenterModal from "@/components/ui/CenterModal";
 import { MicIcon, SendIcon } from "@/components/ui/Icons";
+import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useDictation } from "@/lib/use-dictation";
 
 const TELEGRAM_URL = "https://t.me/hdkv";
@@ -71,7 +72,8 @@ export default function TaskAssistant({
       setAnswer(data.answer as string);
       setScreen("answer");
     } catch {
-      setScreen("error");
+      // Агент недоступен — не тупик: вопрос уходит команде с контактом.
+      setScreen("contact");
     }
   };
 
@@ -83,7 +85,7 @@ export default function TaskAssistant({
 
   const sendBrief = async () => {
     const contactValue = contact.trim();
-    if (!contactValue) return;
+    if (!validContact(contactValue)) return;
     setScreen("loading");
     try {
       const isEmail = /\S+@\S+\.\S+/.test(contactValue);
@@ -232,7 +234,7 @@ export default function TaskAssistant({
             <>
               <h3 className="font-display text-xl uppercase tracking-tight text-paper">Как с вами связаться?</h3>
               <p className="mt-2 text-sm leading-relaxed text-paper/60">
-                Передадим ваше сообщение команде и ответим в течение дня.
+                Передадим ваше сообщение команде и ответим в течение рабочего дня.
               </p>
               <div className="mt-4 rounded-xl border border-paper/15 bg-paper/[0.04] p-3">
                 <p className="text-xs leading-relaxed text-paper/60">«{question}»</p>
@@ -242,19 +244,22 @@ export default function TaskAssistant({
                   value={contact}
                   onChange={(e) => setContact(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && sendBrief()}
-                  placeholder="Email или Telegram"
+                  placeholder="Телефон, Telegram или email"
                   className="w-full rounded-lg border border-paper/15 bg-paper/[0.04] py-3 pl-4 pr-12 text-sm text-paper placeholder:text-paper/35 focus:border-glow focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={sendBrief}
-                  disabled={!contact.trim()}
+                  disabled={!validContact(contact)}
                   aria-label="Отправить бриф"
                   className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-glow/20 text-glow transition disabled:opacity-30"
                 >
                   <SendIcon />
                 </button>
               </div>
+              {contact.trim() && !validContact(contact) && (
+                <p role="status" className="mt-2 text-xs text-paper/75">{CONTACT_HINT}</p>
+              )}
               <button
                 type="button"
                 onClick={() => setScreen("ask")}
@@ -269,7 +274,7 @@ export default function TaskAssistant({
             <>
               <h3 className="font-display text-xl uppercase tracking-tight text-paper">Бриф отправлен</h3>
               <p className="mt-2 text-sm leading-relaxed text-paper/60">
-                Получили и уже читаем. Ответим на «{contact}» в течение дня.
+                Получили и уже читаем. Ответим на «{contact}» в течение рабочего дня.
               </p>
               <button
                 type="button"

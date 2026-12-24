@@ -7,6 +7,7 @@ import { getStudioNews, type StudioNewsItem } from "@/lib/studioNews";
 import { WIN } from "@/lib/motion";
 import { numLocale } from "@/i18n/format";
 import { tr } from "@/i18n/tr";
+import { cardImage } from "@/lib/card-image";
 
 // Новости студии — лента компактных карточек (видно сразу несколько новостей).
 // Клик по карточке раскрывает новость в большую: слева своя карусель слайдов
@@ -279,7 +280,7 @@ function NewsCard({ item, active, onOpen }: { item: StudioNewsItem; active: bool
       }}
     >
       <img
-        src={item.slides[0]}
+        src={cardImage(item.slides[0])}
         alt=""
         loading="lazy"
         draggable={false}

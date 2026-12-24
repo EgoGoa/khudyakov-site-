@@ -39,15 +39,13 @@ import { DIMA_AI } from "@/components/home/team-pulse/content/dima-ai";
 // "←ПРОВЕРИТЬ" marks a working default rather than a confirmed real number —
 // see docs/ai-page-todo.md.
 
-// "14+" is still a working default rather than a confirmed number — the old
-// inline "←ПРОВЕРИТЬ" marker lived in the visible value and wrapped this row
-// onto three lines at lg, which is why it is a comment now instead. It stays
-// tracked in docs/ai-page-todo.md.
+// Только подтверждённые Егором цифры (2026-12-24): «60% повторных» и «14+
+// AI-пилотов» сняты, пока нет списка заказов и пилотов.
 const STATS = [
   { value: "с 2024", label: "внедряем AI" },
   { value: "350+", label: "клиентов" },
-  { value: "60%", label: "повторные" },
-  { value: "14+", label: "AI-пилотов" },
+  { value: "450+", label: "проектов" },
+  { value: "8 лет", label: "на рынке" },
 ];
 
 export default function AiPitch() {

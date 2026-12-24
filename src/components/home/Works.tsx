@@ -496,7 +496,17 @@ export default function Works({
             {!limit && (
               <Reveal delay={0.05}>
                 <div className="mt-8 font-display text-xs uppercase tracking-[0.18em] text-paper">
-                  {filtered.length} {plural(filtered.length)} НАЙДЕНО
+                  {filter === NEW && sphere === ALL_SPHERES ? (
+                    // «Новые» открыты по умолчанию: «1 работа найдена» рядом с
+                    // обещанием всего каталога читалось как пустое портфолио.
+                    <button type="button" onClick={() => setFilter(ALL)} className="uppercase underline underline-offset-4">
+                      Показать все работы: {works.length}
+                    </button>
+                  ) : (
+                    <>
+                      {filtered.length} {plural(filtered.length)}
+                    </>
+                  )}
                 </div>
               </Reveal>
             )}

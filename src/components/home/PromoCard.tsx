@@ -6,6 +6,8 @@ import { Link } from "@/i18n/navigation";
 import LeadModal from "@/components/home/LeadModal";
 import { fitValue, useRefit } from "@/lib/use-fit-text";
 import { discountOf } from "@/lib/promos";
+import { cardImage } from "@/lib/card-image";
+import { tr } from "@/i18n/tr";
 
 // The one loud, sale-poster-styled card on the page — every other surface
 // on /content is quiet glass-on-film, so this is meant to read as a
@@ -71,7 +73,8 @@ export default function PromoCard({
    *  Process.tsx one uses it to spell out the deal instead of a one-liner. */
   details?: PromoDetail[];
   price: string;
-  oldPrice: string;
+  /** Только если есть тариф с тем же составом — см. lib/promos.ts. */
+  oldPrice?: string;
   href: string;
   leadPrefill: { format: string; wishes: string };
   /** Optional decorative motion layer — sits above the photo/video and its
@@ -123,12 +126,12 @@ export default function PromoCard({
   }, []);
 
   if (poster) {
-    const off = discountOf(price, oldPrice);
+    const off = discountOf(tr(price), oldPrice && tr(oldPrice));
     const discount = off > 0 ? <span className="kw font-display font-bold leading-none tracking-tight">−{off}%</span> : null;
     const prices = (
       <span className="flex flex-col">
-        <span className="font-display text-lg leading-none text-white">{price}</span>
-        <span className="mt-1 font-display text-[calc(10*var(--s))] leading-none text-white/50 line-through">{oldPrice}</span>
+        <span className={`font-display leading-none text-white ${discount ? "text-lg" : "text-[1.7rem]"}`}>{price}</span>
+        {oldPrice && <span className="mt-1 font-display text-[calc(10*var(--s))] leading-none text-white/50 line-through">{oldPrice}</span>}
       </span>
     );
     const buttons = (
@@ -151,14 +154,14 @@ export default function PromoCard({
             {video ? (
               <video ref={videoRef} src={video} poster={image} autoPlay muted loop playsInline preload={bootPreload} style={{ objectPosition: imageAlign }} className="promo-card-image pointer-events-none absolute inset-0 h-full w-full object-cover" />
             ) : (
-              <img src={image} alt="" aria-hidden="true" loading="lazy" style={{ objectPosition: imageAlign }} className="promo-card-image pointer-events-none absolute inset-0 h-full w-full object-cover" />
+              <img src={cardImage(image)} alt="" aria-hidden="true" loading="lazy" style={{ objectPosition: imageAlign }} className="promo-card-image pointer-events-none absolute inset-0 h-full w-full object-cover" />
             )}
             <span className="promo-card-tint pointer-events-none absolute inset-0" aria-hidden="true" />
             {poster === "a" ? (
               <span className="relative z-10 flex h-full flex-col">
                 <span className="font-display text-sm uppercase leading-tight tracking-tight text-white">{title}</span>
                 <span className="mt-3 flex items-center gap-3">
-                  <span className="text-[2.6rem]">{discount}</span>
+                  {discount && <span className="text-[2.6rem]">{discount}</span>}
                   {prices}
                 </span>
                 <span className="body-small mt-2 !text-white/80">{short ?? subtitle}</span>
@@ -168,7 +171,7 @@ export default function PromoCard({
               <span className="relative z-10 mt-auto flex flex-col">
                 <span className="flex items-end justify-between gap-3">
                   <span className="font-display text-base uppercase leading-[1.05] tracking-tight text-white">{title}</span>
-                  <span className="shrink-0 text-[1.9rem]">{discount}</span>
+                  {discount && <span className="shrink-0 text-[1.9rem]">{discount}</span>}
                 </span>
                 <span className="body-small mt-1.5 !text-white/80">{short ?? subtitle}</span>
                 <span className="mt-3 flex items-center justify-between gap-3">
@@ -233,7 +236,7 @@ export default function PromoCard({
             />
           ) : (
             <img
-              src={image}
+              src={cardImage(image)}
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -296,7 +299,7 @@ export default function PromoCard({
             <span ref={bottomRef}>
               <span className="flex items-baseline gap-2">
                 <span className="font-display text-xl leading-none text-white">{price}</span>
-                <span className="font-display text-sm leading-none text-white/50 line-through">{oldPrice}</span>
+                {oldPrice && <span className="font-display text-sm leading-none text-white/50 line-through">{oldPrice}</span>}
               </span>
               <span className="mt-2 flex flex-wrap items-center gap-2">
                 <Link href={href} className="btn-neon !px-3.5 !py-1.5 !text-[calc(9*var(--s))]">

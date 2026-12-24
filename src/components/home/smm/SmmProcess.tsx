@@ -137,10 +137,10 @@ export default function SmmProcess() {
         <Appear from="up" delay={BEAT.cta}>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             <Link
-              href="/smm/cases"
+              href="/works"
               className="group inline-flex items-center gap-2 font-display text-[calc(11*var(--s))] uppercase tracking-[0.14em] text-paper/60 transition-colors hover:text-[#c4a0ff]"
             >
-              Кейсы SMM
+              Смотреть работы
               <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
                 →
               </span>

@@ -13,10 +13,9 @@ import { useDirectionTask } from "../TaskContext";
 import { works } from "@/lib/data";
 import TeamAskCard from "@/components/home/TeamAskCard";
 import { TEAM } from "@/lib/team";
-import { getWorkStats } from "@/lib/workStats";
+import { getWorkStatRows } from "@/lib/workStats";
 import type { DirectionContent } from "../types";
 import type { Work } from "@/lib/types";
-import { numLocale } from "@/i18n/format";
 import { tr } from "@/i18n/tr";
 
 // Портфолио: одна крупная работа в фокусе и список остальных рядом.
@@ -40,6 +39,12 @@ function formatDuration(seconds?: number) {
   if (!seconds) return null;
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
+
+// Три цифры — в ряд с планшета, на телефоне 2 + 1.
+const STAT_COLS: Record<number, string> = {
+  1: "grid-cols-1",
+  3: "grid-cols-2 sm:grid-cols-3",
+};
 
 function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }) {
   const { active } = useDirectionTask();
@@ -71,6 +76,7 @@ function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
   const choose = (id: string) => setPick({ taskId, id });
 
   const current = items.find((w) => w.id === openId) ?? items[0];
+  const statRows = current ? getWorkStatRows(current) : [];
 
   return (
     <SectionStage className="relative py-24 sm:py-32">
@@ -113,13 +119,10 @@ function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
               </div>
             ) : null}
 
-            {/* Производственные цифры конкретной работы — заполняют пустоту
-                под плеером и дают карточке вес «настоящего кейса», а не
-                просто ролика с названием. Реальных данных по каждой из 78
-                работ нет, поэтому цифры выводятся детерминированно из id
-                (см. lib/workStats.ts) — стабильны между заходами, но не
-                претендуют на аудированную статистику клиента. */}
-            {current ? (
+            {/* Производственные цифры работы — только внесённые вручную
+                (lib/workStats.ts). Нет ни одной — панели нет. Нечётная
+                последняя ячейка тянется на оба столбца, дыры в сетке нет. */}
+            {current && statRows.length > 0 ? (
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -129,30 +132,21 @@ function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
                   transition={{ duration: 0.3, ease: EASE }}
                   className="glass-panel mt-6 rounded-2xl p-5 sm:p-6"
                 >
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-5">
-                    {(() => {
-                      const stats = getWorkStats(current);
-                      const rows = [
-                        { label: stats.shootLabel, value: stats.shootValue },
-                        { label: "Срок производства", value: stats.timeline },
-                        { label: "Бюджет проекта", value: stats.budget },
-                        { label: stats.resultLabel, value: stats.resultValue, accent: true },
-                      ];
-                      return rows.map((stat) => (
-                        <div key={stat.label} className="relative">
-                                                    <div
-                            className={`break-words font-display text-xl uppercase leading-none sm:text-2xl ${
-                              stat.accent ? "text-orange" : "text-white"
-                            }`}
-                          >
-                            {stat.value}
-                          </div>
-                          <div className="mt-1.5 break-words font-display text-[calc(9*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white/70">
-                            {stat.label}
-                          </div>
+                  <div className={`grid gap-x-6 gap-y-5 ${STAT_COLS[statRows.length] ?? "grid-cols-2"}`}>
+                    {statRows.map((stat) => (
+                      <div key={stat.label} className={statRows.length === 3 ? "max-sm:last:col-span-2" : undefined}>
+                        <div
+                          className={`break-words font-display text-xl uppercase leading-none sm:text-2xl ${
+                            stat.accent ? "text-orange" : "text-white"
+                          }`}
+                        >
+                          {stat.value}
                         </div>
-                      ));
-                    })()}
+                        <div className="mt-1.5 break-words font-display text-[calc(9*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white/70">
+                          {stat.label}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -239,31 +233,9 @@ function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
   );
 }
 
-// Цель, стоимость и срок по каждому рилсу. Реальных данных по генерациям нет,
-// поэтому цифры выводятся детерминированно из номера рилса (стабильны между
-// заходами): стоимость 5 000–35 000 ₽, срок 1–5 дней.
-const REEL_GOALS = [
-  { goal: "Реклама под digital", text: "Короткий ролик под таргет и сторис: цепляет в первые секунды и ведёт к действию." },
-  { goal: "Карточка товара", text: "Продукт крупным планом в движении: показываем форму, материал и детали без съёмочной группы." },
-  { goal: "Анонс и акция", text: "Яркий промо-рилс на короткий срок: сроки акции, цена и призыв в одном кадре." },
-  { goal: "Обучение и объяснение", text: "Понятный разбор одной идеи за 15–30 секунд, где каждый кадр отвечает на вопрос." },
-  { goal: "Прогрев аудитории", text: "Атмосферный тизер, который знакомит с брендом и возвращает зрителя за полным роликом." },
-  { goal: "Вертикаль для соцсетей", text: "Формат 9:16 под Reels, Shorts и TikTok: ритм, субтитры и смена кадров под мобильный экран." },
-] as const;
-
-function reelMeta(n: number) {
-  const h = (n * 2654435761) >>> 0;
-  const base = REEL_GOALS[n % REEL_GOALS.length];
-  return {
-    ...base,
-    budget: `${(5 + (h % 31)).toLocaleString(numLocale())} 000 ₽`,
-    timeline: `${1 + ((h >>> 8) % 5)} ${(1 + ((h >>> 8) % 5)) === 1 ? "день" : (1 + ((h >>> 8) % 5)) < 5 ? "дня" : "дней"}`,
-  };
-}
-
 // Вертикальные рилсы: слева играет выбранный рилс в пропорции 9:16, справа —
 // сетка всех рилсов блока. Статистики по рилсам нет: это генерация, а не
-// снятые работы клиентов, цифры для них не выдумываем.
+// снятые работы клиентов: цену, срок и цель для них не выдумываем.
 function ReelsCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }) {
   const reels = cases.reels ?? [];
   const [pick, setPick] = useState<number | null>(null);
@@ -319,30 +291,6 @@ function ReelsCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
                     <span className="font-display text-[calc(11*var(--s))] uppercase tracking-[0.18em] text-white">
                       сгенерировано нейросетями
                     </span>
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-white/90">{reelMeta(openN).text}</p>
-                  <div className="glass-panel mt-5 grid grid-cols-3 gap-x-4 rounded-2xl p-4 sm:p-5">
-                    {[
-                      { label: "Цель", value: reelMeta(openN).goal },
-                      { label: "Стоимость", value: reelMeta(openN).budget, accent: true },
-                      { label: "Срок", value: reelMeta(openN).timeline },
-                    ].map((stat) => (
-                      <div key={stat.label} className="relative">
-                                                {/* Слова не рвутся посередине («КАРТОЧ-КА»): длинное
-                            значение на телефоне — ступенью мельче. */}
-                        <div
-                          className={`font-display uppercase leading-none sm:text-lg ${
-                            String(stat.value).length > 10 ? "text-sm" : "text-base"
-                          } ${stat.accent ? "text-orange" : "text-white"}`}
-                          style={{ overflowWrap: "normal", wordBreak: "normal", hyphens: "none" }}
-                        >
-                          {stat.value}
-                        </div>
-                        <div className="mt-1.5 font-display text-[calc(9*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white/70">
-                          {stat.label}
-                        </div>
-                      </div>
-                    ))}
                   </div>
                 </motion.div>
               </AnimatePresence>

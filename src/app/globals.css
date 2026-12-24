@@ -5832,13 +5832,31 @@ html[data-lite] .welcome-shell::before {
   align-items: center;
   justify-content: center;
   background: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: #fff;
   animation: welcome-fade-in 1s ease-out backwards;
   transition: color 0.2s, opacity 0.45s ease;
 }
 .welcome-close:hover { color: #fff; }
-.welcome-close svg { width: calc(20 * var(--s)); height: calc(20 * var(--s)); }
+.welcome-close svg { width: calc(28 * var(--s)); height: calc(28 * var(--s)); }
 .welcome-shell.is-leaving .welcome-close { opacity: 0; }
+/* Сборка знака в заставке (IntroSplash): чистый CSS, поэтому идёт с первого
+   кадра, до загрузки скриптов. Задержки букв — в самом компоненте. */
+.splash-dot { animation: splash-dot 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.splash-ring { animation: splash-ring 1.1s ease-out both; }
+.splash-char { animation: splash-char 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes splash-dot { from { opacity: 0; transform: scale(0.2); } }
+@keyframes splash-ring {
+  0% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(3.4); }
+}
+@keyframes splash-char {
+  from { opacity: 0; transform: translateY(0.45em) rotateX(-70deg); filter: blur(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-dot, .splash-char { animation: none; }
+  .splash-ring { display: none; }
+}
 /* Тело окна: логотип у самого верха, всё меню ужимается под высоту окна
    (useFitToHeight в WelcomeWidget меряет именно этот блок). */
 .welcome-window__body {
@@ -6192,12 +6210,12 @@ html[data-lite] .wi *, html[data-mid] .wi * { will-change: auto; }
 /* background-clip: text обрезает хвост буквы при отрицательном
    межбуквенном интервале — «%» срезался с края. Запас справа и снизу. */
 .wi-num, .wi-big, .wi-k, .wi-acc { padding-right: 0.1em; padding-bottom: 0.06em; }
-.wi-badge { position: absolute; top: calc(64 * var(--s)); right: calc(16 * var(--s)); padding: calc(10 * var(--s)) calc(18 * var(--s)); font-size: calc(28 * var(--s)); }
+.wi-badge { position: absolute; top: calc(78 * var(--s)); right: calc(16 * var(--s)); padding: calc(9 * var(--s)) calc(16 * var(--s)); font-size: calc(24 * var(--s)); }
 .wi-big { font-size: calc(72 * var(--s)); white-space: nowrap; }
 .wi-big-pct { font-size: calc(36 * var(--s)); }
 .wi-vibe { --brand: linear-gradient(100deg, #6f86ff, #b07cff 50%, #ff7a9c); }
 @media (min-width: 768px) {
-  .wi-badge { top: calc(18 * var(--s)); right: calc(22 * var(--s)); padding: calc(12 * var(--s)) calc(22 * var(--s)); font-size: calc(38 * var(--s)); }
+  .wi-badge { top: calc(18 * var(--s)); right: calc(22 * var(--s)); padding: calc(10 * var(--s)) calc(16 * var(--s)); font-size: calc(30 * var(--s)); }
   .wi-big { font-size: calc(124 * var(--s)); }
   .wi-big-pct { font-size: calc(60 * var(--s)); }
 }
@@ -10689,6 +10707,14 @@ html[data-lite] .site-scrim {
   }
 }
 
+/* Шапка поверх прокрутки должна размывать страницу и в мобильных
+   режимах производительности, независимо от общих ограничений стекла. */
+@media (max-width: 1023px) and (orientation: portrait) {
+  html:root [data-site-header].header-glass {
+    backdrop-filter: blur(24px) saturate(1.7) brightness(1.04) !important;
+  }
+}
+
 /* ── Стекло за статус-баром (iPhone, телефон стоя) ──────────────────────────
    Шапка стоит от самого верха экрана (top: 0, viewport-fit=cover), её стекло
    — то же, что у строки меню: blur + saturate, полупрозрачный тон. Зона
@@ -10717,6 +10743,13 @@ html[data-lite] .site-scrim {
       rgba(11, 11, 16, 0) 100%
     );
   }
+}
+
+/* Сайт с иконки на рабочем столе: iOS размывает всё, что лежит под строкой с
+   часами, и поднятое на 22px меню уходило в эту дымку. Здесь меню начинается
+   строго под ней (Егор, 2026-12-24). data-app ставит скрипт в SiteShell. */
+@media (max-width: 767px) and (orientation: portrait) {
+  html[data-app] { --sat: env(safe-area-inset-top, 0px); }
 }
 
 /* ---------- Остров внизу и поиск (Егор, 2026-10-09, 2026-10-10) ----------
@@ -11457,3 +11490,137 @@ html[data-lite] .site-scrim {
 .glass-strip {
   background: none !important;
 }
+
+/* Телефон: фото блока — фон за текстом, как на компьютере, а не отдельная
+   резкая картинка над ним (Егор, 2026-12-24). Кадр ограничен по высоте:
+   секции бывают в несколько экранов, и на всю высоту от него осталась бы
+   узкая полоска. Верх и низ растворяются в фоне страницы. */
+@media (max-width: 639px), (max-width: 932px) and (max-height: 500px) and (pointer: coarse) {
+  [data-phone-photo] {
+    top: -5rem !important;
+    bottom: auto !important;
+    height: min(calc(100% + 10rem), 36rem);
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 24%, #000 46%, #000 60%, transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) 24%, #000 46%, #000 60%, transparent 100%) !important;
+  }
+  .dir-hero > [data-phone-photo] {
+    top: 0 !important;
+    mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 50%, transparent 100%) !important;
+  }
+  /* Одно ровное затемнение вместо трёх слоёв, рассчитанных на широкий экран. */
+  [data-phone-photo] img {
+    opacity: 0.4 !important;
+    filter: blur(3px) !important;
+    transform: scale(1.04) !important;
+    animation: none;
+  }
+  [data-phone-photo] img ~ div {
+    display: none;
+  }
+  .direction-photo {
+    object-position: var(--photo-focus, center) !important;
+  }
+  /* В шапке та же фотография уже стоит фоном: вторая, карточкой, не нужна. */
+  .dir-hero .visible-photo { display: none; }
+}
+
+@media (max-width: 639px) {
+  /* На коротких вводных страницах длинный путь может занять две строки. */
+  main:has(.mobile-crumb-entry) > .crumbs {
+    position: relative;
+    inset: auto;
+    padding-top: calc(3.5rem + 0.75rem);
+  }
+  main:has(.mobile-crumb-entry) > .crumbs .crumbs-step {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .mobile-crumb-entry {
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
+  .mobile-crumb-entry h1 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .smm-price-card {
+    background: var(--flat-card-bg);
+    border: var(--flat-card-border);
+    backdrop-filter: none;
+  }
+}
+
+/* Наложения (проверка 2026-12-24). */
+@media (max-width: 639px) {
+  /* Окна с формой: внизу своя полоса под круглый крестик, он не ложится на
+     варианты ответа. Одинаковое поле сверху держит окно по центру. */
+  .cm-pad {
+    padding-top: calc(var(--sat) + 1rem);
+    padding-bottom: calc(var(--voice-safe) + 0.9rem + calc(52 * var(--s)) + 0.75rem);
+  }
+  .cm-pad > .cm-scroll { max-height: 100%; }
+  /* После прокрутки стрелки «назад» и «наверх» стоят в боковых полях
+     страницы, а не на заголовках. */
+  .crumbs.is-scrolled .crumbs-back { transform: translateX(calc(-23 * var(--s))); }
+}
+@media (max-width: 639px) and (orientation: portrait) {
+  .scroll-top-btn { right: 0; place-items: center end; padding-right: 3px; }
+}
+/* Карусель акций: у соседних карточек виден только край картинки — их
+   размытый текст просвечивал из-под передней. */
+.hero-promo-card > span.relative, .hero-promo-badge { transition: opacity 0.25s ease; }
+.hero-promo-slot:not([data-offset="0"]):not([data-offset="-0"]) :is(.hero-promo-card > span.relative, .hero-promo-badge) { opacity: 0; }
+@media (min-width: 1024px) {
+  /* Страницы без большой шапки: надпись над заголовком стояла вплотную под
+     путём «Главная / SMM / Цены». */
+  main:has(> .crumbs) .mobile-crumb-entry { padding-top: 8rem; }
+}
+/* Ноутбук: колонка иконок справа занимает 52px от края, а поля страницы были
+   40px — карточки и кнопки заходили под иконки. У глав внутреннее поле шире
+   (1280px без своих отступов), поэтому им запас нужен и на 1366. */
+@media (min-width: 1024px) {
+  .chapter-layer.px-6 { padding-left: 4rem; padding-right: 4rem; }
+}
+@media (min-width: 1024px) and (max-width: 1329.98px) {
+  .max-w-7xl.px-6 { padding-left: 4rem; padding-right: 4rem; }
+}
+/* Бриф: под полосой с кнопками просвечивали ответы — подложка идёт до низа. */
+.hb-nav::after {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 100%;
+  height: calc(calc(72 * var(--s)) + env(safe-area-inset-bottom));
+  background: #0b0b10;
+}
+/* Слабые устройства: раскрытая карточка команды встаёт поверх абзаца, и он
+   просвечивал сквозь заливку 94%. Здесь она глухая. */
+html[data-lite] .team-pulse-card { background-color: rgb(14, 14, 22); }
+
+/* Переход между страницами (lib/nav-pace): пока новая страница в пути, под
+   шапкой бежит тонкая линия. Первые 120 мс её нет — готовая заранее страница
+   открывается раньше, чем линия успевает показаться. */
+.nav-wait {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 95;
+  height: 2px;
+  background: #fff;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+html[data-nav] .nav-wait {
+  opacity: 0.9;
+  transform: scaleX(0.9);
+  transition:
+    opacity 0.1s ease 0.12s,
+    transform 6s cubic-bezier(0.1, 0.7, 0.1, 1) 0.12s;
+}
+
+/* Раздел открыли нажатием, пока скрипты ещё ехали (data-quick, SiteShell):
+   заголовок и кнопки первого экрана видны сразу, без ожидания скриптов. */
+html[data-quick] .hero-split [style*="opacity"] { opacity: 1 !important; transform: none !important; }
+html[data-quick] .hero-split [style*="clip-path"] { clip-path: none !important; }

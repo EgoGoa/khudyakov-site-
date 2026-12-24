@@ -5,6 +5,7 @@ export const sites: BriefConfig = {
   id: "sites",
   title: "Бриф: Сайты",
   intro: "Расскажите о проекте — предложим структуру и смету",
+  short: ["type", "current", "current_url", "goal", "size", "deadline", "budget", "contact"],
   steps: [
     {
       id: "type",

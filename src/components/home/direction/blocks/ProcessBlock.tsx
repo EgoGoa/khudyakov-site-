@@ -7,6 +7,7 @@ import { DIRECTION_BEAT, EASE, STAGGER } from "@/lib/motion";
 import SectionStage from "../SectionStage";
 import SectionHead from "../SectionHead";
 import BlockMedia, { MEDIA_TEXT } from "../BlockMedia";
+import VisiblePhoto from "../VisiblePhoto";
 import { withAccent } from "../Accent";
 import { SPEED_CHOICES, useDirectionTask } from "../TaskContext";
 import TeamAskCard from "@/components/home/TeamAskCard";
@@ -48,6 +49,7 @@ export default function ProcessBlock({
               typed={process.typed}
               titleClassName="text-[2rem] sm:text-[2.6rem] lg:text-[2.9rem]"
             />
+            {process.visiblePhoto ? <VisiblePhoto photo={process.visiblePhoto} /> : null}
 
             <AnimatePresence mode="wait">
               {timeline ? (
@@ -83,7 +85,7 @@ export default function ProcessBlock({
             ) : null}
           </div>
 
-          <ol className="mt-14 lg:mt-0">
+          <ol className="mt-8 sm:mt-14 lg:mt-0 [&>li:last-child>div]:pb-0">
             {process.steps.map((step, i) => (
               <Appear
                 key={step.number}
@@ -91,7 +93,7 @@ export default function ProcessBlock({
                 from="up"
                 delay={DIRECTION_BEAT.content + i * STAGGER.tight}
               >
-                <div className={`relative grid gap-2 pb-12 pl-10 sm:grid-cols-[1fr] lg:pl-14 ${MEDIA_TEXT}`}>
+                <div className={`relative grid gap-2 pb-6 pl-10 sm:pb-12 sm:grid-cols-[1fr] lg:pl-14 ${MEDIA_TEXT}`}>
                   {/* Линия и точка. Линия обрывается на последнем шаге,
                       иначе она уходит в пустоту под блоком. */}
                   <span

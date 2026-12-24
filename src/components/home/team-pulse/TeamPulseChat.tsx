@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT_HINT, validContact } from "@/lib/lead";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
@@ -70,9 +71,12 @@ export default function TeamPulseChat({
     return () => clearTimeout(t);
   }, [data.chat]);
 
+  // Подсказка о контакте удлиняет форму: лента докручивается, чтобы кнопка
+  // отправки не ушла под край окна.
+  const contactHint = Boolean(phone.trim()) && !validContact(phone);
   useEffect(() => {
     feed.current?.scrollTo({ top: feed.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, typing, phase]);
+  }, [msgs, typing, phase, contactHint]);
 
   const current = phase === "brief" ? data.chat[step] : undefined;
 
@@ -152,7 +156,7 @@ export default function TeamPulseChat({
     }
   };
 
-  const canSend = name.trim() && phone.trim() && consent;
+  const canSend = name.trim() && validContact(phone) && consent;
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl bg-black/25 ring-1 ring-white/10">
@@ -236,6 +240,9 @@ export default function TeamPulseChat({
           <div className="mt-1 flex flex-col gap-2 rounded-2xl bg-white/[0.05] p-3 ring-1 ring-white/10">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Как тебя зовут" autoComplete="name" className="team-pulse-input" />
             <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Телефон или @telegram" autoComplete="tel" className="team-pulse-input" />
+            {contactHint && (
+              <p role="status" className="px-1 text-[calc(12*var(--s))] font-semibold leading-snug text-white/75">{CONTACT_HINT}</p>
+            )}
             <ConsentCheckbox checked={consent} onChange={setConsent} accent="glow" />
             <button type="button" disabled={!canSend || phase === "sending"} onClick={send} className="team-pulse-send">
               {phase === "sending" ? "Отправляю…" : `Отправить ${data.member.nameDative}`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { sureNavigate } from "@/lib/sure-nav";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { useRouter } from "@/i18n/navigation";
@@ -468,7 +469,7 @@ export default function WelcomeWidget({
   const go = useCallback(
     (href: string) => {
       onClose();
-      setTimeout(() => router.push(href), EXIT_BEFORE_ROUTE_MS);
+      setTimeout(() => sureNavigate(router, href), EXIT_BEFORE_ROUTE_MS);
     },
     [onClose, router]
   );

@@ -11,6 +11,7 @@ import SoundSystem from "@/components/layout/SoundSystem";
 import ConditionalFooter from "@/components/layout/ConditionalFooter";
 import VibeRail from "@/components/layout/VibeRail";
 import GlobalLead from "@/components/layout/GlobalLead";
+import NavPilot from "@/components/layout/NavPilot";
 import SkipIntro from "@/components/layout/SkipIntro";
 import VoiceAssistant from "@/components/layout/VoiceAssistant";
 import InstallApp from "@/components/layout/InstallApp";
@@ -127,7 +128,7 @@ const ORGANIZATION_LD = {
   telephone: "+79925111812",
   email: BRIEF_EMAIL,
   areaServed: { "@type": "Country", name: "Россия" },
-  sameAs: ["https://t.me/hdkv"],
+  sameAs: ["https://t.me/hdkv", "https://instagram.com/hud.service"],
 };
 
 // Название сайта в выдаче Google (над ссылкой вместо голого домена) и
@@ -139,6 +140,19 @@ const WEBSITE_LD = {
   alternateName: ["HUD SERVICE", "Худ сервис", "hud-service.ru"],
   url: `${SITE_URL}/`,
 };
+
+// Крестик стартового окна работает и до загрузки скриптов: прячем окно
+// флагом, по которому WelcomeOverlay его уже не покажет.
+const EARLY_CLOSE_SNIPPET =
+  "document.addEventListener('click',function(e){var h=document.documentElement,t=e.target;if(h.hasAttribute('data-welcome-ready')||!t||!t.closest||!(t.closest('.welcome-close')||t.classList.contains('welcome-shell')))return;h.setAttribute('data-welcome-snoozed','');if(window.__hdkvHtml)window.__hdkvHtml['data-welcome-snoozed']=''},true)";
+
+// Нажали ссылку, пока скрипты ещё едут (или React её не перехватил): браузер
+// откроет страницу обычной загрузкой. Это переход по сайту, а не новый заход,
+// поэтому заставка на новой странице не играет (флаг читает скрипт ниже и
+// WelcomeOverlay), а линия ожидания бежит сразу. Слушаем на window в конце
+// всплытия: если переход взял на себя React, событие уже отменено.
+const EARLY_NAV_SNIPPET =
+  "window.addEventListener('click',function(e){var t=e.target,a=t&&t.closest&&t.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.origin!==location.origin||a.pathname===location.pathname||/\\.[a-z0-9]+$/i.test(a.pathname))return;document.documentElement.setAttribute('data-nav','');if(/^(\\/en)?\\/(content|ai|sites|smm)(\\/|$)/.test(a.pathname))try{sessionStorage.setItem('hdkv_soft_nav','1')}catch(x){}});window.addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.removeAttribute('data-nav')})";
 
 export default async function SiteShell({
   locale,
@@ -170,16 +184,23 @@ export default async function SiteShell({
         {/* Marks weak devices / slow connections before first paint so the
             "lite" CSS (globals.css) applies with no flash — see lib/lite.ts. */}
         <script dangerouslySetInnerHTML={{ __html: LITE_DETECT_SNIPPET }} />
-        {/* Стартовое окно рендерится сервером и видно с первого кадра; если
-            посетитель недавно его закрыл, этот флаг прячет его ещё до
-            отрисовки — без вспышки окна (см. WelcomeOverlay). data-boot —
-            этап очереди загрузки (lib/boot-sequence), с первого кадра. */}
+        {/* Заставка — только при открытии или обновлении сайта и не чаще раза
+            в сутки (Егор, 2026-12-24: «чтобы не забирала много времени, места
+            и внимания»). Решает этот скрипт, до первого кадра: показываем —
+            сразу пишем отметку на сутки; иначе data-welcome-snoozed прячет
+            окно без вспышки, а WelcomeOverlay его не запускает.
+            hdkv_soft_nav — обычная загрузка по ходу перехода внутри сайта:
+            ещё и первый экран виден сразу (data-quick). data-boot — этап
+            очереди загрузки (lib/boot-sequence). __hdkvHtml — копия меток на
+            случай, если React пересоздаст страницу (NavPilot). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var h=document.documentElement;h.setAttribute('data-boot','0');if(/[?&]vibe(=|&|$)/.test(location.search))h.setAttribute('data-welcome-snoozed','');else if(/^(\\/en)?\\/(content|ai|sites|smm)(\\/|\\.html|$)/.test(location.pathname))h.setAttribute('data-welcome-open','')}catch(e){}",
+              "try{var h=document.documentElement;h.setAttribute('data-boot','0');if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)h.setAttribute('data-app','');var s=0,k='hdkv_welcome_snoozed_until',u=0,n=Date.now();try{s=sessionStorage.getItem('hdkv_soft_nav');sessionStorage.removeItem('hdkv_soft_nav');u=+localStorage.getItem(k)||0}catch(x){}if(s)h.setAttribute('data-quick','');if(s||u>n||/[?&]vibe(=|&|$)/.test(location.search)||!/^(\\/en)?\\/(content|ai|sites|smm)(\\/|\\.html|$)/.test(location.pathname))h.setAttribute('data-welcome-snoozed','');else{h.setAttribute('data-welcome-open','');try{localStorage.setItem(k,String(n+864e5))}catch(x){}}var m=window.__hdkvHtml={};h.getAttributeNames().forEach(function(a){if(a.indexOf('data-')===0)m[a]=h.getAttribute(a)})}catch(e){}",
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_CLOSE_SNIPPET }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_NAV_SNIPPET }} />
         {/* Событие установки приходит один раз и рано — ловим до гидратации. */}
         <script dangerouslySetInnerHTML={{ __html: BIP_SNIPPET }} />
         <script
@@ -236,6 +257,7 @@ export default async function SiteShell({
               <SiteSearch />
               <InstallApp />
               <GlobalLead />
+              <NavPilot />
               <SkipIntro />
               {/* Лишние стрелки вверх-вниз у края на телефоне убраны (Егор, 2026-10-03). */}
               {/* Кнопка «наверх» — здесь, а не в шаблонах страниц: она

@@ -6,6 +6,7 @@ import { DIRECTION_BEAT, STAGGER } from "@/lib/motion";
 import SectionStage from "../SectionStage";
 import BlockMedia from "../BlockMedia";
 import type { BlockMediaSpec, DirectionStat } from "../types";
+import StatValue from "./StatValue";
 
 // Полоса цифр под первым экраном.
 //
@@ -38,14 +39,12 @@ export default function StatsBand({
             «МЕЖДУНАРОДНЫЙ ОПЫТ»): они не переносились и распирали всю
             страницу горизонтальным скроллом. Отсюда узкий gap, меньший
             кегль числа и разрешённый перенос внутри слова. */}
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
           {stats.map((stat, i) => (
             <Appear key={stat.label} from="up" delay={DIRECTION_BEAT.eyebrow + i * STAGGER.normal}>
               <div className="relative">
-                <div className="break-words font-display text-[1.6rem] uppercase leading-none text-white sm:text-5xl">
-                  {stat.value}
-                </div>
-                <div className="mt-3 break-words font-display text-[calc(10*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white sm:tracking-[0.14em]">
+                <StatValue value={stat.value} className="[--stat:1.6rem] sm:[--stat:3rem]" />
+                <div className="mt-2 hyphens-auto break-words font-display text-[calc(10*var(--s))] uppercase leading-relaxed tracking-[0.08em] text-white sm:tracking-[0.14em]">
                   {stat.label}
                 </div>
               </div>

@@ -121,7 +121,7 @@ export default function Footer({ decor }: { decor?: ReactNode } = {}) {
             Telegram
           </a>
           <a
-            href="https://instagram.com/hudyakov.agency"
+            href="https://instagram.com/hud.service"
             target="_blank"
             rel="noopener noreferrer"
             className={pillClass}

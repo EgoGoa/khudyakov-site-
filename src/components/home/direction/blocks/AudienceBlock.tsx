@@ -8,6 +8,7 @@ import { DIRECTION_BEAT, STAGGER } from "@/lib/motion";
 import SectionStage from "../SectionStage";
 import SectionHead from "../SectionHead";
 import BlockMedia from "../BlockMedia";
+import VisiblePhoto from "../VisiblePhoto";
 import { withAccent } from "../Accent";
 import TeamAskCard from "@/components/home/TeamAskCard";
 import { TEAM } from "@/lib/team";
@@ -34,6 +35,7 @@ export default function AudienceBlock({
         <div className="lg:grid lg:grid-cols-[38%_1fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHead head={audience} titleClassName="text-[2rem] sm:text-[2.6rem] lg:text-[3rem]" />
+            {audience.visiblePhoto ? <VisiblePhoto photo={audience.visiblePhoto} /> : null}
             {audience.teamAsk ? (
               <div className="mt-8 max-w-sm">
                 <TeamAskCard

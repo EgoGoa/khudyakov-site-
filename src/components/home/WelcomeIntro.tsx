@@ -23,10 +23,10 @@ import { tr } from "@/i18n/tr";
 // Показывается при каждой загрузке сайта и при клике на логотип в шапке: путь
 // всегда начинается со знака (Егор, 2026-10-04). «В меню» ведёт сразу в меню.
 
-const SCENE_MS = 5000;
+const SCENE_MS = 3500;
 // Заставка окна стоит дольше, чем кажется нужным: на телефоне слова проявляются
 // медленнее, и при 1,3–2 с заголовок едва успевал прочитаться (Егор, 2026-10-04).
-const TITLE_MS = 3000;
+const TITLE_MS = 1500;
 
 // lite — слабое устройство или reduced motion: только прозрачность, без
 // размытия, сдвигов и бегущих цифр.
@@ -188,17 +188,18 @@ function Count({
   }, [to, delay, dur, lite]);
   // Ширина резервируется по итоговому числу: пока цифры бегут, блок не
   // растёт и не двигает соседей (значок рядом больше не «трясёт»).
-  const final = `${prefix}${to.toLocaleString(numLocale())}`;
+  // Число и знак валюты — одной строкой: на английской версии сумма
+  // пересчитывается в доллары целиком.
+  const shown = (n: number) => tr(`${n.toLocaleString(numLocale())}${suffix}`);
+  const final = `${prefix}${shown(to)}`;
   return (
     <span className="wi-count">
       <span className="wi-count-ghost" aria-hidden="true">
         {final}
-        {suffix}
       </span>
       <span className="wi-count-now">
         {prefix}
-        {v.toLocaleString(numLocale())}
-        {suffix}
+        {shown(v)}
       </span>
     </span>
   );
@@ -332,14 +333,14 @@ function S12() {
           </motion.g>
           <circle cx="70" cy="70" r="6" fill="#fff" />
         </svg>
-        <div className="wi-num wi-num--l wi-acc wi-mt wi-pulse" style={{ "--pd": "2.2s" } as CSSProperties}>
-          <Count to={30} prefix="−" suffix="%" delay={0.6} dur={1.6} />
+        <div className="wi-num wi-num--m wi-acc wi-mt wi-pulse" style={{ "--pd": "2.2s" } as CSSProperties}>
+          быстрее
         </div>
       </Tile>
       <Tile i={1}>
         <div className="wi-lbl">4 подрядчика</div>
         <div className="wi-num wi-num--m wi-mt">
-          6<small>недель</small>
+          4<small>договора</small>
         </div>
       </Tile>
       <Tile i={2} className="wi-edge">
@@ -347,7 +348,7 @@ function S12() {
           <Brand />
         </div>
         <div className="wi-num wi-num--m wi-acc wi-mt">
-          4<small>недели</small>
+          1<small>договор</small>
         </div>
       </Tile>
     </div>
@@ -367,7 +368,7 @@ function S13() {
   return (
     <div className="wi-bento" style={{ gridTemplateRows: "1fr" }}>
       <Tile i={0} className="wi-s2 wi-hot wi-col">
-        <div className="wi-lbl">Затраты за год</div>
+        <div className="wi-lbl">Затраты за год · пример расчёта</div>
         <div className="wi-num wi-num--l wi-mt-s">
           <Count to={384000} suffix=" ₽" delay={0.4} />
         </div>
@@ -416,7 +417,7 @@ function S13() {
                 </text>
               ))}
               <GreenDot cx={394} cy={182} r={2.4} />
-              <text x="400" y="186" fill="#EC4899">
+              <text x="400" y="186" fill="#EC4899" textAnchor="start">
                 HUD.
               </text>
             </g>
@@ -538,9 +539,9 @@ function S22() {
       </Tile>
       <Tile i={2} className="wi-s2 wi-hotb wi-col wi-growth">
         <div className="wi-growth-n">
-          <div className="wi-lbl">Эффективность страницы</div>
+          <div className="wi-lbl">Путь до заявки</div>
           <div className="wi-num wi-acc wi-mt-s">
-            <Count to={80} prefix="+" suffix="%" delay={0.9} />
+            короче
           </div>
           <DotArrow style={{ transform: "rotate(-35deg)", marginTop: 10 }} />
         </div>
@@ -732,7 +733,7 @@ function S32() {
   const lite = useLite();
   const notes = [
     { t: "Монтаж готов", s: "Посмотри и оставь правки", w: "сейчас" },
-    { t: "Акция недели", s: "−20% на сайт-визитку", w: "2 мин" },
+    { t: "Акция месяца", s: "−19% на сайт под ключ", w: "2 мин" },
     { t: "Скидка выросла", s: "Теперь **10%** на все заказы", w: "1 ч" },
   ];
   return (
@@ -837,8 +838,8 @@ const WINDOWS: { label: string; scenes: Scene[] }[] = [
         Body: S11,
       },
       {
-        title: "Запуск бренда **на 30% быстрее**",
-        why: "Без пауз между подрядчиками — **одна команда, один процесс.**",
+        title: "Запуск бренда **без простоев**",
+        why: "Не ждёте, пока подрядчики договорятся — **одна команда, один процесс.**",
         Body: S12,
       },
       {
@@ -913,9 +914,9 @@ export default function WelcomeIntro({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (!title) return;
-    const id = window.setTimeout(() => setTitle(false), lite ? 2800 : TITLE_MS);
+    const id = window.setTimeout(() => setTitle(false), TITLE_MS);
     return () => window.clearTimeout(id);
-  }, [title, w, lite]);
+  }, [title, w]);
 
   const goWindow = useCallback((k: number) => {
     setLeaving(true);

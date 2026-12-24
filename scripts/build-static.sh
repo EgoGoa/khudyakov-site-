@@ -10,8 +10,11 @@ DST="$SRC/../khudyakov-site-static"
 mkdir -p "$DST"
 rsync -a --delete \
   --exclude node_modules --exclude .next --exclude '.next-*' --exclude out --exclude .git \
-  --exclude _backups --exclude .claude --exclude 'hdkv-ai-static.zip' \
+  --exclude _backups --exclude khudyakov-site-codex --exclude .claude --exclude 'hdkv-ai-static.zip' \
   "$SRC/" "$DST/"
+# Версии пакетов сменились (например, обновили Next.js) — берём их копию целиком:
+# досыпание новых файлов к старым ниже смешало бы две версии.
+cmp -s "$SRC/node_modules/.package-lock.json" "$DST/node_modules/.package-lock.json" || rm -rf "$DST/node_modules"
 [ -d "$DST/node_modules" ] || cp -cR "$SRC/node_modules" "$DST/node_modules"
 # Новые зависимости (например next-intl) в уже скопированную папку доезжают
 # отдельно: существующие файлы не трогаем.
@@ -33,6 +36,7 @@ const nextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  experimental: { staleTimes: { static: 3600 } },
 };
 
 export default withNextIntl(nextConfig);
@@ -40,6 +44,9 @@ CFG
 
 # формы: /api/lead -> lead.php
 grep -rl 'fetch("/api/lead"' src | xargs perl -pi -e 's#fetch\("/api/lead"#fetch("/lead.php"#g'
+
+# вопрос агенту: /api/ask -> ask.php (ключ тот же, что у голосового)
+grep -rl 'fetch("/api/ask"' src | xargs perl -pi -e 's#fetch\("/api/ask"#fetch("/ask.php"#g'
 
 # голосовой ассистент: /api/voice -> voice.php, а инструкция и карта сайта
 # для ИИ — статичным файлом voice-data.json рядом с ним
@@ -70,6 +77,7 @@ perl -ni -e 'print unless /import \{ Analytics \} from "\@vercel\/analytics\/nex
 cp "$SRC/scripts/static-public/lead.php" public/lead.php
 cp "$SRC/scripts/static-public/voice.php" public/voice.php
 cp "$SRC/scripts/static-public/tts.php" public/tts.php
+cp "$SRC/scripts/static-public/ask.php" public/ask.php
 cp "$SRC/scripts/static-public/.htaccess" public/.htaccess
 
 npm run build

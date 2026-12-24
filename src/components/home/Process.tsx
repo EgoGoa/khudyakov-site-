@@ -346,11 +346,7 @@ export default function Process({
         // pairing, just two columns since /ai only carries one team card
         // here. Photo is a stock shot actually showing AI-generated
         // visuals (was the generic service-ai.jpg, Egor's ask, applied
-        // site-wide). Priced off the same real budget figure already
-        // published on this page's own portfolio chapter (AiPortfolio's
-        // "Личный бренд / Стартап" case — AI-generated promo content —
-        // "от 75 000 ₽") rather than the unrelated cheapest tariff:
-        // 75 000 → 60 000 ₽ at 20% off.
+        // site-wide). Price and the rule behind it live in lib/promos.ts.
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Appear from="up" delay={BEAT.cta} className="h-full">
             {/* Макс как сервис (TeamPulse) вместо карточки. */}

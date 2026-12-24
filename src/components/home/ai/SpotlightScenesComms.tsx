@@ -12,7 +12,7 @@ function CommsRules({ mini }: SceneProps) {
   const msgs = [true, false, true, false, true];
   return (
     <Frame>
-      <Headline value="98,2%" note="точность отсева спама и фишинга" mini={mini} />
+      <Headline value="Спам" note="и фишинг не доходят до менеджера" mini={mini} />
       {msgs.map((ok, i) => (
         <In key={i} at={1 + i}>
           <rect x="14" y={62 + i * 20} width="98" height="15" rx="7.5" fill={ok ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.03)"} stroke={ok ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.08)"} />
@@ -77,7 +77,7 @@ function CommsPriority({ mini }: SceneProps) {
   ];
   return (
     <Frame>
-      <Headline value="−47%" note="обращений требуют человека" mini={mini} />
+      <Headline value="Срочное" note="всегда наверху очереди" mini={mini} />
       {rows.map(([tag, line, weight], i) => (
         <In key={tag as string} at={1 + i}>
           <rect x="14" y={62 + i * 28} width="312" height="22" rx="8" fill={`rgba(255,255,255,${0.03 + (weight as number) * 0.07})`} stroke={i === 0 ? "var(--sp-from)" : "rgba(255,255,255,0.1)"} strokeOpacity={i === 0 ? 0.7 : 1} />
@@ -128,7 +128,7 @@ const COMMS = [CommsRules, CommsChannels, CommsPriority, CommsAuto];
 function CrmLayer({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="70%" note="рутины в CRM берёт на себя AI" mini={mini} />
+      <Headline value="Рутина" note="в CRM — на стороне AI" mini={mini} />
       <In at={1}>
         <rect x="14" y="94" width="312" height="64" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.14)" />
         <text x="26" y="110" fill="rgba(255,255,255,0.45)" fontSize="10.9" letterSpacing="1.2" fontFamily="inherit">ВАША CRM · АРХИВ СДЕЛОК НА МЕСТЕ</text>
@@ -155,7 +155,7 @@ function CrmScore({ mini }: SceneProps) {
   const leads = [["Анна · смета", 92], ["Игорь · вопрос", 61], ["Ольга · спам?", 18]];
   return (
     <Frame>
-      <Headline value="+15…20%" note="конверсия от одной приоритизации" mini={mini} />
+      <Headline value="Скоринг" note="горячие заявки — первыми" mini={mini} />
       {leads.map(([name, score], i) => (
         <In key={name as string} at={1 + i}>
           <rect x="14" y={62 + i * 32} width="312" height="26" rx="9" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.12)" />
@@ -175,7 +175,7 @@ function CrmRoute({ mini }: SceneProps) {
   const mgr = [["Маша", 0.8, "68%"], ["Дима", 0.4, "91%"], ["Саша", 0.9, "55%"]];
   return (
     <Frame>
-      <Headline value="+30…45%" note="конверсия без участия человека" mini={mini} />
+      <Headline value="Подбор" note="менеджера под каждую заявку" mini={mini} />
       <In at={1}>
         <rect x="14" y="88" width="66" height="30" rx="10" fill="url(#sp-ramp)" fillOpacity="0.25" stroke="var(--sp-from)" strokeOpacity="0.6" />
         <text x="47" y="107" textAnchor="middle" fill="#fff" fontSize="12.4" fontFamily="inherit">Заявка</text>
@@ -186,8 +186,8 @@ function CrmRoute({ mini }: SceneProps) {
           <rect x="140" y={60 + i * 32} width="186" height="24" rx="9" fill={i === 1 ? "rgba(255,255,255,0.09)" : "rgba(255,255,255,0.04)"} stroke={i === 1 ? "var(--sp-from)" : "rgba(255,255,255,0.1)"} strokeOpacity={i === 1 ? 0.7 : 1} />
           <text x="152" y={76 + i * 32} fill="#fff" fontSize="12.4" fontFamily="inherit">{name as string}</text>
           <text x="190" y={76 + i * 32} fill="rgba(255,255,255,0.45)" fontSize="10.9" fontFamily="inherit">загрузка</text>
-          <rect x="222" y={70 + i * 32} width="50" height="5" rx="2.5" fill="rgba(255,255,255,0.1)" />
-          <rect x="222" y={70 + i * 32} width={(load as number) * 50} height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
+          <rect x="248" y={70 + i * 32} width="32" height="5" rx="2.5" fill="rgba(255,255,255,0.1)" />
+          <rect x="248" y={70 + i * 32} width={(load as number) * 32} height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
           <text x="316" y={76 + i * 32} textAnchor="end" fill={i === 1 ? "var(--sp-from)" : "rgba(255,255,255,0.5)"} fontSize="12.4" fontWeight="700" fontFamily="inherit">{chance as string}</text>
         </In>
       ))}

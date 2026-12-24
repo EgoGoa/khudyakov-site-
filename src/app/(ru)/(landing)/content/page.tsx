@@ -136,7 +136,7 @@ export default function ContentServicePage() {
             </div>
           }
           minimal
-          intro={<>Полный цикл. <span className="kw">6 из 10 заказов</span> — постоянные клиенты.</>}
+          intro={<>Полный цикл. <span className="kw">Клиенты возвращаются</span> с новыми задачами.</>}
         />
         {/* Not "…под формат и площадку" any more: the ServicePicker above the
             deck and chapter 01 both already used that phrase, so it landed

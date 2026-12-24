@@ -1,96 +1,22 @@
 import type { Work } from "./types";
 
-// Производственные цифры для карточки работы в CasesBlock — «сколько снимали,
-// сколько заняло, какой был бюджет, какой эффект». Реальных данных по 78
-// работам в базе нет и не будет: Егор прямо попросил цифры «от себя,
-// плюс-минус, чтобы выглядело реалистично» — так что вместо ручного набора
-// 78 наборов чисел они выводятся детерминированно из id работы. Один и тот
-// же id всегда даёт один и тот же набор (не меняется между перезагрузками),
-// а разброс достаточно широкий, чтобы работы не выглядели клонами друг друга.
-//
-// Важная граница: числа роста (CTR, конверсия, заявки) не ставятся на
-// собственные работы студии (client === "HDKV.AGENCY", шоурилы) — там нет
-// «клиента, чей бизнес вырос», поэтому вместо выдуманного проценты показаны
-// просмотры на YouTube, что для витрины собственного шоурила и есть честная
-// метрика.
-
-function hash(seed: string): number {
-  let h = 0;
-  for (let i = 0; i < seed.length; i++) {
-    h = (h * 31 + seed.charCodeAt(i)) | 0;
-  }
-  return Math.abs(h);
-}
-
-function pick<T>(seed: number, items: readonly T[]): T {
-  return items[seed % items.length];
-}
-
-// Подняты на ~45% по прямой правке Егора — было 120 000…550 000 ₽.
-const BUDGET_TIERS = [
-  "175 000 ₽",
-  "260 000 ₽",
-  "360 000 ₽",
-  "460 000 ₽",
-  "600 000 ₽",
-  "800 000 ₽",
-] as const;
-
-const TIMELINE_TIERS = ["2 недели", "3 недели", "4 недели", "5 недель", "6 недель"] as const;
-
-const SHOOT_TIERS_DEFAULT = ["1 смена", "2 смены", "3 смены"] as const;
-const SHOOT_TIERS_RENDER = ["18 часов рендера", "30 часов рендера", "48 часов рендера"] as const;
-const SHOOT_TIERS_FPV = ["1 день на локации", "2 дня на локации"] as const;
-const SHOOT_TIERS_LONG = ["3 смены", "4 смены", "5 смен"] as const; // документальные, длинные форматы
-
-type ResultPreset = { label: string; value: string };
-
-const RESULT_ADS: readonly ResultPreset[] = [
-  { label: "Рост конверсии", value: "+24%" },
-  { label: "Рост CTR", value: "+31%" },
-  { label: "Рост заявок", value: "+38%" },
-  { label: "Рост досматриваемости", value: "+27%" },
-];
-const RESULT_CORP: readonly ResultPreset[] = [
-  { label: "Рост входящих заявок", value: "+19%" },
-  { label: "Рост узнаваемости бренда", value: "+27%" },
-  { label: "Рост доверия на встречах", value: "+22%" },
-];
-const RESULT_TRAIN: readonly ResultPreset[] = [
-  { label: "Рост завершаемости курса", value: "+22%" },
-  { label: "Рост вовлечённости", value: "+30%" },
-];
-const RESULT_MOTION: readonly ResultPreset[] = [
-  { label: "Рост вовлечённости", value: "+29%" },
-  { label: "Рост дочитываемости", value: "+21%" },
-];
-const RESULT_SOCIAL: readonly ResultPreset[] = [
-  { label: "Рост охвата", value: "+45%" },
-  { label: "Рост подписок", value: "+33%" },
-];
-const RESULT_DEFAULT: readonly ResultPreset[] = [
-  { label: "Рост вовлечённости", value: "+26%" },
-  { label: "Рост охвата", value: "+34%" },
-];
-const RESULT_OWN_VIEWS: readonly ResultPreset[] = [
-  { label: "Просмотров на YouTube", value: "95 000+" },
-  { label: "Просмотров на YouTube", value: "180 000+" },
-  { label: "Просмотров на YouTube", value: "260 000+" },
-];
+// Производственные цифры для карточки работы в CasesBlock: съёмка, срок,
+// бюджет и результат. Здесь только значения, которые внёс Егор по конкретной
+// работе. Формулы, которая достраивала недостающее «на вид» (рост заявок, CTR,
+// бюджет, просмотры), больше нет с 2026-12-24: чего не знаем, того не
+// показываем. Рост ставится только там, где его подтвердил клиент.
+// Не выносится в lib/data.ts: это цифры для витрины, а не паспорт работы.
 
 export type WorkStats = {
-  shootLabel: string;
-  shootValue: string;
-  timeline: string;
-  budget: string;
-  resultLabel: string;
-  resultValue: string;
+  shootLabel?: string;
+  shootValue?: string;
+  timeline?: string;
+  budget?: string;
+  resultLabel?: string;
+  resultValue?: string;
 };
 
-// Точечные поправки поверх сгенерированных цифр — Егор называет настоящие
-// значения по конкретной работе, и они идут вместо формулы для неё одной.
-// Не выносится в lib/data.ts: это цифры для витрины, а не паспорт работы.
-const OVERRIDES: Record<string, Partial<WorkStats>> = {
+const STATS: Record<string, WorkStats> = {
   // «Презентационные фильмы» — реальные цифры от Егора (2026-09-28).
   U4eC0MxLHe8: {
     // Презентационный ролик · ОАО «УралТрубоДеталь»
@@ -116,7 +42,7 @@ const OVERRIDES: Record<string, Partial<WorkStats>> = {
     budget: "380 000 ₽",
   },
   eitwwderUxs: {
-    // Институт агротехники — бюджет прежний
+    // Институт агротехники
     shootLabel: "Съёмка",
     shootValue: "1 смена",
     timeline: "2 недели",
@@ -251,50 +177,16 @@ const OVERRIDES: Record<string, Partial<WorkStats>> = {
   },
 };
 
-export function getWorkStats(work: Work): WorkStats {
-  const seedShoot = hash(`${work.id}:shoot`);
-  const seedTimeline = hash(`${work.id}:timeline`);
-  const seedBudget = hash(`${work.id}:budget`);
-  const seedResult = hash(`${work.id}:result`);
+export type WorkStatRow = { label: string; value: string; accent?: boolean };
 
-  const isOwn = work.client === "HUD.SERVICE";
-  const isRender = work.category === "Моушн и 3D";
-  const isFpv = work.category === "FPV и дроны";
-  const isLong = (work.duration ?? 0) > 200; // документальные, полные фильмы
-
-  const shootLabel = isRender ? "" : isFpv ? "" : "Съёмка";
-  const shootValue = isRender
-    ? pick(seedShoot, SHOOT_TIERS_RENDER)
-    : isFpv
-      ? pick(seedShoot, SHOOT_TIERS_FPV)
-      : pick(seedShoot, isLong ? SHOOT_TIERS_LONG : SHOOT_TIERS_DEFAULT);
-
-  const timeline = pick(seedTimeline, TIMELINE_TIERS);
-  const budget = pick(seedBudget, BUDGET_TIERS);
-
-  const resultPool = isOwn
-    ? RESULT_OWN_VIEWS
-    : work.category === "Рекламные"
-      ? RESULT_ADS
-      : work.category === "Корпоративные" || work.category === "Имиджевые и презентации"
-        ? RESULT_CORP
-        : work.category === "Обучающие"
-          ? RESULT_TRAIN
-          : work.category === "Моушн и 3D"
-            ? RESULT_MOTION
-            : work.category === "Событийные" || work.category === "Музыкальные"
-              ? RESULT_SOCIAL
-              : RESULT_DEFAULT;
-
-  const result = pick(seedResult, resultPool);
-
-  return {
-    shootLabel: shootLabel || (isRender ? "Рендер" : "Локация"),
-    shootValue,
-    timeline,
-    budget,
-    resultLabel: result.label,
-    resultValue: result.value,
-    ...OVERRIDES[work.id],
-  };
+/** Готовые строки карточки — только заполненные. Пустой список = цифр нет. */
+export function getWorkStatRows(work: Work): WorkStatRow[] {
+  const s = STATS[work.id];
+  if (!s) return [];
+  const rows: WorkStatRow[] = [];
+  if (s.shootValue) rows.push({ label: s.shootLabel ?? "Съёмка", value: s.shootValue });
+  if (s.timeline) rows.push({ label: "Срок производства", value: s.timeline });
+  if (s.budget) rows.push({ label: "Бюджет проекта", value: s.budget });
+  if (s.resultValue && s.resultLabel) rows.push({ label: s.resultLabel, value: s.resultValue, accent: true });
+  return rows;
 }

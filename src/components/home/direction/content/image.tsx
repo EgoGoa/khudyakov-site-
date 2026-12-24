@@ -41,6 +41,8 @@ export const imageContent: DirectionContent = {
     ),
     video: "/video/works/showreel-2018-hero.mp4",
     poster: "/images/works/showreel-2018-hero.jpg",
+    photo: "/images/directions/image-film/hero.webp",
+    photoPosition: "55% center",
     typed: "Настроение, с которым вас запоминают",
     teamAsk: {
       memberId: "egor",
@@ -58,7 +60,7 @@ export const imageContent: DirectionContent = {
   stats: [
     { value: "8 лет", label: "в видеопроизводстве" },
     { value: "350+", label: "клиентов" },
-    { value: "60%", label: "заказов — возвратные клиенты" },
+    { value: "Снова", label: "приходят клиенты, с которыми мы работали" },
     { value: "5 стран", label: "международный опыт" },
   ],
   statsMedia: { gradient: ACCENT, intensity: "quiet" },
@@ -101,10 +103,10 @@ export const imageContent: DirectionContent = {
       promise: "фильм, снимающий страх перед первым визитом",
     },
   ],
-  taskMedia: { gradient: TASK_GRADIENT, intensity: "medium" },
+  taskMedia: { photo: "/images/directions/image-film/task.webp", gradient: TASK_GRADIENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
 
   audience: {
-    media: { photo: "/images/stock/paint-pastel.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
+    media: { photo: "/images/directions/image-film/audience.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
     eyebrow: "Что вы получаете",
     align: "left",
     title: (
@@ -187,10 +189,10 @@ export const imageContent: DirectionContent = {
   },
 
   budgetMedia:
-  { photo: "/images/stock/desk-aerial.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/image-film/budget.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
 
   pricing: {
-    media: { photo: "/images/stock/wave-abstract.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", position: "75% 45%" },
+    media: { photo: "/images/directions/image-film/pricing.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Три пути старта",
     align: "right",
     title: (
@@ -253,7 +255,7 @@ export const imageContent: DirectionContent = {
   },
 
   process: {
-    media: { photo: "/images/stock/surreal-face.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/directions/image-film/process.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Как мы работаем",
     align: "sticky",
     title: (
@@ -308,7 +310,7 @@ export const imageContent: DirectionContent = {
   },
 
   faq: {
-    media: { gradient: ACCENT, intensity: "medium" },
+    media: { photo: "/images/directions/image-film/faq.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "FAQ",
     align: "right",
     title: (
@@ -345,7 +347,7 @@ export const imageContent: DirectionContent = {
   },
 
   assetsMedia:
-  { photo: "/images/stock/ink-black.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/image-film/assets.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   // Те же четыре сцены окошка ToolSpotlight (slug "image"), развёрнутые в
   // постоянные блоки — по аналогии с /content/presentation и /advertising.
@@ -354,7 +356,7 @@ export const imageContent: DirectionContent = {
       after: "task",
       memberId: "max",
       facts: [
-        { value: "60%", label: "заказов — возвратные клиенты" },
+        { value: "Снова", label: "приходят клиенты, с которыми мы работали" },
         { value: "24 ч", label: "на идею и смету" },
         { value: "1", label: "ощущение вместо перечня фактов" },
       ],
@@ -390,9 +392,11 @@ export const imageContent: DirectionContent = {
 
   close: {
     media: {
-      video: "/video/works/art99.mp4",
-      poster: "/images/works/art99.jpg",
-      intensity: "loud",
+      photo: "/images/directions/image-film/close.webp",
+      intensity: "medium",
+      sharp: true,
+      scrim: "full",
+      tone: "light",
     },
     eyebrow: "С чего начнём",
     align: "center",

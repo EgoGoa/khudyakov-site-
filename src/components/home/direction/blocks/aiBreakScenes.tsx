@@ -172,7 +172,7 @@ function PhoneSides({ left, ring, dest }: Sides) {
           <Card x={296} y={44} w={92} h={112} />
           <circle cx="342" cy="88" r="26" stroke={`${W}0.12)`} strokeWidth="6" />
           <circle cx="342" cy="88" r="26" stroke="url(#ab-ramp)" strokeWidth="6" strokeLinecap="round" pathLength="1" className="sp-draw" transform="rotate(-90 342 88)" />
-          <text x="342" y="95" textAnchor="middle" className="sp-figure" fill="#fff" fontSize="22">{ring.value}</text>
+          <text x="342" y="95" textAnchor="middle" className="sp-figure" fill="#fff" fontSize={fit(ring.value, 40, 22)}>{ring.value}</text>
           <text x="342" y="131" textAnchor="middle" fill="#fff" fontSize="9.5" fontWeight="700">{ring.unit}</text>
           <text x="342" y="145" textAnchor="middle" fill={`${W}0.85)`} fontSize="9">{ring.sub}</text>
         </g>
@@ -849,8 +849,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       caption: "ОДНА СЪЁМКА ТОВАРА",
       src: { title: "Фото товара", sub: "хоть с телефона", kind: "photo" },
       variants: ["Белый фон", "Интерьер", "Сезонный", "Инфографика", "Лайфстайл"],
-      counter: "×10",
-      counterSub: ["вариантов на том", "же бюджете"],
+      counter: "5",
+      counterSub: ["вариантов", "из одного фото"],
     }),
     scene(HubScene, {
       inputs: ["Фото", "Описание", "Референсы", "Артикулы"],
@@ -880,7 +880,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       caption: "ОДНА ИДЕЯ РОЛИКА",
       src: { title: "Идея ролика", sub: "и ваш продукт", kind: "video" },
       variants: ["Боль клиента", "От 1-го лица", "Демо продукта", "Отзыв", "Оффер"],
-      counter: "×10",
+      counter: "10",
       counterSub: ["заходов вместо", "одной ставки"],
     }),
     scene(DashScene, {
@@ -890,9 +890,9 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
         { label: "Обычный ролик", w: 0.77, text: "0,65%" },
       ],
       kpis: [
-        { v: "0,76%", s: "CTR AI-креативов" },
-        { v: "×4", s: "подача от 1-го лица" },
-        { v: "−50%", s: "цена клика" },
+        { v: "0,76%", s: "у AI · Taboola" },
+        { v: "До 10", s: "вариантов под тест" },
+        { v: "Рынок", s: "выбирает лучший" },
       ],
       footer: { text: "Новый ролик стоит как правка, а не как съёмка" },
     }),
@@ -916,13 +916,13 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       counterSub: ["голос спикера", "на всех языках"],
     }),
     scene(DashScene, {
-      title: "ЦЕНА ОДНОГО ЯЗЫКА",
+      title: "СРОК ЯЗЫКОВОЙ ВЕРСИИ",
       bars: [
-        { label: "Студийный дубляж", w: 0.8, text: "от 20 000 ₽" },
-        { label: "AI-локализация", w: 0.1, text: "в 10 раз дешевле" },
+        { label: "Студийный дубляж", w: 0.8, text: "недели" },
+        { label: "AI-локализация", w: 0.1, text: "часы" },
       ],
       kpis: [
-        { v: "×10", s: "разница в цене" },
+        { v: "0", s: "студийных смен" },
         { v: "Часы", s: "вместо недель" },
         { v: "Голос", s: "спикера на месте" },
       ],
@@ -1020,8 +1020,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       series: "down",
       marker: "фильтр включён",
       kpis: [
-        { v: "−47%", s: "обращений к людям" },
-        { v: "98,2%", s: "точность отсева" },
+        { v: "Типовое", s: "закрыто автоответом" },
+        { v: "Спам", s: "уходит в архив" },
         { v: "24/7", s: "без перерывов" },
       ],
       footer: { text: "Каждое решение фильтра видно и объяснимо" },
@@ -1064,8 +1064,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       series: "up",
       marker: "дожимать здесь",
       kpis: [
-        { v: "+15…20%", s: "от приоритизации" },
-        { v: "70%", s: "рутины на AI" },
+        { v: "Скоринг", s: "по вашей истории" },
+        { v: "Рутина", s: "на стороне AI" },
         { v: "2 недели", s: "до пилота" },
       ],
       footer: { text: "Видно заранее, где стоит дожимать, а где нет" },
@@ -1077,8 +1077,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       caption: "ОДНО ПИСЬМО",
       src: { title: "Базовое письмо", sub: "ваш шаблон", kind: "mail" },
       variants: ["Новичку", "Постоянному", "Уснувшему", "VIP", "После покупки"],
-      counter: "+41%",
-      counterSub: ["доход от AI-", "персонализации"],
+      counter: "5",
+      counterSub: ["версий", "одного письма"],
     }),
     scene(HubScene, {
       inputs: ["Реклама", "Поиск", "Соцсети", "Рассылка"],
@@ -1098,7 +1098,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       kpis: [
         { v: "A/B", s: "тест каждой версии" },
         { v: "5 дней", s: "до первой волны" },
-        { v: "+41%", s: "доход рассылок" },
+        { v: "Данные", s: "решают, а не вкус" },
       ],
       footer: { text: "Раскатываем версию, которая выиграла тест" },
     }),
@@ -1112,7 +1112,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       caption: "ВСЕ КАБИНЕТЫ В ОДНОМ",
       outTitle: "ОДИН ДАШБОРД",
       outRows: ["Расходы", "Заявки", "Продажи", "ROMI"],
-      dest: { big: "15 МИН", sub: "вместо трёх дней" },
+      dest: { big: "ОТЧЁТ", sub: "собран сам" },
     }),
     scene(DashScene, {
       title: "РАСХОДЫ И ЗАЯВКИ",
@@ -1163,7 +1163,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       marker: "через месяц",
       kpis: [
         { v: "1 мес", s: "контроль внедрения" },
-        { v: "41%", s: "видят эффект" },
+        { v: "Аудит", s: "до программы" },
         { v: "Факт", s: "а не ощущения" },
       ],
       footer: { text: "Видно по факту, изменилось ли поведение команды" },
@@ -1180,7 +1180,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       btn: "Оставить заявку",
       sections: ["Оффер", "Выгоды и кейсы", "Форма заявки"],
       left: { big: "КЛИК", sub: "с оплаченной рекламы" },
-      ring: { value: "6,6", unit: "% конверсия", sub: "в среднем" },
+      ring: { value: "6,6", unit: "% конверсия", sub: "медиана" },
       dest: { big: "ЗАЯВКА", sub: "а не просто клик" },
     }),
     scene(DashScene, {
@@ -1190,7 +1190,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
         { label: "+1 сек загрузки", w: 0.55, text: "−7%" },
       ],
       kpis: [
-        { v: "−7%", s: "за лишнюю секунду" },
+        { v: "−7%", s: "за секунду · Aberdeen" },
         { v: "Адаптив", s: "под любой экран" },
         { v: "Форма", s: "без лишних шагов" },
       ],
@@ -1216,7 +1216,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       btn: "Связаться",
       sections: ["Главная", "О компании", "Услуги и контакты"],
       left: { big: "0,05", sub: "сек на впечатление" },
-      ring: { value: "75", unit: "% судят", sub: "по дизайну" },
+      ring: { value: "1", unit: "экран", sub: "и всё понятно" },
       dest: { big: "ДОВЕРИЕ", sub: "с первого экрана" },
     }),
     scene(HubScene, {
@@ -1312,7 +1312,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       btn: "Смотреть",
       sections: ["Новый первый экран", "Понятное меню", "Быстрая загрузка"],
       left: { big: "0,05", sub: "сек на впечатление" },
-      ring: { value: "75", unit: "% судят", sub: "по дизайну" },
+      ring: { value: "UX", unit: "аудит", sub: "до дизайна" },
       dest: { big: "НОВЫЙ", sub: "образ бренда" },
     }),
     scene(DashScene, {
@@ -1320,9 +1320,9 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       series: "down",
       marker: "после редизайна",
       kpis: [
-        { v: "70%+", s: "отказов — к аудиту" },
+        { v: "Карта", s: "где люди уходят" },
         { v: "UX", s: "аудит по данным" },
-        { v: "−7%", s: "за лишнюю секунду" },
+        { v: "−7%", s: "за секунду · Aberdeen" },
       ],
       footer: { text: "Структура меняется по данным о поведении" },
     }),
@@ -1346,7 +1346,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       kind: "reel",
       stats: ["охват", "показы", "сохранения"],
       left: { big: "30,8%", sub: "средний охват Reels", icon: "dot" },
-      ring: { value: "2–3×", unit: "показов", sub: "к посту" },
+      ring: { value: "×2", unit: "охват", sub: "к карусели" },
       dest: { big: "ОХВАТ", sub: "новая аудитория" },
     }),
     scene(HubScene, {
@@ -1364,8 +1364,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       series: "up",
       marker: "донастройка",
       kpis: [
-        { v: "30,8%", s: "средний охват" },
-        { v: "2–3×", s: "показов к посту" },
+        { v: "30,8%", s: "охват · Socialinsider" },
+        { v: "×2", s: "к карусели и фото" },
         { v: "Отчёт", s: "каждый месяц" },
       ],
       footer: { text: "Съёмка, таргет и блогеры усиливают друг друга" },
@@ -1408,7 +1408,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       kind: "carousel",
       overlay: "Гид за 8 слайдов",
       stats: ["сохранения", "пересылки", "дочитали"],
-      left: { big: "3–4×", sub: "дольше внимание", icon: "dot" },
+      left: { big: "ШАГИ", sub: "слайд за слайдом", icon: "dot" },
       ring: { value: "4–8", unit: "постов", sub: "в месяц" },
       dest: { big: "ФИНАЛ", sub: "дочитали до конца" },
     }),
@@ -1426,7 +1426,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
         { label: "Reels", w: 0.74, text: "0,48–0,52%" },
       ],
       kpis: [
-        { v: "3–4×", s: "дольше внимание" },
+        { v: "Шаги", s: "слайд за слайдом" },
         { v: "4–8", s: "постов в месяц" },
         { v: "Отчёт", s: "по сохранениям" },
       ],
@@ -1441,8 +1441,8 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       overlay: "Ваш бренд",
       cta: "Подписаться",
       stats: ["показы", "клики", "подписки"],
-      left: { big: "TG", sub: "93,6 млн в России", icon: "dot" },
-      ring: { value: "90", unit: "% теряется", sub: "на пути к сайту" },
+      left: { big: "TG", sub: "ваша аудитория", icon: "dot" },
+      ring: { value: "0", unit: "переходов", sub: "на сайт" },
       dest: { big: "КАНАЛ", sub: "без перехода" },
     }),
     scene(HubScene, {
@@ -1496,7 +1496,7 @@ export const AI_BREAK_SCENES: Record<string, (React.ComponentType | undefined)[]
       ],
       kpis: [
         { v: "Замер", s: "по метрикам" },
-        { v: "+20%", s: "рост рынка" },
+        { v: "Факт", s: "против обещаний" },
         { v: "1", s: "тест формата" },
       ],
       footer: { text: "Результат замеряется по обещанным метрикам" },

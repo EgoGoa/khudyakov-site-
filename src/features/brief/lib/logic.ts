@@ -17,6 +17,9 @@ export function visibleSteps(config: BriefConfig, answers: Answers): Step[] {
   return config.steps.filter((s) => isVisible(s, answers));
 }
 
+/** Шаг входит в короткий бриф. */
+export const inShort = (config: BriefConfig, id: string) => !config.short || config.short.includes(id);
+
 export const todayISO = () => {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, "0");

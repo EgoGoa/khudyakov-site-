@@ -1,5 +1,6 @@
 "use client";
 
+import { validContact } from "@/lib/lead";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -326,7 +327,7 @@ function OrderSheet({
   const [phone, setPhone] = useState(contact?.contact ?? "");
   const [consent, setConsent] = useState(!!contact);
   const [state, setState] = useState<"form" | "sending" | "done" | "error">("form");
-  const ready = name.trim() && phone.trim() && consent && state !== "sending";
+  const ready = name.trim() && validContact(phone) && consent && state !== "sending";
 
   const send = async () => {
     if (!ready) return;
@@ -397,6 +398,7 @@ function OrderSheet({
             >
               <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Как к тебе обращаться" autoComplete="name" className="vibe-mode__field" />
               <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="Telegram или телефон" autoComplete="tel" className="vibe-mode__field" />
+              {phone.trim() && !validContact(phone) && <p role="status" className="px-1 text-xs text-white">Проверьте контакт: нужен полный номер или ник в Telegram.</p>}
               {!contact && (
                 <div className="mt-1 px-1 [&_label]:text-[calc(13*var(--s))] [&_label]:text-white">
                   <ConsentCheckbox checked={consent} onChange={setConsent} accent="glow" />

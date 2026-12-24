@@ -160,7 +160,7 @@ export default function CenterModal({
           role="dialog"
           aria-modal="true"
           aria-label={ariaLabel}
-          className={`fixed inset-0 z-[100] flex outline-none justify-center overflow-y-auto px-4 ${bare ? "pt-2 pb-10 sm:pt-3" : "py-10"} sm:px-6 ${
+          className={`fixed inset-0 z-[100] flex outline-none justify-center overflow-y-auto px-4 ${bare ? "pt-2 pb-10 sm:pt-3" : "cm-pad py-10"} sm:px-6 ${
             // Сцена входа гасит И размывает страницу под собой (см.
             // .welcome-backdrop в globals.css). Остальные окна только
             // затемняют: у них блюр живёт на собственном стекле карточки,
@@ -230,12 +230,13 @@ export default function CenterModal({
               // и отступы, а не появляется полоса прокрутки. Остальные окна
               // (бриф, вайб-режим блока) как были со скроллом, так и остаются:
               // там внутри длинная форма, которую ужать нечем.
-              translucent ? "max-h-[94vh] overflow-hidden" : "max-h-[85vh] overflow-y-auto"
+              translucent ? "max-h-[94vh] overflow-hidden" : "cm-scroll max-h-[85vh] overflow-y-auto"
             } ${
               translucent
                 ? "max-w-md px-5 py-6 sm:px-8 sm:py-8"
                 : compact
-                  ? "max-w-lg px-5 py-8 sm:px-8 sm:py-10"
+                  // Сверху своя полоса под крестик: заголовок слева попадал под него.
+                  ? "max-w-lg px-5 py-8 sm:px-8 sm:pb-10 sm:pt-[4.25rem]"
                   : "max-w-2xl px-6 py-10 sm:px-12 sm:py-14"
             }`}
           >

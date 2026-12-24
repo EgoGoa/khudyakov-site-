@@ -7,6 +7,7 @@
 // «загружается» с нуля до своего значения, а метка «Скоро» пульсирует
 // (только масштабом — свечение box-shadow даёт прямоугольные рамки).
 import { useEffect, useState, type CSSProperties } from "react";
+import { cardImage } from "@/lib/card-image";
 
 export type SoonVariant = "bento" | "ring" | "steps";
 
@@ -58,7 +59,7 @@ export default function SoonCardFace({
       className={`soon-face soon-v-${variant} ${live ? "is-live" : ""}`}
       style={{ "--soon-rgb": accent, "--soon-p": `${v}%` } as CSSProperties}
     >
-      <img src={image} alt="" aria-hidden="true" loading="lazy" className="soon-photo" />
+      <img src={cardImage(image)} alt="" aria-hidden="true" loading="lazy" className="soon-photo" />
       <span className="soon-scrim" aria-hidden="true" />
 
       {variant === "ring" && (

@@ -5,6 +5,7 @@ export const smm: BriefConfig = {
   id: "smm",
   title: "Бриф: SMM",
   intro: "Расскажите о проекте — предложим стратегию и контент-план",
+  short: ["service", "platforms", "industry", "goal", "production", "budget", "contact"],
   steps: [
     {
       id: "service",

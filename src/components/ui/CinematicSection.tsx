@@ -324,7 +324,8 @@ export default function CinematicSection({
   // Заголовок глав рисуется сразу, а тяжёлое (тело, декор) — только когда
   // глава открыта или догрета в простое: так страница открывается быстро.
   const ready = useChapterReady(index);
-  const instant = staged && alreadySeen && !zeroFirstRun;
+  const reduced = useReducedMotion();
+  const instant = Boolean(reduced) || (staged && alreadySeen && !zeroFirstRun);
   // `spacious` exists to give a chapter a full screen of room on a page that
   // has no deck — see the prop's own note. Inside a deck every pane already
   // *is* exactly one screen (`absolute inset-0`), so applying it there did
@@ -338,7 +339,6 @@ export default function CinematicSection({
   // keeps working unchanged on the plain-scroll pages that still pass it.
   const roomy = spacious && !staged;
   const { paneRef, bodyRef, footerRef } = useFitBodyToPane(staged && ready);
-  const reduced = useReducedMotion();
   // «Первый заход в главу»: запоминаем в момент, когда она встала на сцену, и
   // держим до ухода. Сама `instant` включается уже во время показа (глава
   // помечается увиденной), и метка data-late гасла бы посреди первой сборки.
@@ -408,7 +408,7 @@ export default function CinematicSection({
       ref={paneRef}
       id={!staged ? id : undefined}
       initial={false}
-      animate={!staged || reduced ? { opacity: active ? 1 : 0 } : entranceFor(kind, active)}
+      animate={!staged ? { opacity: 1 } : entranceFor(kind, active)}
       // Only transform and opacity are animated — a blur() on a full-screen
       // layer was tried and dropped: it forces a repaint of the whole stage on
       // every frame and made the swap visibly stutter.
@@ -478,7 +478,7 @@ export default function CinematicSection({
         }`}
       >
         {ready && decor && (
-          <motion.div initial={false} animate={active ? "on" : "off"} variants={reduced ? undefined : DECOR(instant)}>
+          <motion.div initial={false} animate={active ? "on" : "off"} variants={DECOR(instant)}>
             {decor}
           </motion.div>
         )}
@@ -502,7 +502,7 @@ export default function CinematicSection({
           }`}
         >
           <motion.h2
-            variants={reduced ? undefined : HEADER_TITLE(instant)}
+            variants={HEADER_TITLE(instant)}
             // -30% off the previous scale (text-4xl/6xl/6xl/7xl) — Egor's
             // ask site-wide: chapter titles were eating more vertical room
             // than the copy under them needed. Written as arbitrary rem
@@ -518,7 +518,7 @@ export default function CinematicSection({
 
           {intro && (
             <motion.p
-              variants={reduced ? undefined : HEADER_INTRO(instant)}
+              variants={HEADER_INTRO(instant)}
               // White and at reading size, not the 10–12px uppercase display
               // this used to be. Egor asked for the supporting line back at
               // the weight it carries on /sites, on every page — at the old
@@ -555,7 +555,7 @@ export default function CinematicSection({
           // заголовок живёт в самом теле. Шапка с «Digital / AI / Creative» и
           // карусель акций — не глава колоды, затвор их не трогает.
           initial={false}
-          animate={staged && !reduced && !headless ? { opacity: active ? 1 : 0 } : undefined}
+          animate={staged && !headless ? { opacity: active ? 1 : 0 } : undefined}
           transition={{
             duration: instant ? 0 : 0.4,
             delay: active && !instant ? BEAT.content - 0.15 : 0,
@@ -563,7 +563,7 @@ export default function CinematicSection({
           }}
         >
           {ready && bodyDecor && (
-            <motion.div initial={false} animate={active ? "on" : "off"} variants={reduced ? undefined : DECOR(instant)}>
+            <motion.div initial={false} animate={active ? "on" : "off"} variants={DECOR(instant)}>
               {bodyDecor}
             </motion.div>
           )}

@@ -1,6 +1,7 @@
 import * as React from "react";
 import { jsx as rawJsx } from "react/jsx-runtime";
 import { hashKey } from "@/i18n/hash";
+import { rubToUsd } from "@/i18n/usd";
 
 // Перевод всего выводимого текста на английской версии. Подмена jsx-runtime
 // (tsconfig: jsxImportSource) прогоняет каждую строку-потомка и текстовые
@@ -44,7 +45,12 @@ function plainFix(s: string): string {
 }
 
 function fixRub(s: string): string {
-  return s.replace(/(\d[\d \u00A0\u202F,.]*\d|\d)\s?₽/g, (_, n: string) => "₽" + fixNumbers(n));
+  // Диапазон «75 000 – 255 000 ₽»: знак валюты нужен и первой сумме.
+  const both = s.replace(
+    /(\d[\d \u00A0\u202F]*?)(\s?[–-]\s?)(\d[\d \u00A0\u202F]*)₽/g,
+    (_, a: string, dash: string, b: string) => "₽" + fixNumbers(a) + dash + "₽" + fixNumbers(b.trim()),
+  );
+  return both.replace(/(\d[\d \u00A0\u202F,.]*\d|\d)\s?₽/g, (_, n: string) => "₽" + fixNumbers(n));
 }
 
 function lookup(str: string): string | undefined {
@@ -56,7 +62,7 @@ function lookup(str: string): string | undefined {
     const m = re.exec(key2) ?? re.exec(key);
     if (m) {
       // части, подставленные в шаблон, переводим отдельно (названия, суммы)
-      return fixNumbers(tpl.replace(/\$(\d)/g, (_, i) => translate(m[Number(i)] ?? "")));
+      return fixNumbers(tpl.replace(/\$(\d)/g, (_, i) => translateRub(m[Number(i)] ?? "")));
     }
   }
   // «Заголовок — HUD.SERVICE», «Раздел · пункт»: переводим по частям
@@ -71,6 +77,11 @@ function lookup(str: string): string | undefined {
 
 /** Перевод одной строки (нужен зарегистрированный словарь; язык проверяет вызывающий). */
 export function translate(str: string): string {
+  return rubToUsd(translateRub(str));
+}
+
+// То же, но суммы ещё в рублях: доллары считаются один раз, на готовой строке.
+function translateRub(str: string): string {
   if (!dict) return str;
   // Суммы и дроби без кириллицы («50 000 ₽», «98,2%») → «₽50,000», «98.2%»
   if (!CYR.test(str)) return plainFix(str);

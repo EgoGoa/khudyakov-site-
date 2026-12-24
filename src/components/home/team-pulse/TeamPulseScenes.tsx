@@ -1021,8 +1021,8 @@ function MaxCreative() {
         </div>
         <div className="absolute inset-x-0 bottom-[calc(30*var(--s))] flex justify-center gap-6">
           {[
-            { v: "×3", t: "досмотры" },
-            { v: "×2", t: "репосты" },
+            { v: "↑", t: "досмотры" },
+            { v: "↑", t: "репосты" },
           ].map((m, i) => (
             <motion.div
               key={m.t}
@@ -1349,9 +1349,9 @@ function TanyaReach() {
         </div>
         <div className="absolute right-[calc(50*var(--s))] top-[calc(20*var(--s))] flex w-[calc(190*var(--s))] flex-col gap-4">
           {[
-            { t: "Просмотры", v: "×5" },
-            { t: "Сохранения", v: "×3" },
-            { t: "Заявки в директ", v: "+40%" },
+            { t: "Просмотры", v: "↑" },
+            { t: "Сохранения", v: "↑" },
+            { t: "Заявки в директ", v: "↑" },
           ].map((m, i) => (
             <motion.div
               key={m.t}

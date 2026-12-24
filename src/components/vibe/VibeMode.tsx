@@ -1,5 +1,7 @@
 "use client";
 
+import { sureNavigate } from "@/lib/sure-nav";
+import { validContact } from "@/lib/lead";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "@/i18n/navigation";
@@ -291,7 +293,7 @@ function VibeWindow({ onClose }: { onClose: () => void }) {
     // Пауза «собираю» — не для вида: за это время сфера разгорается, и
     // переход на лендинг читается как результат работы, а не прыжок.
     window.setTimeout(() => {
-      router.push(`/offer?p=${encodeAnswers(answers)}`);
+      sureNavigate(router, `/offer?p=${encodeAnswers(answers)}`);
       onClose();
     }, 2200);
   };
@@ -889,7 +891,7 @@ function Contact({
   const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
-  const ready = name.trim() && contact.trim() && consent && !sending;
+  const ready = name.trim() && validContact(contact) && consent && !sending;
 
   const submit = async () => {
     if (!ready) return;
@@ -956,6 +958,7 @@ function Contact({
           autoComplete="tel"
           className="vibe-mode__field"
         />
+        {contact.trim() && !validContact(contact) && <p role="status" className="px-1 text-xs text-white">Проверьте контакт: нужен полный номер или ник в Telegram.</p>}
         <div className="mt-1 px-1 [&_label]:text-[calc(13*var(--s))] [&_label]:text-white">
           <ConsentCheckbox checked={consent} onChange={setConsent} accent="glow" />
         </div>

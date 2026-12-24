@@ -207,13 +207,13 @@ function AdPlatform({ mini }: SceneProps) {
       <Headline value={AD_FIG[1].value} note={AD_FIG[1].note} mini={mini} />
       {rows.map((r, i) => {
         const y = 66 + i * 34;
-        const step = 204 / r.cuts;
+        const step = 196 / r.cuts;
         return (
           <In key={r.name} at={1 + i}>
             <rect x="14" y={y} width="312" height="26" rx="13" {...SOFT} />
             <text x="26" y={y + 16} fill="#fff" fontSize="13.2" fontWeight="600" fontFamily="inherit">{r.name}</text>
             {Array.from({ length: r.cuts }).map((_, k) => (
-              <rect key={k} x={78 + k * step} y={y + 6} width={step - 3} height="14" rx="3" fill="url(#sp-ramp)" fillOpacity={0.25 + (k % 3) * 0.15} />
+              <rect key={k} x={86 + k * step} y={y + 6} width={step - 3} height="14" rx="3" fill="url(#sp-ramp)" fillOpacity={0.25 + (k % 3) * 0.15} />
             ))}
             <text x="318" y={y + 16} textAnchor="end" fill={`${W}0.55)`} fontSize="11.6" fontFamily="inherit">{r.len}</text>
           </In>
@@ -287,7 +287,7 @@ const ADVERTISING = [AdHook, AdPlatform, AdFormats, AdPipeline];
 /* ═══ Имиджевые видео ═════════════════════════════════════════════ */
 
 const IMG_FIG: SceneFigure[] = [
-  { value: "60%", note: "заказов — возвратные клиенты", before: "Характеристики", after: "Ощущение вместо фактов" },
+  { value: "Чувство", note: "запоминают, а не факты", before: "Характеристики", after: "Ощущение вместо фактов" },
   { value: "без лого", note: "узнают по кадру", before: "Ролик как у всех", after: "Свой визуальный язык" },
   { value: "1 тон", note: "на весь ролик", before: "Звук и цвет врозь", after: "Один тон на всё" },
   { value: "1 ролик", note: "везде, где о вас судят", before: "Слова о себе", after: "Ощущение доверия" },
@@ -335,7 +335,7 @@ function ImgLanguage({ mini }: SceneProps) {
       ))}
       <In at={5}>
         <rect x="16" y="112" width="128" height="52" rx="10" {...SOFT} />
-        <text x="30" y="148" fill="#fff" fontSize="46.6" fontWeight="700" fontFamily="inherit">Aa</text>
+        <text x="28" y="151" fill="#fff" fontSize="36" fontWeight="700" fontFamily="inherit">Aa</text>
         <rect x="84" y="126" width="48" height="5" rx="2.5" fill={`${W}0.35)`} />
         <rect x="84" y="138" width="34" height="5" rx="2.5" fill={`${W}0.2)`} />
         <rect x="84" y="150" width="42" height="5" rx="2.5" fill={`${W}0.2)`} />
@@ -528,11 +528,11 @@ function AiHybrid({ mini }: SceneProps) {
   );
 }
 
-/** 04 · Варианты. Тот же бюджет — втрое больше идей на выбор. */
+/** 04 · Варианты. Несколько готовых идей на выбор. */
 function AiVariants({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="×3" note="варианта за ту же смету" mini={mini} />
+      <Headline value="Выбор" note="из нескольких готовых идей" mini={mini} />
       <In at={1}>
         <rect x="14" y="88" width="66" height="50" rx="10" {...SOFT} />
         <text x="47" y="116" textAnchor="middle" fill="#fff" fontSize="12.4" fontWeight="600" fontFamily="inherit">Бриф</text>
@@ -563,7 +563,7 @@ const AI_VIDEO_FIG: SceneFigure[] = [
   { value: "дни", note: "вместо недель на первую версию", before: "Нет локации — нет кадра", after: "Кадр из описания" },
   { value: "1 голос", note: "на любом языке", before: "Дубляж: недели работы", after: "Тот же голос, любой язык" },
   { value: "живое + AI", note: "в одном ролике", before: "Съёмка или ничего", after: "Камера + AI в одном" },
-  { value: "×3", note: "варианта за ту же смету", before: "Одна дорогая ставка", after: "Выбор из готовых идей" },
+  { value: "Выбор", note: "из нескольких готовых идей", before: "Одна дорогая ставка", after: "Выбор из готовых идей" },
 ];
 
 /* ═══ Графика и анимация ════════════════════════════════════════════ */
@@ -819,11 +819,11 @@ function ImgReturn({ mini }: SceneProps) {
   const c = 2 * Math.PI * 44;
   return (
     <Frame>
-      <Headline value="6 из 10" note="заказов — от тех, кто уже работал с нами" mini={mini} />
+      <Headline value="Снова" note="приходят те, кто уже работал с нами" mini={mini} />
       <In at={1}>
         <circle cx="100" cy="116" r="44" stroke={`${W}0.12)`} strokeWidth="10" />
-        <circle cx="100" cy="116" r="44" stroke="url(#sp-ramp)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${c * 0.6} ${c}`} transform="rotate(-90 100 116)" />
-        <text x="100" y="122" textAnchor="middle" fill="#fff" fontSize="31.0" fontWeight="700" fontFamily="inherit">60%</text>
+        <circle cx="100" cy="116" r="44" stroke="url(#sp-ramp)" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${c * 0.86} ${c}`} transform="rotate(-90 100 116)" />
+        <text x="100" y="122" textAnchor="middle" fill="#fff" fontSize="17" fontWeight="700" fontFamily="inherit">снова</text>
       </In>
       {["Вернулись", "Порекомендовали", "Новые"].map((t, i) => (
         <In key={t} at={2 + i}>

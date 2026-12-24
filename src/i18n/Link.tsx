@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import NextLink from "next/link";
 import { useLocale } from "next-intl";
 import { localizeHref } from "@/i18n/href";
+import { beginNav } from "@/lib/nav-pace";
 import type { Locale } from "@/i18n/routing";
 
 // Ссылка, которая сама ставит префикс /en на английской версии. Клиентский
@@ -11,7 +12,7 @@ import type { Locale } from "@/i18n/routing";
 // из заголовков запроса, и русские страницы перестали бы быть статичными.
 type Props = Omit<ComponentProps<typeof NextLink>, "locale"> & { locale?: Locale };
 
-export function Link({ href, locale, ...rest }: Props) {
+export function Link({ href, locale, onNavigate, ...rest }: Props) {
   const current = useLocale() as Locale;
   const lang = locale ?? current;
   const to =
@@ -20,5 +21,16 @@ export function Link({ href, locale, ...rest }: Props) {
       : href.pathname
         ? { ...href, pathname: localizeHref(href.pathname, lang) }
         : href;
-  return <NextLink href={to} {...rest} />;
+  // Предзагрузкой управляет одна очередь на весь сайт — NavPilot.
+  return (
+    <NextLink
+      href={to}
+      prefetch={false}
+      onNavigate={(e) => {
+        beginNav(typeof to === "string" ? to : (to.pathname ?? ""));
+        onNavigate?.(e);
+      }}
+      {...rest}
+    />
+  );
 }

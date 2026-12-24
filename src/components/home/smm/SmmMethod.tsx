@@ -123,7 +123,7 @@ export default function SmmMethod() {
             ролики: одни операторы, монтажёры и продюсер на проекте.
           </>
         }
-        primary={{ href: "/smm/cases", label: "Смотреть кейсы" }}
+        primary={{ href: "/works", label: "Смотреть работы" }}
         secondary={{ href: "/brief/smm", label: "Обсудить задачу" }}
         askCard={
           <>
@@ -136,12 +136,7 @@ export default function SmmMethod() {
                 service-smm.jpg) — a clapperboard, matching this specific
                 service (Egor's ask: pick the stock photo closest to the
                 service's own topic, not a generic page photo, everywhere
-                on the site). Priced off this service's own real price, not
-                the page's cheapest unrelated tariff (Egor's correction) —
-                see servicesByCategory.smm/pricingByCategory.smm; no
-                per-service price is published yet for "Съёмка и монтаж
-                контента", so 36 000/45 000 ₽ here is still the page's
-                cheapest-tariff placeholder pending Egor's real number. */}
+                on the site). Price and the rule behind it: lib/promos.ts. */}
             <div className="mt-8">
               <PromoCard
                 {...promo("smm-shooting")}
@@ -152,12 +147,12 @@ export default function SmmMethod() {
       >
         <Appear from="right" delay={BEAT.content} blurPx={18}>
           <div className="overflow-x-auto rounded-2xl bg-white/[0.045] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl backdrop-saturate-150">
-            <table className="w-full min-w-[calc(520*var(--s))] border-collapse text-left text-xs">
+            <table className="w-full min-w-[calc(520*var(--s))] lg:min-w-0 border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-paper/15">
                   <th
                     scope="col"
-                    className="p-3.5 font-display font-normal uppercase tracking-[0.1em] text-paper/40"
+                    className="p-3.5 lg:max-xl:px-2 font-display font-normal uppercase tracking-[0.1em] text-paper/40"
                   >
                     &nbsp;
                   </th>
@@ -165,7 +160,7 @@ export default function SmmMethod() {
                     <th
                       key={col}
                       scope="col"
-                      className={`p-3.5 font-display font-normal uppercase leading-tight tracking-tight ${
+                      className={`p-3.5 lg:max-xl:px-2 font-display font-normal uppercase leading-tight tracking-tight ${
                         i === 2 ? "text-[#c4a0ff]" : "text-paper/70"
                       }`}
                     >
@@ -177,13 +172,13 @@ export default function SmmMethod() {
               <tbody>
                 {COMPARE_ROWS.map((row) => (
                   <tr key={row.label} className="border-b border-paper/10 last:border-0">
-                    <th scope="row" className="p-3.5 font-sans font-medium text-paper/85">
+                    <th scope="row" className="p-3.5 lg:max-xl:px-2 font-sans font-medium text-paper/85">
                       {row.label}
                     </th>
                     {row.values.map((value, i) => (
                       <td
                         key={i}
-                        className={`p-3.5 leading-snug ${i === 2 ? "text-white" : "text-paper/60"}`}
+                        className={`p-3.5 lg:max-xl:px-2 leading-snug ${i === 2 ? "text-white" : "text-paper/60"}`}
                       >
                         {value}
                       </td>

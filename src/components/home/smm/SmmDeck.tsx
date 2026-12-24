@@ -11,6 +11,7 @@ import SoonCardFace from "@/components/ui/SoonCardFace";
 import SpotlightCopy from "@/components/home/ai/SpotlightCopy";
 import { spotlightFor } from "@/components/home/ai/spotlightData";
 import { SMM_ACCENT, SMM_SPOTLIGHT_PREFIX } from "@/components/home/ai/spotlightSmm";
+import { cardImage } from "@/lib/card-image";
 
 // Violet, this page's own accent — see .deck-card-glow in globals.css for
 // how this hands off to the hover glow.
@@ -132,7 +133,7 @@ function SmmCardFace({ id, image, step }: { id: string; image: string; step: num
       style={{ "--sp-from": SMM_ACCENT.from, "--sp-to": SMM_ACCENT.to } as CSSProperties}
     >
       <img
-        src={image}
+        src={cardImage(image)}
         alt=""
         aria-hidden="true"
         loading="lazy"

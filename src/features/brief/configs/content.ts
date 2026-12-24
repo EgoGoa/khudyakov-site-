@@ -5,6 +5,7 @@ export const content: BriefConfig = {
   id: "content",
   title: "Бриф: Создание контента",
   intro: "Расскажите о задаче — подготовим концепцию и смету",
+  short: ["format", "goal", "placement", "volume", "deadline", "budget", "contact"],
   steps: [
     {
       id: "format",

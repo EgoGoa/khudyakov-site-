@@ -44,6 +44,7 @@
   ],
   "exclude": [
     "node_modules",
-    "_backups"
+    "_backups",
+    "khudyakov-site-codex"
   ]
 }

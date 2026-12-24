@@ -42,6 +42,8 @@ export const presentationContent: DirectionContent = {
     // сразу с Крыма (Егор). Оригинал остаётся у /ai/ops.
     video: "/video/works/showreel-2024-crimea-hero.mp4",
     poster: "/images/works/showreel-2024-crimea-hero.jpg",
+    photo: "/images/directions/presentation/hero.webp",
+    photoPosition: "65% center",
     videoBlur: 4,
     deepInline: true,
     // Единственная печатающаяся точка на этой странице. На /content/advertising
@@ -108,14 +110,10 @@ export const presentationContent: DirectionContent = {
       promise: "компания, показанная так, как есть",
     },
   ],
-  taskMedia: { gradient: ACCENT, intensity: "medium" },
+  taskMedia: { photo: "/images/directions/presentation/task.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   audience: {
-    // Было наше видео (uraltrubodetal.mp4) — на quiet-размытии оно читалось
-    // как ровный чёрный фон без картинки. Блок про заказчика (первое лицо,
-    // маркетинг, HR), поэтому берём тематический сток — люди в кадре,
-    // чёткий, с затемнением слева, где стоит заголовок и текст.
-    media: { photo: "/images/stock/team-night-office.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
+    media: { photo: "/images/directions/presentation/audience.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left" },
     eyebrow: "Начинаем с вашей цели",
     align: "left",
     title: (
@@ -209,14 +207,11 @@ export const presentationContent: DirectionContent = {
     },
   },
 
-  // Стоковый кадр вместо градиента: блок «Бюджет и срок» — «бумажный», без
-  // собственного видео, и стоковый кадр про документы читается ближе к теме,
-  // чем ещё одно градиентное пятно.
   budgetMedia:
-  { photo: "/images/stock/planner-desk.webp", intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/presentation/budget.webp", intensity: "medium", sharp: true, scrim: "full" },
 
   pricing: {
-    media: { photo: "/images/stock/design-tablet.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+    media: { photo: "/images/directions/presentation/pricing.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Три пути старта",
     align: "right",
     title: (
@@ -279,7 +274,7 @@ export const presentationContent: DirectionContent = {
   },
 
   process: {
-    media: { photo: "/images/stock/statue-collage-cream.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/directions/presentation/process.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "Производство",
     align: "sticky",
     title: (
@@ -333,7 +328,7 @@ export const presentationContent: DirectionContent = {
   },
 
   faq: {
-    media: { gradient: ACCENT, intensity: "medium" },
+    media: { photo: "/images/directions/presentation/faq.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
     eyebrow: "FAQ",
     align: "right",
     title: (
@@ -370,7 +365,7 @@ export const presentationContent: DirectionContent = {
   },
 
   assetsMedia:
-  { photo: "/images/stock/wave-abstract.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  { photo: "/images/directions/presentation/assets.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   // Сцены окошка по смыслу: сценарий — после «зачем вам фильм», масштаб —
   // после кейсов, версии — после сметы, доверие — перед финалом.
@@ -408,7 +403,7 @@ export const presentationContent: DirectionContent = {
       after: "assets",
       memberId: "max",
       facts: [
-        { value: "6 из 10", label: "заказов — от вернувшихся клиентов" },
+        { value: "Снова", label: "приходят клиенты, с которыми мы работали" },
         { value: "5 стран", label: "проектов за рубежом" },
         { value: "1", label: "ссылка вместо сорока слайдов" },
       ],
@@ -417,13 +412,10 @@ export const presentationContent: DirectionContent = {
 
   close: {
     media: {
-      video: "/video/works/ivella.mp4",
-      poster: "/images/works/ivella.jpg",
-      // В кадре этой работы вшит текст (титры, спецификации,
-      // рекламные плашки). На базовом размытии он читается как
-      // чужая надпись посреди блока, на BLUR.heavy — как фактура.
-      blurPx: 11,
-      intensity: "loud",
+      photo: "/images/directions/presentation/close.webp",
+      intensity: "medium",
+      sharp: true,
+      scrim: "full",
     },
     eyebrow: "С чего начнём",
     align: "center",

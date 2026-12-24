@@ -150,8 +150,7 @@ function PresBriefBig() {
         <text x="303" y="172" fill="#fff" fontSize="7.6" style={{ fontSize: 7.6 }} fontWeight="700" fontFamily="inherit">с фильмом</text>
         <text x="379" y="172" textAnchor="end" fill="#fff" fontSize="7.6" style={{ fontSize: 7.6 }} fontWeight="700" fontFamily="inherit">3 мин</text>
         <rect x="303" y="177" width="8" height="6" rx="3" fill="url(#sb-ramp-x)" />
-        <text x="303" y="204" className="sp-figure" fill="url(#sb-ramp-x)" fontSize="17">×10</text>
-        <text x="345" y="204" fill="#fff" fontSize="8" fontWeight="700" fontFamily="inherit">быстрее</text>
+        <text x="303" y="203" fill="#fff" fontSize="7.6" style={{ fontSize: 7.6 }} fontWeight="700" fontFamily="inherit">пример расчёта</text>
       </In>
 
       {/* ── Удержание внимания ───────────────────────────────── */}
@@ -554,7 +553,7 @@ function PresTrustBig() {
 
       {/* ── Первая встреча по минутам ────────────────────────── */}
       <In at={6}>
-        <text x="12" y="262" {...LABEL}>ПЕРВАЯ ВСТРЕЧА</text>
+        <text x="12" y="262" {...LABEL}>ПЕРВАЯ ВСТРЕЧА · ПРИМЕР РАСЧЁТА</text>
         <text x="12" y="285" fill="#fff" fontSize="8" fontFamily="inherit">без фильма</text>
         <rect x="90" y="276" width={20 * M - 1.5} height="13" rx="4" fill={`${W}0.16)`} />
         <text x={90 + 10 * M} y="285.5" textAnchor="middle" fill="#fff" fontSize="7.4" fontFamily="inherit">рассказ о компании</text>
@@ -614,7 +613,7 @@ function AdHookBig() {
       <In at={1.4}>
         <path d="M 40 220 L 40 300" stroke="var(--sp-to)" strokeWidth="1.4" strokeDasharray="2 3" className="sp-flow" />
         <path d="M 30 220 L 50 220 L 40 232 Z" fill="var(--sp-to)" className="sp-pulse" />
-        <text x="22" y="316" fill="#fff" fontSize="7.6" fontWeight="700" fontFamily="inherit">80% пролистнут</text>
+        <text x="22" y="316" fill="#fff" fontSize="7.6" fontWeight="700" fontFamily="inherit">часть пролистнёт</text>
         <text x="22" y="326" fill={`${W}0.88)`} fontSize="7.2" fontFamily="inherit">в первые 3 сек</text>
       </In>
 
@@ -951,9 +950,9 @@ function ImgMoodBig() {
     { t: "Команда 6 человек", c: I_CORAL },
   ];
   const memory = [
-    { t: "Факты", v: 12, c: I_GOLD },
-    { t: "Логотип", v: 24, c: "var(--glow)" },
-    { t: "Настроение", v: 81, c: I_ROSE },
+    { t: "Факты", v: 12, l: "мало", c: I_GOLD },
+    { t: "Логотип", v: 24, l: "отчасти", c: "var(--glow)" },
+    { t: "Настроение", v: 81, l: "надолго", c: I_ROSE },
   ];
   return (
     <BigFrame>
@@ -1006,7 +1005,7 @@ function ImgMoodBig() {
           <text x="12" y={210 + i * 34} fill="#fff" fontSize="8.6" fontWeight="700" fontFamily="inherit">{m.t}</text>
           <rect x="100" y={200 + i * 34} width="288" height="18" rx="9" fill={`${W}0.06)`} />
           <rect x="100" y={200 + i * 34} width={2.88 * m.v} height="18" rx="9" fill={m.c} fillOpacity={i === 2 ? 0.85 : 0.5} className={i === 2 ? "sp-pulse" : undefined} />
-          <text x={388} y={213 + i * 34} textAnchor="end" fill="#fff" fontSize="8.2" fontWeight="700" fontFamily="inherit">{m.v}%</text>
+          <text x={388} y={213 + i * 34} textAnchor="end" fill="#fff" fontSize="8.2" fontWeight="700" fontFamily="inherit">{m.l}</text>
         </In>
       ))}
 
@@ -1543,7 +1542,7 @@ function AiVideoVariantsBig() {
     <BigFrame>
       <In at={0}>
         <text x="12" y="22" {...LABEL}>ОДНА СМЕТА — ТРИ ВАРИАНТА</text>
-        <text x="388" y="22" textAnchor="end" fill={`${W}0.75)`} fontSize="9.4" fontFamily="inherit">отклик в тесте</text>
+        <text x="388" y="22" textAnchor="end" fill={`${W}0.75)`} fontSize="9.4" fontFamily="inherit">отклик в тесте · пример</text>
       </In>
 
       <In at={0.4}>

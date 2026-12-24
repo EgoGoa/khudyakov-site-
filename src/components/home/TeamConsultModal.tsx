@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT_HINT, validContact } from "@/lib/lead";
 import Image from "next/image";
 import { useState } from "react";
 import CenterModal from "@/components/ui/CenterModal";
@@ -51,7 +52,7 @@ export default function TeamConsultModal({
 
   const close = onClose;
 
-  const canSend = name.trim() && contact.trim() && consent;
+  const canSend = name.trim() && validContact(contact) && consent;
 
   const submit = async () => {
     setScreen("sending");
@@ -109,6 +110,9 @@ export default function TeamConsultModal({
                   className="w-full rounded-lg border border-paper/15 bg-paper/[0.04] px-4 py-3 text-sm text-paper placeholder:text-paper/35 transition focus:border-glow focus:outline-none"
                 />
               </div>
+              {contact.trim() && !validContact(contact) && (
+                <p role="status" className="text-xs text-paper/75">{CONTACT_HINT}</p>
+              )}
               <div className="relative">
                 <textarea
                   value={message}

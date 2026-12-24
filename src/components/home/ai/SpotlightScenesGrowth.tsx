@@ -13,7 +13,7 @@ function PersSegments({ mini }: SceneProps) {
   const groups = [["Новички", 3], ["Постоянные", 5], ["Купили", 2], ["Смотрели", 4]] as const;
   return (
     <Frame>
-      <Headline value="57%" note="маркетологов уже персонализируют" mini={mini} />
+      <Headline value="Сегменты" note="по поведению, а не по догадкам" mini={mini} />
       {Array.from({ length: 14 }).map((_, i) => (
         <In key={i} at={1 + i * 0.15}>
           <circle cx={26 + (i % 7) * 15} cy={78 + Math.floor(i / 7) * 16} r="4.5" fill="rgba(255,255,255,0.3)" />
@@ -90,7 +90,7 @@ function PersVersions({ mini }: SceneProps) {
 function PersTest({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="+41%" note="дохода от персонализации рассылок" mini={mini} />
+      <Headline value="A/B/C" note="тест каждой версии" mini={mini} />
       {[["A", 38, false], ["B", 52, false], ["C", 96, true]].map(([k, h, win], i) => (
         <In key={k as string} at={1 + i}>
           <rect x={40 + i * 90} y={160 - (h as number) * 0.78} width="56" height={(h as number) * 0.78} rx="8" fill="url(#sp-ramp)" fillOpacity={win ? 0.75 : 0.2} stroke={win ? "var(--sp-from)" : "rgba(255,255,255,0.15)"} />
@@ -186,7 +186,7 @@ function AnAnomaly({ mini }: SceneProps) {
 function AnExplain({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="15 мин" note="вместо 3 дней на отчёт" mini={mini} />
+      <Headline value="Причина" note="рядом с каждой цифрой" mini={mini} />
       <In at={1}>
         <rect x="14" y="62" width="120" height="94" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.13)" />
         <text x="26" y="80" fill="rgba(255,255,255,0.45)" fontSize="10.9" letterSpacing="1.1" fontFamily="inherit">ЦЕНА ЗАЯВКИ</text>
@@ -216,7 +216,7 @@ function TrAudit({ mini }: SceneProps) {
   const roles = [["Менеджеры", 0.8], ["Дизайнеры", 0.35], ["Продюсеры", 0.55], ["Монтаж", 0.15]] as const;
   return (
     <Frame>
-      <Headline value="41%" note="видят влияние на результат команды" mini={mini} />
+      <Headline value="Аудит" note="привычек команды до программы" mini={mini} />
       {roles.map(([name, use], i) => (
         <In key={name} at={1 + i}>
           <text x="14" y={78 + i * 24} fill="rgba(255,255,255,0.8)" fontSize="12.4" fontFamily="inherit">{name}</text>

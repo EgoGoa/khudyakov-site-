@@ -4,22 +4,24 @@
 // хостинга; если запрос оборвался или завис, Next молча оставляет старую
 // страницу, а шапка уже показывает новую.
 //
-//   • Через HARD_FALLBACK_MS проверяем адрес: если мы всё ещё не там, куда
+//   • Через HARD_FALLBACK_MS (12 с: раньше стояло 5, и на медленной связи
+//     перезагрузка обрывала почти готовый переход) проверяем адрес: если мы всё ещё не там, куда
 //     шли (и это по-прежнему последний запрошенный переход), загружаем
 //     страницу заново обычным переходом браузера.
 import type { useRouter } from "@/i18n/navigation";
 import { localizeHref } from "@/i18n/href";
+import { beginNav } from "@/lib/nav-pace";
 
 type Router = ReturnType<typeof useRouter>;
 
 export const SOFT_NAV_KEY = "hdkv_soft_nav";
-const HARD_FALLBACK_MS = 5000;
+const HARD_FALLBACK_MS = 12000;
 
 let latest = 0;
 const clean = (p: string) => p.replace(/\/+$/, "") || "/";
 
 /** Страховка для перехода, который уже запускает кто-то другой (например,
- *  <Link>): обычная загрузка, если через 5 с мы не там. */
+ *  <Link>): обычная загрузка, если через HARD_FALLBACK_MS мы не там. */
 export function guardNavigation(path: string, ms: number = HARD_FALLBACK_MS) {
   // Роутер next-intl сам добавляет /en; страховке нужен настоящий адрес.
   const href = localizeHref(path);
@@ -40,6 +42,7 @@ export function guardNavigation(path: string, ms: number = HARD_FALLBACK_MS) {
 }
 
 export function sureNavigate(router: Router, href: string, opts?: { scroll?: boolean; fallbackMs?: number }) {
+  beginNav(localizeHref(href));
   guardNavigation(href, opts?.fallbackMs);
   router.push(href, opts);
 }

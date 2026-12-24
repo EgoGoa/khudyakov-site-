@@ -27,7 +27,7 @@ rsync -az --delete --human-readable --stats \
   --exclude '.well-known' --exclude 'cgi-bin' \
   --exclude '/spiral/' --exclude '/spiral-backup-*/' \
   --filter 'P /spiral/' --filter 'P /spiral-backup-*/' \
-  --filter 'P _next/static/' \
+  --filter 'P _next/static/**' \
   -e "ssh -i $KEY -o IdentitiesOnly=yes -o BatchMode=yes" \
   "$@" "$OUT/" "$REMOTE:$REMOTE_DIR"
 

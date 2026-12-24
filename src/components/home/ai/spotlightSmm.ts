@@ -23,7 +23,7 @@ type SmmCopy = {
 const COPY: Record<string, SmmCopy> = {
   reels: {
     short: "Reels",
-    tagline: "Средний охват Reels — 30,8%, вдвое выше обычного поста",
+    tagline: "Средний охват Reels — 30,8%, вдвое выше карусели и фото",
     image: "/images/stock/smm-phone-bokeh.webp",
     benefits: [
       { label: "Сценарий", punch: "Идея", text: "Идея и раскадровка под конкретный ролик, а не универсальный шаблон «под любой продукт».", accent: "не универсальный шаблон" },
@@ -45,7 +45,7 @@ const COPY: Record<string, SmmCopy> = {
   },
   carousel: {
     short: "Карусели",
-    tagline: "Вовлечённость выше Reels — 0,50–0,55% во 2 кв. 2026",
+    tagline: "Вовлечённость выше, чем у Reels: 0,50–0,55%",
     image: "/images/stock/dj-neon.webp",
     benefits: [
       { label: "Структура", punch: "План", text: "Планируем количество слайдов и что на каждом из них — до того, как начинается оформление.", accent: "до того, как начинается оформление" },
@@ -56,7 +56,7 @@ const COPY: Record<string, SmmCopy> = {
   },
   ads: {
     short: "Таргет",
-    tagline: "До 90% аудитории теряется на переходе — воронка остаётся внутри площадки",
+    tagline: "Воронка остаётся внутри площадки — без потерь на переходе",
     image: "/images/stock/brain-circuit.webp",
     benefits: [
       { label: "Площадки", punch: "Точность", text: "VK Реклама и Telegram Ads — настраиваем там, где реально находится ваша аудитория, а не везде сразу ради галочки.", accent: "не везде сразу ради галочки" },
@@ -67,7 +67,7 @@ const COPY: Record<string, SmmCopy> = {
   },
   bloggers: {
     short: "Блогеры",
-    tagline: "94% интеграций в России укладываются в бюджет одного рекламного ролика",
+    tagline: "94% блогеров в России берут рекламу с бюджетом до 100 тыс. ₽",
     image: "/images/stock/vr-neon-triangle.webp",
     benefits: [
       { label: "Подбор", punch: "Подбор", text: "Смотрим на состав аудитории и вовлечённость блогера, а не на число подписчиков само по себе.", accent: "не на число подписчиков само по себе" },

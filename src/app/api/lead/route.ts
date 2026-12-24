@@ -13,6 +13,8 @@ type LeadPayload = {
   type:
     | "call"
     | "consult"
+    | "brief"
+    | "question"
     | "brief-content"
     | "brief-general"
     | "brief-ai"
@@ -34,6 +36,8 @@ type LeadPayload = {
 const TYPE_LABEL: Record<LeadPayload["type"], string> = {
   call: "Заказать звонок",
   consult: "Консультация с продюсером",
+  brief: "Бриф со страницы услуги",
+  question: "Вопрос с сайта",
   "brief-content": "Бриф: создание контента",
   "brief-general": "Общий бриф",
   // The three direction briefs (/brief/ai, /brief/smm, /brief/sites) — same

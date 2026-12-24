@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { preload } from "react-dom";
 import { markMediaReady } from "@/lib/boot-sequence";
+import { whenRoutesReady } from "@/lib/nav-pace";
 
 // Шоурил за заголовком шапки. Егор (2026-10-03): он должен включаться сразу —
 // при любой скорости интернета, с VPN и без. Поэтому:
 //
-//  1. Ролик лежит на самом сайте (никакого YouTube и чужих серверов) и
-//     стоит в HTML с первой секунды: <video> рисуется сервером, а не
-//     появляется после загрузки скриптов, как было (`useEffect` →
-//     `loadReel`). Браузер начинает качать его, пока скрипты ещё в пути.
+//  1. Ролик лежит на самом сайте (никакого YouTube и чужих серверов).
+//     <video> с кадром-постером стоит в HTML с первой секунды, а сам файл
+//     начинает качаться следом за страницами разделов (NavPilot), не позже
+//     чем через 2,5 с. Егор, 2026-12-24: сначала необходимое, потом по
+//     важности. Раньше ролик шёл первым и занимал всю сеть, и нажатия в
+//     шапке ждали его по 3–5 с. Телефон качает сразу свой файл.
 //  2. Сначала всегда играет лёгкая нарезка (640px, ~290 кбит/с, moov-атом
 //     в начале файла — играет, не дожидаясь конца загрузки). Кадр-постер
 //     под ним держит место, пока идут первые байты.
@@ -42,27 +44,27 @@ function canUpgrade() {
 }
 
 export default function HeroReel({ className }: { className: string }) {
-  // Подсказка браузеру из <head>: начать качать лёгкую версию сразу, с
-  // высоким приоритетом. Без неё на медленной связи ролик вставал в очередь
-  // за скриптами и стартовал на секунды позже (замер Chrome со связью 3G).
-  // Подсказка по ширине: телефон качает свой файл, остальные — лёгкую версию.
-  preload(LITE, { as: "video", fetchPriority: "high", media: "(min-width: 900px)" });
-  preload(PHONE, { as: "video", fetchPriority: "high", media: "(max-width: 899.98px)" });
   const liteRef = useRef<HTMLVideoElement>(null);
   const hdRef = useRef<HTMLVideoElement>(null);
   const [hdMounted, setHdMounted] = useState(false);
   const [hdShown, setHdShown] = useState(false);
   const [liteGone, setLiteGone] = useState(false);
 
-  // Телефон: подменяем лёгкую версию на затемнённую раньше первого кадра.
+  // Телефон: свой кадр-постер раньше первой отрисовки.
   useLayoutEffect(() => {
-    const v = liteRef.current;
-    if (!v || window.innerWidth >= 900 || v.getAttribute("src") === PHONE) return;
-    v.poster = POSTER_PHONE;
-    v.src = PHONE;
-    v.load();
-    v.play().catch(() => {});
+    if (liteRef.current && window.innerWidth < 900) liteRef.current.poster = POSTER_PHONE;
   }, []);
+
+  useEffect(
+    () =>
+      whenRoutesReady(() => {
+        const v = liteRef.current;
+        if (!v || v.getAttribute("src")) return;
+        v.src = window.innerWidth < 900 ? PHONE : LITE;
+        v.play().catch(() => {});
+      }),
+    [],
+  );
 
   // Автозапуск: событие canplay могло прийти ещё до гидрации — тогда
   // обработчик React его не увидел, поэтому состояние проверяем сами.
@@ -71,7 +73,7 @@ export default function HeroReel({ className }: { className: string }) {
     if (!v) return;
     if (v.readyState >= 3) markMediaReady();
     const kick = () => {
-      if (v.paused) v.play().catch(() => {});
+      if (v.paused && v.getAttribute("src")) v.play().catch(() => {});
     };
     kick();
     // Автозапуск запрещён — ждём первого жеста и запускаем.
@@ -85,18 +87,35 @@ export default function HeroReel({ className }: { className: string }) {
   }, []);
 
   // Апгрейд до полного качества: только когда лёгкая версия уже играет, а
-  // связь и экран позволяют.
+  // связь и экран позволяют. 4 МБ полной версии не должны спорить за сеть со
+  // скриптами и картинками, поэтому ждём полной загрузки страницы и
+  // небольшой паузы, и качаем, только если шапка ещё на экране.
   useEffect(() => {
     const v = liteRef.current;
     if (!v || !canUpgrade()) return;
     let timer = 0;
+    let io: IntersectionObserver | null = null;
+    const whenVisible = () => {
+      io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io?.disconnect();
+        setHdMounted(true);
+      });
+      io.observe(v);
+    };
+    const afterLoad = () => {
+      timer = window.setTimeout(whenVisible, 1200);
+    };
     const start = () => {
-      timer = window.setTimeout(() => setHdMounted(true), 1200);
+      if (document.readyState === "complete") afterLoad();
+      else window.addEventListener("load", afterLoad, { once: true });
     };
     if (!v.paused && v.readyState >= 3) start();
     else v.addEventListener("playing", start, { once: true });
     return () => {
       v.removeEventListener("playing", start);
+      window.removeEventListener("load", afterLoad);
+      io?.disconnect();
       window.clearTimeout(timer);
     };
   }, []);
@@ -140,7 +159,6 @@ export default function HeroReel({ className }: { className: string }) {
           ref={liteRef}
           data-hero-reel=""
           className={className}
-          src={LITE}
           poster={POSTER}
           autoPlay
           muted

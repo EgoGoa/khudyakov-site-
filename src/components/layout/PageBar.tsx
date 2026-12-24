@@ -11,8 +11,7 @@ import { PAGE_GRADIENT } from "@/components/home/PageSideNav";
 
 // Бар страниц в шапке (Егор, 2026-10-09): все четыре направления видны
 // сразу, коротким словом в ряд. Выбранное отмечено линией в градиенте его
-// страницы и светом, стекающим от неё вниз; при переходе меняются только
-// линия и свет — линия переезжает под новое название. Раньше здесь была
+// страницы; при переходе линия переезжает под новое название. Раньше здесь была
 // колода-карусель с паузой перед переходом, и страница менялась заметно
 // позже, чем бар.
 //
@@ -30,14 +29,8 @@ export const SHORT: Record<ServiceKey, string> = {
   smm: "SMM",
 };
 
-// Свет под выбранным: чёткая линия в градиенте страницы прямо под буквами,
-// от неё свет идёт только вниз — под центром сильнее, к краям слабее. Форму
-// задают градиентные маски, без blur.
+// Маска смягчает края линии под выбранным названием.
 const LINE_MASK = "linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent)";
-const GLOW_MASK_Y = "linear-gradient(to bottom, rgba(0,0,0,0.75), rgba(0,0,0,0.4) 35%, rgba(0,0,0,0.12) 70%, transparent)";
-const GLOW_MASK_X =
-  "linear-gradient(90deg, transparent, rgba(0,0,0,0.2) 10%, rgba(0,0,0,0.55) 24%, rgba(0,0,0,0.85) 38%, #000 50%, rgba(0,0,0,0.85) 62%, rgba(0,0,0,0.55) 76%, rgba(0,0,0,0.2) 90%, transparent)";
-const GLOW_MASK = `${GLOW_MASK_Y}, ${GLOW_MASK_X}`;
 
 // Какой услуге принадлежит адрес. Подстраницы — своей услуге (кейсы и
 // тарифы SMM → SMM, направления контента и портфолио → контент, брифы — по
@@ -94,10 +87,6 @@ export default function PageBar({ hidden = false }: { hidden?: boolean }) {
     const raf = requestAnimationFrame(() => setAnimate(true));
     return () => cancelAnimationFrame(raf);
   }, [line, animate]);
-
-  useEffect(() => {
-    serviceOrder.forEach((k) => router.prefetch(hrefOf(k)));
-  }, [router]);
 
   if (pathname.startsWith("/admin")) return null;
 
@@ -165,7 +154,7 @@ export default function PageBar({ hidden = false }: { hidden?: boolean }) {
           );
         })}
 
-        {/* Одна общая линия со светом — переезжает под выбранное название. */}
+        {/* Одна общая линия переезжает под выбранное название. */}
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute bottom-[calc(-14*var(--s))] left-0 h-[calc(18*var(--s))] ${
@@ -176,16 +165,6 @@ export default function PageBar({ hidden = false }: { hidden?: boolean }) {
             transform: `translateX(${line?.left ?? 0}px)`,
           }}
         >
-          <span
-            className="absolute inset-0 opacity-70"
-            style={{
-              background: pageGrad,
-              WebkitMaskImage: GLOW_MASK,
-              maskImage: GLOW_MASK,
-              WebkitMaskComposite: "source-in",
-              maskComposite: "intersect",
-            }}
-          />
           <span
             className="absolute inset-x-0 top-0 h-[calc(1.5*var(--s))]"
             style={{ background: pageGrad, WebkitMaskImage: LINE_MASK, maskImage: LINE_MASK }}

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import LeadModal from "@/components/home/LeadModal";
 import { OPEN_LEAD_EVENT } from "@/lib/lead";
-import { BRIEF_HREFS, CALCULATOR_HREFS, currentBriefHref, rememberService } from "@/features/brief/registry";
+import { currentBriefHref, rememberService } from "@/features/brief/registry";
 import { openBrief } from "@/features/brief/lib/navigate";
 import { stripLocale } from "@/i18n/href";
 
@@ -18,22 +18,23 @@ export default function GlobalLead() {
   useEffect(() => rememberService(pathname ?? ""), [pathname]);
   const [open, setOpen] = useState(false);
   const [briefHref, setBriefHref] = useState("/brief");
+  const [screen, setScreen] = useState<"choice" | "call">("choice");
 
-  // Бриф должен открываться мгновенно: заранее подгружаем четыре страницы
-  // брифов, как только браузер освободится.
-  useEffect(() => {
-    const warm = () => [...BRIEF_HREFS, ...CALCULATOR_HREFS].forEach((h) => router.prefetch(h));
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
-    if (w.requestIdleCallback) w.requestIdleCallback(warm);
-    else setTimeout(warm, 1500);
-  }, [router]);
+  // Страницы брифов и калькуляторов заранее готовит NavPilot, в общей очереди.
 
   useEffect(() => {
-    const show = (href?: string) => {
-      setBriefHref(href || currentBriefHref());
+    const show = (href?: string, start: "choice" | "call" = "choice") => {
+      const target = href || currentBriefHref();
+      setScreen(start);
+      setBriefHref(target);
+      // Пока человек читает окно, бриф уже едет.
+      router.prefetch(target);
       setOpen(true);
     };
-    const onEvent = (e: Event) => show((e as CustomEvent<{ briefHref?: string }>).detail?.briefHref);
+    const onEvent = (e: Event) => {
+      const d = (e as CustomEvent<{ briefHref?: string; screen?: "choice" | "call" }>).detail;
+      show(d?.briefHref, d?.screen);
+    };
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
@@ -58,5 +59,5 @@ export default function GlobalLead() {
     };
   }, [router]);
 
-  return <LeadModal open={open} onClose={() => setOpen(false)} briefHref={briefHref} />;
+  return <LeadModal key={screen} initialScreen={screen} open={open} onClose={() => setOpen(false)} briefHref={briefHref} />;
 }

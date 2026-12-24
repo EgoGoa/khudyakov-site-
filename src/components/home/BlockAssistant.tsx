@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Link } from "@/i18n/navigation";
 import CenterModal from "@/components/ui/CenterModal";
 import { MicIcon, SendIcon } from "@/components/ui/Icons";
+import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useDictation } from "@/lib/use-dictation";
 import { useResetAfterClose } from "@/lib/use-reset-after-close";
 
@@ -15,7 +17,7 @@ const SUGGESTED = [
   "Как проходит согласование этапов?",
 ];
 
-type Screen = "ask" | "loading" | "answer" | "error";
+type Screen = "ask" | "loading" | "answer" | "error" | "sent" | "failed";
 
 // The chapter's own "спросить агента" bar, under the header — Egor's ask:
 // a visitor with a question specific to this chapter (pricing, timing,
@@ -28,6 +30,7 @@ export default function BlockAssistant({ context }: { context: string }) {
   const [screen, setScreen] = useState<Screen>("ask");
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [contact, setContact] = useState("");
   const { listening, supported, toggle } = useDictation((t) =>
     setQuestion((prev) => (prev ? `${prev} ${t}` : t))
   );
@@ -36,6 +39,7 @@ export default function BlockAssistant({ context }: { context: string }) {
     setScreen("ask");
     setQuestion("");
     setAnswer("");
+    setContact("");
   };
 
   useResetAfterClose(open, reset);
@@ -59,6 +63,31 @@ export default function BlockAssistant({ context }: { context: string }) {
       setScreen("answer");
     } catch {
       setScreen("error");
+    }
+  };
+
+  // Агент недоступен — вопрос не теряется: уходит продюсеру обычной заявкой.
+  const sendQuestion = async () => {
+    const value = contact.trim();
+    if (!validContact(value)) return;
+    const isEmail = /\S+@\S+\.\S+/.test(value);
+    setScreen("loading");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "question",
+          name: "Посетитель сайта",
+          email: isEmail ? value : undefined,
+          phone: isEmail ? undefined : value,
+          fields: { Вопрос: question, Откуда: context.slice(0, 200) },
+        }),
+      });
+      if (!res.ok) throw new Error("failed");
+      setScreen("sent");
+    } catch {
+      setScreen("failed");
     }
   };
 
@@ -147,7 +176,7 @@ export default function BlockAssistant({ context }: { context: string }) {
           {screen === "loading" && (
             <div className="py-10 text-center">
               <p className="text-sm text-paper/55">«{question}»</p>
-              <p className="mt-3 animate-pulse text-sm text-glow">Агент думает…</p>
+              <p className="mt-3 animate-pulse text-sm text-glow">Секунду…</p>
             </div>
           )}
 
@@ -180,21 +209,58 @@ export default function BlockAssistant({ context }: { context: string }) {
 
           {screen === "error" && (
             <>
-              <h3 className="font-display text-xl uppercase tracking-tight text-paper">Агент не ответил</h3>
+              <h3 className="font-display text-xl uppercase tracking-tight text-paper">Ответит продюсер</h3>
               <p className="mt-2 text-sm leading-relaxed text-paper/60">
-                Спросите напрямую продюсера в Telegram —{" "}
+                Оставьте контакт — ответим на вопрос в течение рабочего дня.
+              </p>
+              <p className="mt-4 text-sm text-paper/70">«{question}»</p>
+              <div className="relative mt-4">
+                <input
+                  value={contact}
+                  onChange={(e) => setContact(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && sendQuestion()}
+                  placeholder="Телефон, Telegram или email"
+                  className="w-full rounded-lg border border-paper/15 bg-paper/[0.04] py-3 pl-4 pr-12 text-sm text-paper placeholder:text-paper/35 focus:border-glow focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={sendQuestion}
+                  disabled={!validContact(contact)}
+                  aria-label="Отправить"
+                  className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-glow/20 text-glow transition disabled:opacity-30"
+                >
+                  <SendIcon />
+                </button>
+              </div>
+              {contact.trim() && !validContact(contact) && (
+                <p role="status" className="mt-2 text-xs text-paper/75">{CONTACT_HINT}</p>
+              )}
+              <p className="mt-3 text-xs leading-relaxed text-paper/60">
+                Отправляя контакт, вы соглашаетесь с{" "}
+                <Link href="/privacy" target="_blank" className="underline">обработкой персональных данных</Link>.
+              </p>
+            </>
+          )}
+
+          {screen === "sent" && (
+            <>
+              <h3 className="font-display text-xl uppercase tracking-tight text-paper">Вопрос отправлен</h3>
+              <p className="mt-2 text-sm leading-relaxed text-paper/60">
+                Ответим в течение одного рабочего дня на указанный контакт.
+              </p>
+            </>
+          )}
+
+          {screen === "failed" && (
+            <>
+              <h3 className="font-display text-xl uppercase tracking-tight text-paper">Не получилось отправить</h3>
+              <p className="mt-2 text-sm leading-relaxed text-paper/60">
+                Напишите нам напрямую в Telegram —{" "}
                 <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-glow hover:underline">
                   @hdkv
                 </a>
                 .
               </p>
-              <button
-                type="button"
-                onClick={reset}
-                className="mt-5 rounded-[calc(14*var(--s))] border border-paper/20 px-5 py-2.5 text-sm font-medium text-paper transition hover:border-paper/50"
-              >
-                ← Назад
-              </button>
             </>
           )}
         </div>

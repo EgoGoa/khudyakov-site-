@@ -42,6 +42,9 @@ export type BriefConfig = {
   id: AnyBriefId;
   title: string;
   intro: string;
+  /** Id шагов короткого брифа (показывается по умолчанию). Остальные шаги —
+   *  расширенный бриф: открывается по желанию клиента. Нет поля — бриф целиком. */
+  short?: string[];
   steps: Step[];
 };
 

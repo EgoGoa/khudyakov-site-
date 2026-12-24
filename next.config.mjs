@@ -27,6 +27,9 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // Hides the round "N" dev badge; it never ships to production anyway.
   devIndicators: false,
+  // Готовая заранее страница живёт в памяти час, а не 5 минут: сайт
+  // статичный, меняется только при выкладке.
+  experimental: { staleTimes: { static: 3600 } },
   env: {
     NEXT_PUBLIC_BUILD_ID: buildId,
   },

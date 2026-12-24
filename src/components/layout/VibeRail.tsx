@@ -1,5 +1,6 @@
 "use client";
 
+import { sureNavigate } from "@/lib/sure-nav";
 import { CHAPTER_EVENT, currentChapterId } from "@/lib/page-hop";
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { BOOT, useBootStage } from "@/lib/boot-sequence";
@@ -232,7 +233,7 @@ export default function VibeRail() {
       setBlockItem(null);
       // «Бриф» — сразу бриф текущей категории, а не общая страница /brief.
       if (item.id === "brief" || item.id === "calculator") openService(router, item.id);
-      else router.push(item.href);
+      else sureNavigate(router, item.href);
       return;
     }
     if (!cinematicGoTo(item.id)) document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });

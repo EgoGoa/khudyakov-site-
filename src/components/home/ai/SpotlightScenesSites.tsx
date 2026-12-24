@@ -131,7 +131,7 @@ function LandingFocus({ mini }: SceneProps) {
 function LandingSpeed({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="−7%" note="конверсии за каждую секунду" mini={mini} />
+      <Headline value="−7%" note="конверсии за секунду · Aberdeen, 2008" mini={mini} />
       <In at={1}>
         <Txt x={14} y={84} size={12.4} fill={W(0.55)}>Было</Txt>
         <rect x={56} y={73} width={252} height={16} rx={8} fill={W(0.12)} stroke={W(0.16)} />
@@ -161,7 +161,7 @@ function LandingSpeed({ mini }: SceneProps) {
 function LandingMobile({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="×2" note="разница в конверсии с телефона" mini={mini} />
+      <Headline value="Отдельно" note="собираем версию под телефон" mini={mini} />
       <In at={1}>
         <Win x={14} y={60} w={176} h={106} o={0.7} />
         {[0, 1, 2].map((i) => (
@@ -220,7 +220,7 @@ function LandingForm({ mini }: SceneProps) {
 function CardFirst({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="0,05 с" note="решает первое впечатление" mini={mini} />
+      <Headline value="0,05 с" note="на первый взгляд · Lindgaard, 2006" mini={mini} />
       <In at={1}>
         <Win x={14} y={58} w={196} h={110} />
       </In>
@@ -261,7 +261,7 @@ function CardTrust({ mini }: SceneProps) {
   const chips = ["Команда", "Кейсы", "Отзывы"];
   return (
     <Frame>
-      <Headline value="75%" note="судят о надёжности по сайту" mini={mini} />
+      <Headline value="Доверие" note="начинается с вида сайта" mini={mini} />
       <In at={1}>
         <Win x={14} y={58} w={196} h={110} />
       </In>
@@ -530,7 +530,7 @@ function AssistantSource({ mini }: SceneProps) {
   const sources = ["Сайт", "Каталог", "FAQ"];
   return (
     <Frame>
-      <Headline value="+391%" note="конверсии при ответе в 1-ю минуту" mini={mini} />
+      <Headline value="+391%" note="конверсии: ответ в 1-ю минуту · Velocify" mini={mini} />
       {sources.map((label, i) => (
         <In key={label} at={1 + i}>
           <rect x={14} y={72 + i * 32} width={76} height={24} rx={7} fill={W(0.06)} stroke={W(0.16)} />
@@ -560,7 +560,7 @@ function AssistantSource({ mini }: SceneProps) {
 function AssistantHandoff({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="×21" note="шанс квалифицировать за 5 минут" mini={mini} />
+      <Headline value="×21" note="шанс при ответе за 5 мин · InsideSales" mini={mini} />
       <In at={1}>
         <rect x={14} y={62} width={104} height={22} rx={11} fill={W(0.1)} />
         <Txt x={24} y={76} size={12.4} fill={W(0.85)}>Нужен договор</Txt>
@@ -680,7 +680,7 @@ function RedesignAudit({ mini }: SceneProps) {
   const steps: [string, number][] = [["Зашли", 156], ["Прочитали", 112], ["Дошли до формы", 66], ["Оставили заявку", 30]];
   return (
     <Frame>
-      <Headline value="70%+" note="отказов — повод для аудита" mini={mini} />
+      <Headline value="Аудит" note="начинаем с данных" mini={mini} />
       <In at={1}>
         <Win x={14} y={58} w={130} h={110} />
         <Bar x={26} y={84} w={70} h={6} o={0.3} />
@@ -732,7 +732,7 @@ function RedesignSeo({ mini }: SceneProps) {
 function RedesignContent({ mini }: SceneProps) {
   return (
     <Frame>
-      <Headline value="75%" note="судят о компании по дизайну" mini={mini} />
+      <Headline value="Тексты" note="обновляем вместе с дизайном" mini={mini} />
       <In at={1}>
         <g opacity="0.6">
           <rect x={14} y={60} width={110} height={106} rx={10} fill={W(0.03)} stroke={W(0.2)} strokeDasharray="4 4" />

@@ -5,7 +5,9 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Mous
 import { modIndex, useDeckDrag, useDeckSpring, wrapOffset } from "@/components/ui/deckFan";
 import { PAGE_GRADIENT } from "@/components/home/PageSideNav";
 import { BOOT, useBootStage } from "@/lib/boot-sequence";
-import { PROMOS, PROMO_BADGE, discountOf, type PromoSection } from "@/lib/promos";
+import { PROMOS, badgeOf, discountOf, type PromoSection } from "@/lib/promos";
+import { cardImage } from "@/lib/card-image";
+import { tr } from "@/i18n/tr";
 
 // Акции в шапке главной (Егор, 2026-10-03): лента-карусель по центру внизу
 // шапки, как плеер на его референсе — крупная карточка в центре, по бокам
@@ -166,7 +168,7 @@ export default function HeroPromoStack({ className = "" }: { className?: string 
 function PromoCard({ index, offset, onPick }: { index: number; offset: number; onPick: () => void }) {
   const p = PROMOS[index];
   const g = PAGE_GRADIENT[p.section];
-  const off = discountOf(p.price, p.oldPrice);
+  const off = discountOf(tr(p.price), p.oldPrice && tr(p.oldPrice));
   const abs = Math.abs(offset);
   const front = abs < 0.5;
   const far = abs > 2.2;
@@ -202,7 +204,7 @@ function PromoCard({ index, offset, onPick }: { index: number; offset: number; o
       {/* «Акция месяца» — за рамкой, на верхнем краю, подсвечена. */}
       <span className="promo-card-badge-lift hero-promo-badge" aria-hidden="true">
         <span className="hero-promo-badge-dot" aria-hidden="true" />
-        {PROMO_BADGE}
+        {badgeOf(p)}
       </span>
       <Link
         href={p.href}
@@ -215,7 +217,7 @@ function PromoCard({ index, offset, onPick }: { index: number; offset: number; o
         {!far && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={p.image}
+            src={cardImage(p.image)}
             alt=""
             aria-hidden="true"
             loading="lazy"
@@ -236,7 +238,7 @@ function PromoCard({ index, offset, onPick }: { index: number; offset: number; o
               {off > 0 && <span className="hero-promo-disc kw">−{off}%</span>}
               <span className="flex flex-col">
                 <span className="hero-promo-price">{p.price}</span>
-                <span className="hero-promo-old">{p.oldPrice}</span>
+                {p.oldPrice && <span className="hero-promo-old">{p.oldPrice}</span>}
               </span>
             </span>
             <span className="hero-promo-cta" aria-hidden="true">→</span>

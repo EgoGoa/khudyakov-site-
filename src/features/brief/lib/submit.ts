@@ -1,5 +1,5 @@
-import type { Answers, BriefConfig } from "../types";
-import { formatAnswer, METHOD_LABEL, visibleSteps } from "./logic";
+import type { Answers, BriefConfig, Step } from "../types";
+import { formatAnswer, METHOD_LABEL } from "./logic";
 
 const LEAD_TYPE: Record<string, string> = {
   content: "brief-content",
@@ -17,8 +17,9 @@ const CATEGORY: Record<string, string> = {
   general: "Общий бриф",
 };
 
-/** Заявка уходит в тот же /api/lead (Resend), что и остальные формы сайта. */
-export async function submitBrief(config: BriefConfig, answers: Answers): Promise<void> {
+/** `steps` — ровно те шаги, что клиент видел на экране проверки.
+ *  Заявка уходит в тот же /api/lead (Resend), что и остальные формы сайта. */
+export async function submitBrief(config: BriefConfig, steps: Step[], answers: Answers): Promise<void> {
   const contactStep = config.steps.find((s) => s.type === "contact");
   const c = contactStep ? answers[contactStep.id] : undefined;
   if (!c) throw new Error("no_contact");
@@ -37,7 +38,7 @@ export async function submitBrief(config: BriefConfig, answers: Answers): Promis
   });
   if (utmParts.length) fields["UTM"] = utmParts.join(", ");
 
-  for (const step of visibleSteps(config, answers)) {
+  for (const step of steps) {
     if (step.type === "contact") continue;
     fields[step.title] = formatAnswer(step, answers[step.id]) ?? "— (пропущено)";
   }
