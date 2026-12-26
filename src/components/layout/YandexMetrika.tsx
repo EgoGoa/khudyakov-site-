@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
-import { trackGoal } from "@/lib/ym";
+import { usePathname } from "next/navigation";
+import { trackGoal, trackPage } from "@/lib/ym";
 
 const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
 
@@ -30,7 +31,22 @@ function leadType(body: unknown): string {
   }
 }
 
+// Последняя посчитанная страница. Первую Метрика считает сама при загрузке.
+let lastUrl: string | null = null;
+
 export default function YandexMetrika() {
+  const pathname = usePathname();
+
+  // Внутри сайта страницы сменяются без перезагрузки, поэтому о каждой
+  // следующей сообщаем сами. Небольшая пауза — чтобы успел смениться заголовок.
+  useEffect(() => {
+    const url = window.location.origin + window.location.pathname + window.location.search;
+    const from = lastUrl;
+    lastUrl = url;
+    if (!from || from === url) return;
+    setTimeout(() => trackPage(url, from), 400);
+  }, [pathname]);
+
   useEffect(() => {
     if (!YM_ID) return;
 
