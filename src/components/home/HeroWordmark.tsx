@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 
 // Бренд-столбик героя «Digital / AI / Creative» (Егор, 2026-09-28).
 // Основа — серо-белые слова и тонкое «AI» в фирменном градиенте. По кругу
@@ -16,7 +16,7 @@ const BASE_MS = 3000;
 const FX_MS = 2600;
 const FADE_MS = 900;
 
-export default function HeroWordmark({ shown }: { shown: object | undefined }) {
+export default function HeroWordmark() {
   const reduced = useReducedMotion();
   const [fx, setFx] = useState<string>("");
   const [on, setOn] = useState(false);
@@ -48,10 +48,7 @@ export default function HeroWordmark({ shown }: { shown: object | undefined }) {
   }, [reduced]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      animate={shown ? { opacity: 1, x: 0 } : undefined}
-      transition={{ duration: 0.8, delay: 0 }}
+    <div
       className={`hero-wm font-display uppercase${on ? " fx-on" : ""}`}
       data-fx={fx || undefined}
       aria-label="Digital AI Creative"
@@ -69,6 +66,6 @@ export default function HeroWordmark({ shown }: { shown: object | undefined }) {
           <span className="hero-wm-line">{w}</span>
         </span>
       ))}
-    </motion.div>
+    </div>
   );
 }

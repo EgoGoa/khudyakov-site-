@@ -3,6 +3,7 @@ import { contentDirections } from "@/lib/service-content";
 import { aiToolPages, aiCompactToolPages } from "@/components/home/direction/toolRegistry";
 import { sitesFormatPages } from "@/components/home/direction/sitesFormatRegistry";
 import { smmFormatPages } from "@/components/home/direction/smmFormatRegistry";
+import { CASES } from "@/lib/cases";
 import { SITE_URL } from "@/lib/site";
 
 // Same sources as each [param] route's generateStaticParams, so a page that
@@ -34,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...AI_TOOLS.map((slug) => `/ai/${slug}`),
     ...SITES_FORMATS.map((slug) => `/sites/${slug}`),
     ...SMM_FORMATS.map((slug) => `/smm/${slug}`),
+    ...CASES.map(({ slug }) => `/works/${slug}`),
   ];
 
   // Каждая страница — в двух языках; у обеих записей одни и те же

@@ -1,9 +1,11 @@
 "use client";
 
+import { caseByWork } from "@/lib/cases";
 import { useBootPreload } from "@/lib/boot-sequence";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@/i18n/navigation";
+import { tr } from "@/i18n/tr";
 import { AnimatePresence, motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
@@ -234,14 +236,15 @@ function FeaturedCase({
   onTalk: () => void;
 }) {
   const cs = work.caseStudy!;
+  const story = caseByWork(work.id);
   const video = withVideo ? workVideo(work.id) : null;
   const stats = [
-    { label: "Производство", value: cs.production },
+    { label: "Срок производства", value: cs.production },
     { label: "Стоимость", value: cs.budget },
   ];
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={limit ? { opacity: 0, y: 24 } : false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: MOTION_EASE }}
       className="mb-5 mt-3 grid grid-cols-1 items-center gap-5 sm:gap-6 lg:grid-cols-2"
@@ -285,11 +288,11 @@ function FeaturedCase({
             {work.title.replace(/\s\S+$/, "")} <span className="kw">{work.title.split(" ").pop()}</span>
           </h3>
         </div>
-        <div className="flex gap-8">
+        <div className="flex flex-wrap gap-x-8 gap-y-3">
           {stats.map((s) => (
             <div key={s.label}>
               <div className="font-display text-[calc(9*var(--s))] uppercase tracking-[0.14em] text-white">{s.label}</div>
-              <div className="mt-1 bg-gradient-to-r from-[#ff4fd8] to-[#ff6a3d] bg-clip-text font-display text-base text-transparent sm:text-lg">
+              <div className="mt-1 bg-gradient-to-r from-[#ff4fd8] to-[#ff6a3d] whitespace-nowrap bg-clip-text font-display text-base text-transparent sm:text-lg">
                 {s.value}
               </div>
             </div>
@@ -313,10 +316,18 @@ function FeaturedCase({
           >
             Хочу так же
           </button>
+          {story && (
+            <Link href={`/works/${story.slug}`} className="case-more">Как это сняли →</Link>
+          )}
         </div>
       </div>
     </motion.div>
   );
+}
+
+/** Замена Reveal без анимации — для страницы каталога. */
+function Still({ children }: { children: ReactNode; delay?: number }) {
+  return <div>{children}</div>;
 }
 
 // `bare` drops the section's own eyebrow/heading and outer padding: on the
@@ -426,6 +437,17 @@ export default function Works({
     setVisible(PAGE_SIZE);
   }, [filter, sphere, activeService]);
 
+  // Ссылка с первого экрана (/works?work=<id>): сразу открываем этот фильм,
+  // под ним — весь каталог, а не вкладка «Новые».
+  useEffect(() => {
+    if (limit) return;
+    const id = new URLSearchParams(window.location.search).get("work");
+    if (!id || !works.some((w) => w.id === id)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- адрес известен только в браузере
+    setFilter(ALL);
+    setActiveId(id);
+  }, [limit, works]);
+
   const shown = filtered.slice(0, limit ?? visible);
   // Во вкладке «Новые» под кейсом идут два шоурила — как раньше в сетке.
   const isNewTab = filter === NEW && !!shown[0]?.caseStudy;
@@ -445,6 +467,10 @@ export default function Works({
     return () => window.removeEventListener("keydown", onKey);
   }, [activeId]);
 
+  // Страница /works: содержание видно сразу, без ожидания скриптов. В главе на
+  // разделе появление прежнее.
+  const Block = bare ? Reveal : Still;
+
   return (
     <section id={bare ? undefined : "works"} className={bare ? "" : "relative py-10 sm:py-14"}>
       {!bare && (
@@ -460,7 +486,7 @@ export default function Works({
       <Container className={bare ? "!px-0" : ""}>
         {!bare && (
           <>
-            <Reveal>
+            <Block>
               <Eyebrow index="01" label="Работы" />
               <h2 className="chapter-neon-warm break-words font-display text-[1.688rem] uppercase leading-[1.09] tracking-tight text-paper sm:text-[2.025rem] md:text-[2.7rem]">
                 Всё, что мы <span className="kw">уже сняли</span>
@@ -469,8 +495,8 @@ export default function Works({
                 Реклама, шоурилы, 3D и моушн — <Accent>79 работ с фильтром по формату и сфере</Accent>,
                 а не общий каталог на глаз.
               </p>
-            </Reveal>
-            <Reveal delay={0.08}>
+            </Block>
+            <Block delay={0.08}>
               <div className="mt-8 max-w-sm">
                 <TeamAskCard
                   compact
@@ -481,20 +507,20 @@ export default function Works({
                   href="/brief/content"
                 />
               </div>
-            </Reveal>
+            </Block>
           </>
         )}
 
         {works.length === 0 ? (
-          <Reveal delay={0.05}>
+          <Block delay={0.05}>
             <p className="mt-8 max-w-lg text-sm leading-relaxed text-paper/50">
               Портфолио по этому направлению скоро появится здесь.
             </p>
-          </Reveal>
+          </Block>
         ) : (
           <>
             {!limit && (
-              <Reveal delay={0.05}>
+              <Block delay={0.05}>
                 <div className="mt-8 font-display text-xs uppercase tracking-[0.18em] text-paper">
                   {filter === NEW && sphere === ALL_SPHERES ? (
                     // «Новые» открыты по умолчанию: «1 работа найдена» рядом с
@@ -508,14 +534,14 @@ export default function Works({
                     </>
                   )}
                 </div>
-              </Reveal>
+              </Block>
             )}
 
             {/* Две оси фильтра плоскими списками через слэш, как в референсе,
                 а не капсулами: при 13 рубриках капсулы занимают четыре строки.
                 В режиме главы (`limit`) обе оси идут одной строкой без верхней
                 линейки — иначе фильтры съедают половину экрана. */}
-            <Reveal delay={0.1}>
+            <Block delay={0.1}>
               <div className={limit
                 ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-4"
                 : "mt-8 grid gap-8 border-t border-paper/10 pt-6 lg:grid-cols-2 lg:gap-10"}>
@@ -553,7 +579,7 @@ export default function Works({
                 )}
                 {limit && filtersAside && <Appear from="right" delay={BEAT.controls}>{filtersAside}</Appear>}
               </div>
-            </Reveal>
+            </Block>
 
             {/* The chapter variant (`limit`) is a 2x2 of tiles inside a pinned,
                 one-screen chapter, so on a short laptop it gives its own gaps
@@ -582,7 +608,7 @@ export default function Works({
               {/* In chapter mode each tile carries its own two actions, so it is
                   a plain container rather than one big button — a button cannot
                   legally contain other buttons or links. */}
-              <AnimatePresence mode="popLayout">
+              <AnimatePresence mode="popLayout" initial={limit ? undefined : false}>
                 {tiles.map((work, index) => (
                   <motion.div
                     key={work.id}
@@ -670,9 +696,9 @@ export default function Works({
                     <div className={`absolute bottom-4 gap-3 sm:bottom-5 ${
                       limit
                         ? "left-4 right-4 flex flex-col items-start sm:left-5 sm:right-5"
-                        : "inset-x-4 flex items-end justify-between sm:inset-x-5"
+                        : "inset-x-4 flex flex-col items-start sm:inset-x-5 sm:flex-row sm:items-end sm:justify-between"
                     }`}>
-                      <div className="min-w-0">
+                      <div className="min-w-0 max-w-full">
                         {work.title && (
                           <div className={`truncate font-display uppercase tracking-[0.02em] text-paper ${limit ? "text-sm sm:text-base" : "text-xs sm:text-sm"}`}>
                             {work.title}
@@ -685,7 +711,7 @@ export default function Works({
                         )}
                       </div>
                       <div className={`flex shrink-0 flex-wrap gap-1.5 ${
-                        limit ? "mt-2 justify-start" : "justify-end"
+                        limit ? "mt-2 justify-start" : "justify-start sm:justify-end"
                       }`}>
                         {/* Сфера — нейтральным чипом, чтобы не путать оси:
                             подсвеченные чипы = формат. */}
@@ -829,7 +855,7 @@ export default function Works({
               <div className="mt-4 flex flex-wrap items-end justify-between gap-4 text-paper">
                 <div>
                   <div className="font-display text-xs uppercase tracking-[0.15em] text-rec">
-                    {allCategories(active).join(" / ")}
+                    {allCategories(active).map((c) => tr(c)).join(" / ")}
                     {active.sphere && (
                       <span className="text-paper/40"> · {active.sphere}</span>
                     )}

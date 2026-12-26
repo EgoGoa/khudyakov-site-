@@ -11,9 +11,25 @@ const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
 // месту в коде, ловятся здесь общим слушателем — так новая форма или кнопка
 // связи попадает в статистику без правок в каждом файле:
 //   · клики по Telegram / WhatsApp / телефону / почте;
-//   · «Выбрать план» и «Заказать»;
-//   · успешная отправка любой формы через /api/lead и вопрос голосовому
-//     помощнику через /api/voice (обёртка над fetch, ответ не трогает).
+//   · «Выбрать план», «Заказать», «Заказать звонок»;
+//   · главная кнопка первого экрана;
+//   · успешная отправка любой формы и вопрос голосовому помощнику (обёртка
+//     над fetch, ответ не трогает). Адресов по два: на reg.ru статическая
+//     сборка подменяет /api/lead на /lead.php, а /api/voice на /voice.php.
+const LEAD_URL = /\/(api\/lead|lead\.php)(\?|$)/;
+const VOICE_URL = /\/(api\/voice|voice\.php)(\?|$)/;
+
+/** Какая форма отправлена (call, consult, brief-sites…). Только тип: имя и
+ *  контакт клиента в Метрику не уходят. */
+function leadType(body: unknown): string {
+  try {
+    const type = JSON.parse(String(body)).type;
+    return typeof type === "string" ? type : "unknown";
+  } catch {
+    return "unknown";
+  }
+}
+
 export default function YandexMetrika() {
   useEffect(() => {
     if (!YM_ID) return;
@@ -21,6 +37,12 @@ export default function YandexMetrika() {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest("a,button");
       if (!el) return;
+      // Главная кнопка первого экрана: раздел и язык. Считаем здесь, а не в
+      // самой кнопке: GlobalLead останавливает её нажатие раньше.
+      if (el.classList.contains("hero-cta")) {
+        trackGoal("hero_cta", { section: el.getAttribute("data-section"), lang: document.documentElement.lang });
+        return;
+      }
       const href = el.getAttribute("href") ?? "";
       const text = (el.textContent ?? "").toLowerCase();
       if (/t\.me|telegram/.test(href)) trackGoal("click_telegram");
@@ -28,7 +50,8 @@ export default function YandexMetrika() {
       else if (href.startsWith("tel:")) trackGoal("click_phone");
       else if (href.startsWith("mailto:")) trackGoal("click_email");
       else if (text.includes("выбрать план") || text.includes("choose plan")) trackGoal("tariff_pick");
-      else if (text.includes("заказать") || text.includes("order")) trackGoal("click_order");
+      else if (text.includes("заказать звонок") || text.includes("book a call")) trackGoal("click_call");
+      else if (text.includes("заказать") || /\border\b/.test(text)) trackGoal("click_order");
     };
     document.addEventListener("click", onClick, true);
 
@@ -37,8 +60,10 @@ export default function YandexMetrika() {
       const res = await orig(...args);
       try {
         const url = typeof args[0] === "string" ? args[0] : args[0] instanceof URL ? args[0].pathname : (args[0] as Request).url;
-        if (res.ok && url.includes("/api/lead")) trackGoal("lead_sent");
-        else if (res.ok && url.includes("/api/voice")) trackGoal("voice_question");
+        if (LEAD_URL.test(url)) {
+          const params = { form: leadType(args[1]?.body), lang: document.documentElement.lang };
+          trackGoal(res.ok ? "lead_sent" : "lead_error", params);
+        } else if (res.ok && VOICE_URL.test(url)) trackGoal("voice_question");
       } catch {}
       return res;
     };

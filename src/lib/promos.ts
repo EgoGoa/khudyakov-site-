@@ -79,7 +79,7 @@ export const PROMOS: Promo[] = [
     subtitle: "До трёх каналов в одной ленте: Telegram, WhatsApp, Instagram или сайт. Ассистент обучен на вашем прайсе и FAQ.",
     price: "40 000 ₽",
     oldPrice: "45 000 ₽",
-    image: "/images/stock/ai-desk-ui.webp",
+    image: "/images/stock/devs-night.webp",
     href: "/ai/chat-hub",
     leadPrefill: { format: "AI-чат для мессенджеров", wishes: "Акция месяца — тариф «Мультиканал» за 40 000 ₽ вместо 45 000 ₽" },
   },

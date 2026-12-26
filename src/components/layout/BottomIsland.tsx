@@ -69,6 +69,46 @@ function useDockMetrics() {
   return hasWave;
 }
 
+/** Компьютер и планшет (Егор, 2026-12-26): остров не ложится на цифры первого экрана —
+ *  пока они в его полосе, он с волной гаснет (globals.css, data-island-away),
+ *  прокрутили дальше — возвращается. Без слушателей прокрутки: за полосой
+ *  следит IntersectionObserver. */
+function useClearOfStats(pathname: string) {
+  useEffect(() => {
+    const root = document.documentElement;
+    let io: IntersectionObserver | null = null;
+    const over = new Set<Element>();
+    const setup = () => {
+      io?.disconnect();
+      over.clear();
+      root.removeAttribute("data-island-away");
+      const stats = document.querySelectorAll("[data-hero-stat]");
+      const r = document.querySelector(".bottom-island")?.getBoundingClientRect();
+      if (!stats.length || !r?.height || !window.matchMedia("(min-width: 640px)").matches) return;
+      const top = Math.max(0, Math.round(r.top) - 6);
+      const bottom = Math.max(0, Math.round(window.innerHeight - r.bottom) - 6);
+      io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => (e.isIntersecting ? over.add(e.target) : over.delete(e.target)));
+          root.toggleAttribute("data-island-away", over.size > 0);
+        },
+        { rootMargin: `-${top}px 0px -${bottom}px 0px` },
+      );
+      stats.forEach((s) => io!.observe(s));
+    };
+    setup();
+    // Остров встаёт на своё место, когда померена волна (useDockMetrics).
+    const late = window.setTimeout(setup, 1500);
+    window.addEventListener("resize", setup);
+    return () => {
+      window.clearTimeout(late);
+      window.removeEventListener("resize", setup);
+      io?.disconnect();
+      root.removeAttribute("data-island-away");
+    };
+  }, [pathname]);
+}
+
 type Hop = { href: string; label: string; onClick?: () => void };
 
 /** Соседние страницы — те же, что у боковых стрелок. */
@@ -162,6 +202,7 @@ function SearchButton({ on, place }: { on: boolean; place: "start" | "end" }) {
 export default function BottomIsland() {
   const pathname = useCleanPathname();
   const hasWave = useDockMetrics();
+  useClearOfStats(pathname);
   // Поиск проявляется после волны и сферы, сразу на своём месте (Егор,
   // 2026-10-10): гнездо волны стоит с первого кадра, ничего не сдвигается.
   const voiceOn = useBootStage(BOOT.voice);

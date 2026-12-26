@@ -11,8 +11,9 @@ import { tr } from "@/i18n/tr";
 
 // Акции в шапке главной (Егор, 2026-10-03): лента-карусель по центру внизу
 // шапки, как плеер на его референсе — крупная карточка в центре, по бокам
-// меньшие и чуть развёрнутые. Все 8 акций по кругу вперемешку, смена раз в
-// 3 секунды, карточки плавно заезжают друг за другом.
+// меньшие и чуть развёрнутые. Все 8 акций по кругу, смена раз в 3 секунды,
+// карточки плавно заезжают друг за другом. Первыми — акции выбранного раздела
+// (Егор, 2026-12-26), остальные за ними вперемешку.
 //
 // Листание рукой (Егор, 2026-10-04): карусель ведётся пальцем и мышью тем же
 // жестом, что колоды на страницах услуг (useDeckDrag + пружина useDeckSpring
@@ -46,9 +47,19 @@ const STEPS = [
   { x: 160, s: 0.5, r: 20, a: 0, b: 2.5 },
 ];
 
-function shuffled(n: number) {
-  const a = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
+/** Порядок ленты: акции раздела (сначала со скидкой), затем остальные. */
+function orderFor(section: PromoSection, mix: boolean) {
+  const all = PROMOS.map((_, i) => i);
+  const own = all
+    .filter((i) => PROMOS[i].section === section)
+    .sort((a, b) => Number(!!PROMOS[b].oldPrice) - Number(!!PROMOS[a].oldPrice));
+  const rest = all.filter((i) => PROMOS[i].section !== section);
+  return [...own, ...(mix ? shuffled(rest) : rest)];
+}
+
+function shuffled(list: number[]) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
@@ -76,12 +87,12 @@ function poseOf(o: number) {
   };
 }
 
-export default function HeroPromoStack({ className = "" }: { className?: string }) {
+export default function HeroPromoStack({ section, className = "" }: { section: PromoSection; className?: string }) {
   const ready = useBootStage(BOOT.blocks);
   const rootRef = useRef<HTMLDivElement>(null);
-  // Первый кадр (и сервер) — исходный порядок; перемешиваем после монтажа,
+  // Первый кадр (и сервер) — без перемешивания; мешаем после монтажа,
   // иначе разметка сервера и браузера не совпадёт.
-  const [order, setOrder] = useState(() => PROMOS.map((_, i) => i));
+  const [order, setOrder] = useState(() => orderFor(section, false));
   // Счётчик без обёртки (как в колодах): fanSlots-логика считает по нему.
   const [active, setActive] = useState(0);
   const [cycle, setCycle] = useState(0);
@@ -90,8 +101,8 @@ export default function HeroPromoStack({ className = "" }: { className?: string 
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- перемешивание только в браузере (см. выше)
-    setOrder(shuffled(PROMOS.length));
-  }, []);
+    setOrder(orderFor(section, true));
+  }, [section]);
 
   // Шапка ушла с экрана — таймер стоит.
   useEffect(() => {

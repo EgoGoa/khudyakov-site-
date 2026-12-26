@@ -5748,6 +5748,8 @@ html:not([data-lite])[data-mid] .sp-pulse {
    у общего контейнера: прозрачность предка ломает backdrop-filter окна, и
    стекло «щёлкало» бы в размытие в конце проявления. */
 [data-welcome-snoozed] .welcome-shell { display: none; }
+/* Сторож заставки (SiteShell): метка уже стоит, окно ещё догасает. */
+[data-welcome-snoozed] .welcome-shell.is-fading { display: flex; }
 .welcome-shell {
   position: fixed;
   inset: 0;
@@ -10327,6 +10329,31 @@ html[data-mid] .hero-promo { transition: none; }
 }
 
 /* Первый экран, телефон: абзац слева, три кнопки связи справа столбиком. */
+/* Главная кнопка первого экрана: плоская белая плашка, без свечения. */
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b10;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+.hero-cta:hover { background: #dcdce2; }
+/* Планшет и компьютер: главная кнопка стоит выше кнопок связи. */
+@media (min-width: 640px) {
+  .hero-split-main { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero-cta-row { order: 1; }
+  .hero-split-main .hero-contacts { order: 2; }
+  .hero-cta { font-size: 0.85rem; }
+}
+.hero-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
 .hero-lead-row { display: contents; }
 @media (max-width: 639px) and (orientation: portrait) {
   .hero-lead-row {
@@ -10968,6 +10995,27 @@ html[data-lite] .site-scrim {
     opacity: 0;
     pointer-events: none;
   }
+}
+/* Первый экран на телефоне и планшете стал выше ролика (строки оффера): ролик
+   прижат к шапке, а под ним — сплошной тон сайта, без просвета подложки. */
+@media (max-width: 1023.98px) {
+  .hero-backdrop { background: #0b0b10; }
+  .hero-backdrop .hero-media { top: min(50%, 400px); }
+}
+/* Остров не ложится на цифры первого экрана (BottomIsland, useClearOfStats).
+   Открытый поиск и включённый голос его держат. */
+@media (min-width: 640px) {
+  .voice-dock-corner { transition: opacity 0.3s ease; }
+  html[data-island-away]:not(:has(.site-search[data-open], .voice-sphere.is-active)) :is(.bottom-island, .voice-dock-corner) {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+/* Планшет стоймя: сфера вайб-меню живёт в острове и гаснет с ним; волна
+   рисуется крупной (109px) и ложилась на лупу — ужата, как на компьютере. */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+  html[data-island-away]:not(:has(.site-search[data-open], .voice-sphere.is-active)) .vibe-fan { opacity: 0; visibility: hidden; }
+  .voice-dock-corner .voice-sphere-core { transform: scale(0.52); }
 }
 /* На телефоне поиск — шторка во весь экран, остров под ней прячется. */
 @media (max-width: 1023px) {
@@ -11624,3 +11672,41 @@ html[data-nav] .nav-wait {
    заголовок и кнопки первого экрана видны сразу, без ожидания скриптов. */
 html[data-quick] .hero-split [style*="opacity"] { opacity: 1 !important; transform: none !important; }
 html[data-quick] .hero-split [style*="clip-path"] { clip-path: none !important; }
+
+/* Кейс-истории: /works/<slug> (src/components/works/CasePage.tsx). */
+.case-back { display: inline-block; padding: 0.5rem 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+.case-back:hover { color: #fff; }
+.case-eyebrow { margin-top: 1rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+.case-title { margin-top: 0.5rem; max-width: 18ch; font-size: clamp(1.75rem, 5vw, 3.5rem); line-height: 1.08; text-transform: uppercase; color: #fff; text-wrap: balance; }
+.case-lead { margin-top: 1rem; max-width: 40rem; font-size: 1.0625rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+.case-film { position: relative; margin-top: 2rem; aspect-ratio: 16 / 9; overflow: hidden; border: var(--flat-card-border); border-radius: 1rem; background: #000; }
+.case-film button, .case-film iframe, .case-film img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.case-film img { object-fit: cover; }
+.case-film-play { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 1.25rem; border-radius: 999px; background: #fff; color: #0b0b10; font-size: 0.95rem; font-weight: 700; }
+.case-film button:hover .case-film-play { background: #dcdce2; }
+.case-film button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.case-facts { display: flex; flex-wrap: wrap; gap: 1.25rem 3rem; margin-top: 1.75rem; }
+.case-facts dt { font-size: 0.875rem; color: rgba(255, 255, 255, 0.7); }
+.case-facts dd { margin-top: 0.2rem; font-size: 1.25rem; color: #fff; white-space: nowrap; }
+.case h2 { margin-top: 3rem; font-size: 1.375rem; line-height: 1.2; text-transform: uppercase; color: #fff; }
+.case h2 + p { margin-top: 0.75rem; max-width: 38rem; font-size: 1.0625rem; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
+.case-split img, .case-step img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0.85rem; }
+.case-split img { margin-top: 2rem; }
+.case-steps { display: grid; gap: 2rem; margin-top: 1.25rem; }
+.case-step h3 { margin-top: 0.9rem; font-size: 1rem; line-height: 1.25; text-transform: uppercase; color: #fff; }
+.case-step p { margin-top: 0.4rem; font-size: 1rem; line-height: 1.55; color: rgba(255, 255, 255, 0.8); }
+.case-result { display: grid; gap: 0.6rem; margin-top: 1rem; max-width: 40rem; font-size: 1.0625rem; line-height: 1.55; color: rgba(255, 255, 255, 0.85); }
+.case-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; margin-top: 3.5rem; padding: 1.5rem; border: var(--flat-card-border); border-radius: 1rem; background: var(--flat-card-bg); }
+.case-cta p { font-size: 1.25rem; line-height: 1.2; text-transform: uppercase; color: #fff; }
+.case-more { padding: 0.5rem 0.25rem; font-size: 0.875rem; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 640px) {
+  .case-film-play { left: 1.5rem; bottom: 1.5rem; }
+  .case-facts dd { font-size: 1.5rem; }
+  .case-cta { padding: 2rem; }
+}
+@media (min-width: 900px) {
+  .case-split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+  .case-split h2:first-child, .case-split img { margin-top: 0; }
+  .case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .case-cta { flex-direction: row; align-items: center; justify-content: space-between; }
+}

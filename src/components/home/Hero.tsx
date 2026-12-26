@@ -2,7 +2,6 @@
 
 import { useRef, type CSSProperties } from "react";
 import { Link } from "@/i18n/navigation";
-import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import Magnetic from "@/components/ui/Magnetic";
 import MagneticChars from "@/components/ui/MagneticChars";
@@ -11,9 +10,12 @@ import HeroWordmark from "@/components/home/HeroWordmark";
 import HeroHeadline from "@/components/home/HeroHeadline";
 import HeroReel from "@/components/home/HeroReel";
 import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { HERO_OFFERS } from "@/components/home/heroOffers";
+import { briefHrefForRoute } from "@/features/brief/registry";
 import { callOrForm } from "@/lib/lead";
+import type { ServiceKey } from "@/lib/service-content";
+import { useCleanPathname } from "@/lib/use-clean-pathname";
 import { HERO_LEAD } from "@/lib/typography";
-import { BOOT, useBootStage } from "@/lib/boot-sequence";
 
 
 // Same numbers as Stats.tsx, but a plain inline row here — no border, no
@@ -27,16 +29,15 @@ const heroStats = [
 
 export default function Hero() {
   const titleWrapRef = useRef<HTMLDivElement>(null);
+  // Hero общий для четырёх разделов и не перемонтируется при переходе между
+  // ними — оффер выбирается по адресу.
+  const pathname = useCleanPathname();
+  const section = pathname.slice(1) as ServiceKey;
+  const offer = HERO_OFFERS[section] ?? HERO_OFFERS.content;
 
-  // Шоурил — на самом сайте (раньше YouTube) и в HTML с первой секунды, см.
-  // HeroReel: лёгкая нарезка играет сразу при любой связи, на широком
-  // экране потом подменяется полной. Видео — первое в очереди загрузки
-  // (lib/boot-sequence): заголовок, кнопки и цифры ждут, пока оно не будет
-  // готово играть (не дольше 2,5 с). До этого место держит кадр из ролика.
-  // Каскад первого экрана: заголовок → подзаголовок → кнопки → цифры, шаг
-  // 0,2 с, стартует этапом `content` очереди.
-  const go = useBootStage(BOOT.content);
-  const shown = go ? { opacity: 1, y: 0 } : undefined;
+  // Текст, кнопки и цифры стоят в HTML с первой секунды и ничего не ждут
+  // (Егор, 2026-12-26: «текст раньше видео»). Ролик, карусель акций и
+  // эффекты идут следом, в прежней очереди (lib/boot-sequence).
 
   // Track the cursor as CSS custom properties (not React state) so the
   // glow can follow the mouse every frame without triggering re-renders.
@@ -51,11 +52,13 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden pb-0 pt-16 text-paper sm:pt-20 land:pt-6">
+    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden pb-0 pt-16 text-paper sm:pt-[8.5rem] lg:pt-20 land:pt-6">
+      {/* sm:pt-[8.5rem]: на планшете шапка в две строки (126px), текст не должен
+          заходить под неё. */}
       {/* showreel behind the headline, full width across the top of the
           site — playing on a loop, softly blurred at rest so the type stays
           readable and snapping sharp on hover */}
-      <div className="group absolute inset-0 -z-10 overflow-hidden">
+      <div className="hero-backdrop group absolute inset-0 -z-10 overflow-hidden">
         {/* Same still the iframe itself would show at rest — covers the spot
             immediately so there's no blank/black flash while the embed is
             deferred. */}
@@ -94,25 +97,22 @@ export default function Hero() {
 
       <Container className="flex flex-1 flex-col justify-center">
         {/* Слева — бренд-столбик «Digital / AI / Creative», справа за
-            градиентной чертой — меняющийся заголовок услуг, строка
-            «Команда…» и кнопки (вариант B + A, выбор Егора 2026-09-28).
+            градиентной чертой — предложение раздела, доказательство
+            и кнопки (вариант B + A, выбор Егора 2026-09-28).
             Слова столбика раз в несколько секунд перетекают в тонкий
             контур и обратно. На телефоне столбик стоит над заголовком. */}
         <div className="hero-split">
         {/* Компьютер (Егор, 2026-10-12): строка «Команда…» стоит под
             бренд-столбиком крупным подзаголовком, справа остаются только
-            заголовок услуги и кнопки. На телефоне и планшете она по-прежнему
-            над кнопками связи (ниже, lg:hidden). */}
+            предложение раздела и кнопки. На телефоне её место занимает
+            пояснение раздела (heroOffers.ts). */}
         <div className="hero-split-brand">
-        <HeroWordmark shown={shown} />
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={shown}
-          transition={{ duration: 0.7, delay: 0.2 }}
+        <HeroWordmark />
+        <p
           className="hero-brand-lead hidden font-display uppercase text-white lg:block"
         >
           <span className="kw">Команда</span>, AI-технологии мы подключили как инструмент — чтобы делать <span className="kw">глубже и эффективнее</span>.
-        </motion.p>
+        </p>
         </div>
         <div className="hero-split-main">
         <div
@@ -143,29 +143,17 @@ export default function Hero() {
                 Flattened here, keeping .hero-monolith's font-size/
                 line-height/letter-spacing metrics untouched. */}
             <div className="hero-monolith" style={{ transform: "none" }}>
-              <motion.h1
-                initial={{ opacity: 0, y: 24 }}
-                animate={shown}
-                transition={{ duration: 0.7, delay: 0 }}
+              <h1
                 // No text-*/leading-*/tracking-* here on purpose: size,
                 // line-height and letter-spacing come from .hero-monolith
                 // so they stay exactly the mockup's values.
                 className="relative max-w-4xl font-display font-extrabold uppercase"
-                // Reserved for the tallest a cycling title can get (title
-                // wrapping to 2 lines + the slogan line below it) — without
-                // this, a short service name left the H1 shorter than a
-                // long one and everything below (CTAs, stats, the lead
-                // paragraph) jumped every 4.2s as HeroHeadline cycled.
-                // em-based so it scales with .hero-monolith's own
-                // responsive font-size.
-                // Заголовок прижат к низу своего места (flex-end): слоган
-                // стоит на одной и той же строке при любом названии, длинное
-                // название растёт вверх, а строка «Команда…» под ним не
-                // двигается (Егор, 2026-09-28).
+                // Место под три строки, текст прижат к низу: при переходе между
+                // разделами строки под заголовком почти не двигаются.
                 style={{ minHeight: "3.2em", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
               >
-                <HeroHeadline />
-              </motion.h1>
+                <HeroHeadline offer={offer} />
+              </h1>
             </div>
           </div>
         </div>
@@ -180,19 +168,14 @@ export default function Hero() {
             вертикальной колонкой — под большой палец. С sm обёртка прозрачна
             (display: contents) и всё лежит как раньше. */}
         <div className="hero-lead-row">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={shown}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className={`mt-3 max-w-[70%] text-left lg:hidden ${HERO_LEAD}`}
+        <p
+          className={`mt-3 max-w-[70%] text-left lg:max-w-xl ${HERO_LEAD}`}
         >
-          <span className="kw">Команда</span>, AI-технологии мы подключили как инструмент — чтобы делать <span className="kw">глубже и эффективнее</span>.
-        </motion.p>
+          {offer.lead}
+          <span className="mt-3 block normal-case text-paper/85 [text-wrap:balance]">{offer.proof}</span>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={shown}
-          transition={{ duration: 0.7, delay: 0.4 }}
+        <div
           // Телефон: три круглые кнопки с иконками в один ряд, без текста
           // (Егор, 2026-10-03) — освобождает место под крупную надпись. Текст
           // остаётся для скринридеров (sr-only), с sm он снова виден. (Варианты max-* в этом проекте не
@@ -228,16 +211,29 @@ export default function Hero() {
             <WhatsAppIcon className="h-5 w-5 sm:h-4 sm:w-4" />
             <span className="sr-only sm:not-sr-only">Написать в WhatsApp</span>
           </a>
-        </motion.div>
+        </div>
+        </div>
+        <div
+          className="hero-cta-row mt-5"
+        >
+          {/* Открывает окно выбора способа связи (GlobalLead), нажатие
+              считает YandexMetrika — по классу hero-cta и data-section. */}
+          <Link
+            href={briefHrefForRoute(pathname)}
+            data-section={section}
+            className="hero-cta font-display"
+          >
+            {offer.cta}
+          </Link>
         </div>
         </div>
         </div>
       </Container>
 
-      {/* Акции месяца — лента-карусель по центру внизу шапки (Егор,
-          2026-10-03, референс: плеер с обложками). */}
+      {/* Акции месяца — лента-карусель под заголовком и слоганом, первыми идут
+          акции выбранного раздела (Егор, 2026-12-26). */}
       <Container className="shrink-0">
-        <HeroPromoStack className="mt-6" />
+        <HeroPromoStack key={section} section={section} className="mt-6" />
       </Container>
 
       {/* Anchored to the hero's own bottom, above the menu strip — Container
@@ -245,17 +241,14 @@ export default function Hero() {
           space on tall viewports and this row naturally lands right where
           the CTAs used to leave empty air. justify-between stretches it
           across the full width instead of clustering left like the CTAs. */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={shown}
-        transition={{ duration: 0.7, delay: 0.6 }}
+      <div
         className="relative mt-10 shrink-0"
       >
         {/* pb-24 — место под волну голосового
             ассистента (VoiceAssistant), которая стоит там по центру снизу. */}
         <Container className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 pb-24">
           {heroStats.map((stat) => (
-            <div key={stat.label}>
+            <div key={stat.label} data-hero-stat>
               <span className="font-display text-2xl uppercase text-paper sm:text-3xl">
                 {stat.value}
               </span>
@@ -265,7 +258,7 @@ export default function Hero() {
             </div>
           ))}
         </Container>
-      </motion.div>
+      </div>
 
     </section>
   );

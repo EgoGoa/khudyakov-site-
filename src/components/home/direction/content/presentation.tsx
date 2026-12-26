@@ -46,8 +46,7 @@ export const presentationContent: DirectionContent = {
     photoPosition: "65% center",
     videoBlur: 4,
     deepInline: true,
-    // Единственная печатающаяся точка на этой странице. На /content/advertising
-    // печатается заголовок процесса — чтобы страницы не повторяли приём.
+    // Заголовок первого экрана, виден сразу.
     typed: "Фильм, который говорит о вашей компании вместо вас",
     teamAsk: {
       memberId: "egor",

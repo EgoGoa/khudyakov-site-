@@ -6,11 +6,8 @@ import { mobileBackgroundFocus, mobilePhotoFocus } from "./mobilePhoto";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { briefHrefForRoute } from "@/features/brief/registry";
-import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
-import { EASE } from "@/lib/motion";
 import { HERO_LEAD } from "@/lib/typography";
-import Typewriter from "./Typewriter";
 import { TelegramIcon } from "@/components/ui/Icons";
 import { TELEGRAM_URL } from "./contacts";
 import TeamAskCard from "@/components/home/TeamAskCard";
@@ -137,26 +134,17 @@ export default function DirectionHero({
       </div>
 
       <Container>
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.05, ease: EASE }}
+        {/* Без появления: текст виден сразу, ещё до загрузки скриптов
+            (Егор, 2026-12-26). */}
+        <div
           className={`max-w-4xl [text-shadow:0_2px_28px_rgba(11,11,16,0.95)] ${hero.visiblePhoto ? "lg:flex lg:flex-col" : ""}`}
         >
           {/* Ссылка «← Раздел» и строка-метка над заголовком убраны: путь
               и возврат теперь в общих хлебных крошках под шапкой
               (Breadcrumbs.tsx), Егор назвал их лишними. */}
           <h1 className="chapter-neon-warm break-words font-display text-[1.51rem] uppercase leading-[1.09] tracking-tight sm:text-[2.59rem] lg:text-[3.17rem]">
-            {/* Если направление отдало `typed`, заголовок печатается. Ровно
-                одна такая точка на страницу — либо здесь, либо в блоке
-                процесса, никогда в обоих. */}
-            {hero.typed ? (
-              <span className="relative inline-block">
-                <Typewriter text={hero.typed} />
-              </span>
-            ) : (
-              hero.title
-            )}
+            {/* `typed` раньше печатался по букве — до скриптов заголовка не было. */}
+            {hero.typed ?? hero.title}
           </h1>
 
           {/* Лид набран общесайтовым HERO_LEAD, а не собственным кеглем:
@@ -243,7 +231,7 @@ export default function DirectionHero({
               ))}
             </div>
           ) : null}
-        </motion.div>
+        </div>
       </Container>
     </section>
   );

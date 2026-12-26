@@ -77,6 +77,8 @@ export async function siteMetadata(locale: Locale): Promise<Metadata> {
   const t = await translator(locale, "meta");
   const TITLE = t("title");
   const DESCRIPTION = t("description");
+  // Картинка ссылки в Telegram и WhatsApp: готовый JPG на каждый язык.
+  const OG_IMAGE = { url: `/og/${locale}.jpg`, width: 1200, height: 630, alt: BRAND };
   return {
   // Absolute base for every relative URL below (opengraph-image.tsx included)
   // — without it a shared link resolves those against the visitor's own
@@ -99,11 +101,13 @@ export async function siteMetadata(locale: Locale): Promise<Metadata> {
     siteName: BRAND,
     locale: locale === "en" ? "en_US" : "ru_RU",
     type: "website",
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
+    images: [OG_IMAGE.url],
   },
 };
 }
@@ -145,6 +149,14 @@ const WEBSITE_LD = {
 // флагом, по которому WelcomeOverlay его уже не покажет.
 const EARLY_CLOSE_SNIPPET =
   "document.addEventListener('click',function(e){var h=document.documentElement,t=e.target;if(h.hasAttribute('data-welcome-ready')||!t||!t.closest||!(t.closest('.welcome-close')||t.classList.contains('welcome-shell')))return;h.setAttribute('data-welcome-snoozed','');if(window.__hdkvHtml)window.__hdkvHtml['data-welcome-snoozed']=''},true)";
+
+// Заставку ведут скрипты. Если связь медленная и через 4 с их ещё нет, она не
+// держит человека на логотипе: мягко гасит окно и открывает сайт (Егор,
+// 2026-12-26). Скрипты успели — ничего не делает, дальше идут вводные окна.
+// Решение одно и окончательное: метка ставится сразу, иначе опоздавшие на
+// долю секунды скрипты возвращали бы окно на экран.
+const SPLASH_GUARD_SNIPPET =
+  "(function(){var h=document.documentElement,z='data-welcome-snoozed';if(!h.hasAttribute('data-welcome-open')||h.hasAttribute(z))return;setTimeout(function(){if(h.hasAttribute('data-welcome-ready')||h.hasAttribute(z))return;var w=document.querySelector('.welcome-shell');if(w){w.classList.add('is-leaving','is-fading');setTimeout(function(){w.classList.remove('is-fading')},450)}h.setAttribute(z,'');if(window.__hdkvHtml)window.__hdkvHtml[z]=''},4000)})()";
 
 // Нажали ссылку, пока скрипты ещё едут (или React её не перехватил): браузер
 // откроет страницу обычной загрузкой. Это переход по сайту, а не новый заход,
@@ -200,6 +212,7 @@ export default async function SiteShell({
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: EARLY_CLOSE_SNIPPET }} />
+        <script dangerouslySetInnerHTML={{ __html: SPLASH_GUARD_SNIPPET }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_NAV_SNIPPET }} />
         {/* Событие установки приходит один раз и рано — ловим до гидратации. */}
         <script dangerouslySetInnerHTML={{ __html: BIP_SNIPPET }} />
