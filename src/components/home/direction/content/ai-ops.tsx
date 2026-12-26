@@ -403,7 +403,7 @@ export const aiOpsContent: DirectionContent = {
     ],
   },
 
-  assetsMedia: { photo: "/images/stock/ai-desk-ui.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
+  assetsMedia: { photo: "/images/stock/hologram-laptop.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   close: {
     media: { photo: "/images/stock/statue-popart.webp", gradient: ACCENT, intensity: "loud", sharp: true, scrim: "full" },

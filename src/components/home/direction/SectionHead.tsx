@@ -4,6 +4,7 @@ import Appear from "@/components/ui/Appear";
 import { DIRECTION_BEAT } from "@/lib/motion";
 import { CHAPTER_INTRO, EYEBROW } from "@/lib/typography";
 import Typewriter from "./Typewriter";
+import { useFitHeading } from "@/lib/use-fit-heading";
 import { MEDIA_TEXT } from "./BlockMedia";
 import type { DirectionSectionHead } from "./types";
 
@@ -35,6 +36,7 @@ export default function SectionHead({
   typed?: string;
   titleClassName?: string;
 }) {
+  const titleRef = useFitHeading<HTMLHeadingElement>();
   const align = head.align ?? "left";
   const from = align === "right" ? "right" : align === "center" ? "up" : "left";
 
@@ -75,6 +77,7 @@ export default function SectionHead({
 
       <Appear from={from} delay={DIRECTION_BEAT.title}>
         <h2
+          ref={titleRef}
           className={`chapter-neon-warm mt-4 break-words font-display uppercase leading-[1.13] tracking-tight ${
             titleClassName || "text-[1.62rem] sm:text-[2.7rem] lg:text-[3.06rem]"
           }`}

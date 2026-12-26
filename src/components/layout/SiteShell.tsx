@@ -15,7 +15,7 @@ import NavPilot from "@/components/layout/NavPilot";
 import SkipIntro from "@/components/layout/SkipIntro";
 import VoiceAssistant from "@/components/layout/VoiceAssistant";
 import InstallApp from "@/components/layout/InstallApp";
-import { BIP_SNIPPET } from "@/lib/pwa";
+import { BIP_SNIPPET } from "@/lib/pwa-snippet";
 import ScrollTopButton from "@/components/ui/ScrollTopButton";
 import BackgroundFX from "@/components/layout/BackgroundFX";
 import MediaGovernor from "@/components/layout/MediaGovernor";

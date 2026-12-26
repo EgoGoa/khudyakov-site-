@@ -159,7 +159,7 @@ export const sitesRedesignContent: CompactToolContent = {
   },
 
   tech: {
-    media: { photo: "/images/stock/smart-glasses-pale.webp", gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/stock/desk-aerial.webp", gradient: { from: "#ff6f61", to: "#00c2b2" }, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "Под капотом",
     align: "right",
     title: (

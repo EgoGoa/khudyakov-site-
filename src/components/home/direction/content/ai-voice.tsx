@@ -400,7 +400,7 @@ export const aiVoiceContent: DirectionContent = {
   assetsMedia: { photo: "/images/stock/surreal-face.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
 
   close: {
-    media: { photo: "/images/stock/ai-desk-ui.webp", gradient: ACCENT, intensity: "loud", sharp: true, scrim: "full", position: "75% 45%" },
+    media: { photo: "/images/stock/smm-phone-bokeh.webp", gradient: ACCENT, intensity: "loud", sharp: true, scrim: "full", position: "75% 45%" },
     eyebrow: "С чего начнём",
     align: "center",
     title: (

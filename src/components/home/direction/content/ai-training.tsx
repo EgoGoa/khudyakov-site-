@@ -93,7 +93,7 @@ export const aiTrainingContent: CompactToolContent = {
   taskMedia: { video: "/video/works/belykit-hero.mp4", poster: "/images/works/belykit-hero.jpg", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   audience: {
-    media: { photo: "/images/stock/ai-desk-ui.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left", panel: true, tone: "light" },
+    media: { photo: "/images/stock/desk-aerial.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left", panel: true, tone: "light" },
     eyebrow: "Кому подходит",
     align: "right",
     title: (
@@ -307,7 +307,7 @@ export const aiTrainingContent: CompactToolContent = {
   },
 
   faq: {
-    media: { photo: "/images/stock/smart-glasses-pale.webp", gradient: ACCENT, intensity: "quiet", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/stock/businesswoman-office.webp", gradient: ACCENT, intensity: "quiet", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "FAQ",
     align: "right",
     title: (

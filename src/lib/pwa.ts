@@ -46,10 +46,6 @@ type BipEvent = Event & {
 };
 type Win = Window & { __hdkvBip?: BipEvent };
 
-/** Слушатель, который надо повесить до гидратации: событие приходит один раз. */
-export const BIP_SNIPPET =
-  "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__hdkvBip=e;dispatchEvent(new Event('hdkv:bip'))});addEventListener('appinstalled',function(){window.__hdkvBip=null;dispatchEvent(new Event('hdkv:bip'))})";
-
 function detectMode(): InstallMode {
   const nav = navigator as Navigator & { standalone?: boolean };
   if (window.matchMedia("(display-mode: standalone)").matches || nav.standalone) return "standalone";

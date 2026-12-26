@@ -218,7 +218,7 @@ export const aiContentContent: DirectionContent = {
   budgetMedia: { gradient: ACCENT, intensity: "medium" },
 
   pricing: {
-    media: { photo: "/images/stock/smart-glasses-pale.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+    media: { photo: "/images/stock/speed-lines-pink.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
     eyebrow: "Три сценария",
     align: "center",
     title: (
@@ -410,7 +410,7 @@ export const aiContentContent: DirectionContent = {
     ],
   },
 
-  assetsMedia: { photo: "/images/stock/ai-desk-ui.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
+  assetsMedia: { photo: "/images/stock/artist-tablet.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full", tone: "light" },
 
   close: {
     media: { photo: "/images/stock/team-night-office.webp", gradient: ACCENT, intensity: "loud", sharp: true, scrim: "full", position: "25% 45%" },

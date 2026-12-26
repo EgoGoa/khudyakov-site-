@@ -96,7 +96,7 @@ export const aiVideoAdsContent: DirectionContent = {
   taskMedia: { video: "/video/works/showreel-2026-hero.mp4", poster: "/images/works/showreel-2026-hero.jpg", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "full" },
 
   audience: {
-    media: { photo: "/images/stock/ai-desk-ui.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left", panel: true, tone: "light" },
+    media: { photo: "/images/stock/holo-heads.webp", gradient: ACCENT, intensity: "medium", sharp: true, scrim: "left", panel: true, tone: "light", position: "75% 45%" },
     eyebrow: "Когда это выигрывает",
     align: "center",
     title: (

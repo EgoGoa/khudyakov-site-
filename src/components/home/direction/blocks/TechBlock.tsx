@@ -44,7 +44,7 @@ export default function TechBlock({ tech }: { tech: NonNullable<DirectionContent
               from="up"
               delay={DIRECTION_BEAT.content + i * STAGGER.tight}
             >
-              <div className="grid gap-2 border-b border-paper/15 py-5 sm:grid-cols-[minmax(0,9rem)_1fr] sm:gap-8 sm:py-6">
+              <div className="grid gap-2 border-b border-paper/15 py-5 sm:grid-cols-[minmax(0,13rem)_1fr] sm:gap-8 sm:py-6">
                 <span className="font-display text-sm uppercase leading-none tracking-tight text-orange sm:pt-1 sm:text-base">
                   {item.label}
                 </span>
