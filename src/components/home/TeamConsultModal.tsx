@@ -9,6 +9,7 @@ import { MicIcon } from "@/components/ui/Icons";
 import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { useDictation } from "@/lib/use-dictation";
 import type { TeamMember } from "@/lib/team";
+import { useLeadOpen } from "@/lib/use-lead-open";
 import { useResetAfterClose } from "@/lib/use-reset-after-close";
 
 type Screen = "form" | "sending" | "sent" | "error";
@@ -39,6 +40,7 @@ export default function TeamConsultModal({
   );
 
   useBodyScrollLock(open);
+  useLeadOpen(open, "team");
 
   const reset = () => {
     setScreen("form");

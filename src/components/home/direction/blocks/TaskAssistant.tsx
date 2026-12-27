@@ -5,6 +5,7 @@ import CenterModal from "@/components/ui/CenterModal";
 import { MicIcon, SendIcon } from "@/components/ui/Icons";
 import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useDictation } from "@/lib/use-dictation";
+import { useLeadOpen } from "@/lib/use-lead-open";
 
 const TELEGRAM_URL = "https://t.me/hdkv";
 
@@ -49,6 +50,8 @@ export default function TaskAssistant({
     setAnswer("");
     setContact("");
   };
+
+  useLeadOpen(open, "task");
 
   const close = () => {
     setOpen(false);

@@ -15,7 +15,7 @@ export default function ServiceRedirect({ base }: { base: "brief" | "calculator"
   }, [router, base]);
   return (
     <section className="mx-auto w-full max-w-3xl px-4 pb-20 pt-36 text-white sm:px-6">
-      <p className="text-base font-semibold">Открываем…</p>
+      <h1 className="text-base font-semibold">{base === "calculator" ? "Открываем калькулятор стоимости…" : "Открываем бриф…"}</h1>
       <noscript>
         <ul className="mt-4 space-y-2">
           {["content", "sites", "smm", "ai"].map((id) => (

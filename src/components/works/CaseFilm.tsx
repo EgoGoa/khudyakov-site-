@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { pageParams, trackGoal } from "@/lib/ym";
 
 /** Фильм кейса: до нажатия — лёгкий кадр, плеер YouTube грузится по клику. */
 export default function CaseFilm({ id, poster, title }: { id: string; poster: string; title: string }) {
   const [on, setOn] = useState(false);
+  // Цель Метрики: открыли страницу кейса.
+  useEffect(() => trackGoal("case_open", { case: id, ...pageParams() }), [id]);
   return (
     <div className="case-film">
       {on ? (

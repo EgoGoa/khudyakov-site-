@@ -7,6 +7,7 @@ import Typewriter from "./Typewriter";
 import { useFitHeading } from "@/lib/use-fit-heading";
 import { MEDIA_TEXT } from "./BlockMedia";
 import type { DirectionSectionHead } from "./types";
+import { trIn } from "@/i18n/tr";
 
 // Шапка блока: надзаголовок, заголовок, подзаголовок.
 //
@@ -71,7 +72,9 @@ export default function SectionHead({
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-rec" />
-          {head.eyebrow}
+          {/* «Производство» здесь — этап работы (Production), а в брифе то же
+              слово — отрасль (Manufacturing). */}
+          {trIn("этап", head.eyebrow)}
         </span>
       </Appear>
 

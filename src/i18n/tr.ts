@@ -1,1 +1,1 @@
-export { tr, translate } from "@/i18n/jsx/core";
+export { tr, trIn, translate } from "@/i18n/jsx/core";

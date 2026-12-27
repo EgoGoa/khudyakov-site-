@@ -107,6 +107,13 @@ export function tr(str: string, locale?: string): string {
   return l === "en" ? translate(str) : str;
 }
 
+/** Перевод слова, у которого на английском несколько смыслов: сначала ищем
+ *  ключ «смысл|слово», иначе — обычный перевод. Русский текст не меняется. */
+export function trIn(sense: string, str: string): string {
+  if (activeLocale() !== "en" || !dict) return str;
+  return dict[hashKey(`${sense}|${norm(str)}`)] ?? translate(str);
+}
+
 const missing = new Set<string>();
 function reportMissing(key: string) {
   if (missing.has(key)) return;

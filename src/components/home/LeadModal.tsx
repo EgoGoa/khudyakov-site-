@@ -9,6 +9,7 @@ import { DocumentIcon, MicIcon, PhoneIcon, TelegramIcon, UserIcon } from "@/comp
 import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { useDictation } from "@/lib/use-dictation";
+import { useLeadOpen } from "@/lib/use-lead-open";
 import { useResetAfterClose } from "@/lib/use-reset-after-close";
 
 type Screen = "choice" | "call" | "consult" | "sending" | "sent" | "error";
@@ -231,6 +232,7 @@ export default function LeadModal({
   // this window stepped the chapter behind it instead. See CinematicStage's
   // `scrollLocked` check, which bails out whenever body scroll is locked.
   useBodyScrollLock(open);
+  useLeadOpen(open, initialScreen);
 
   const reset = () => {
     setScreen(initialScreen);

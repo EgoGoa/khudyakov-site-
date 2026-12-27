@@ -11613,6 +11613,24 @@ html[data-lite] .site-scrim {
      страницы, а не на заголовках. */
   .crumbs.is-scrolled .crumbs-back { transform: translateX(calc(-23 * var(--s))); }
 }
+/* Планшет: шапка двухрядная (логотип + бар страниц, 3.5rem), а отступ глав был
+   рассчитан на один ряд — верх заголовков уходил под неё. Телефон боком
+   (высота до 520px) сюда не входит: там шапка в одну строку. */
+@media (min-width: 640px) and (max-width: 1023.98px) and (min-height: 521px) {
+  [data-chapter-pane][data-active] {
+    padding-top: calc(70 * var(--s) + 3.5rem + 1.5rem + var(--sat));
+  }
+}
+/* Планшет и компьютер: после прокрутки стрелка «назад» тоже уходит в левое
+   поле, а не ложится на текст. Сдвигается вся строка, чтобы путь при наведении
+   выезжал вплотную к стрелке. */
+@media (min-width: 640px) {
+  .crumbs ol { transition: transform 0.2s ease; }
+  .crumbs.is-scrolled ol { transform: translateX(calc(-23 * var(--s))); }
+}
+@media (min-width: 1024px) {
+  .crumbs.is-scrolled ol { transform: translateX(calc(-22 * var(--s) - 12px)); }
+}
 @media (max-width: 639px) and (orientation: portrait) {
   .scroll-top-btn { right: 0; place-items: center end; padding-right: 3px; }
 }

@@ -21,6 +21,7 @@ import { TEAM } from "@/lib/team";
 import { useService } from "@/lib/service-context";
 import { worksByCategory } from "@/lib/service-content";
 import type { Work } from "@/lib/types";
+import { pageParams, trackGoal } from "@/lib/ym";
 import MobileClose from "@/components/ui/MobileClose";
 import { EYEBROW, CHAPTER_INTRO } from "@/lib/typography";
 
@@ -458,6 +459,11 @@ export default function Works({
 
   const active = works.find((w) => w.id === activeId) ?? null;
 
+  // Цель Метрики: открыли фильм — кнопкой, плиткой или по ссылке ?work=.
+  useEffect(() => {
+    if (activeId) trackGoal("case_open", { case: activeId, ...pageParams() });
+  }, [activeId]);
+
   useEffect(() => {
     if (!activeId) return;
     const onKey = (e: KeyboardEvent) => {
@@ -488,9 +494,9 @@ export default function Works({
           <>
             <Block>
               <Eyebrow index="01" label="Работы" />
-              <h2 className="chapter-neon-warm break-words font-display text-[1.688rem] uppercase leading-[1.09] tracking-tight text-paper sm:text-[2.025rem] md:text-[2.7rem]">
+              <h1 className="chapter-neon-warm break-words font-display text-[1.688rem] uppercase leading-[1.09] tracking-tight text-paper sm:text-[2.025rem] md:text-[2.7rem]">
                 Всё, что мы <span className="kw">уже сняли</span>
-              </h2>
+              </h1>
               <p className={`mt-5 max-w-2xl ${CHAPTER_INTRO}`}>
                 Реклама, шоурилы, 3D и моушн — <Accent>79 работ с фильтром по формату и сфере</Accent>,
                 а не общий каталог на глаз.

@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { trackGoal, trackPage } from "@/lib/ym";
+import { pageParams, trackGoal, trackPage } from "@/lib/ym";
 
 const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
 
@@ -14,6 +14,7 @@ const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
 //   · клики по Telegram / WhatsApp / телефону / почте;
 //   · «Выбрать план», «Заказать», «Заказать звонок»;
 //   · главная кнопка первого экрана;
+//   · показ цен (price_view);
 //   · успешная отправка любой формы и вопрос голосовому помощнику (обёртка
 //     над fetch, ответ не трогает). Адресов по два: на reg.ru статическая
 //     сборка подменяет /api/lead на /lead.php, а /api/voice на /voice.php.
@@ -31,6 +32,19 @@ function leadType(body: unknown): string {
   }
 }
 
+// Цены тарифов на всех страницах: пилюля с суммой, на /offer — карточка плана.
+const PRICE = ".tier-price-pill, .offer-tier";
+const priceSeen = new Set<string>();
+
+/** Цена правда на экране. Главы колоды лежат стопкой, и спрятанная стоит на
+ *  том же месте, что открытая, — поэтому смотрим ещё на главу и прозрачность. */
+function priceOnScreen(el: Element) {
+  if (el.closest('[data-chapter-pane][data-active="false"]')) return false;
+  const r = el.getBoundingClientRect();
+  if (!r.width || r.top >= window.innerHeight || r.bottom <= 0 || r.left >= window.innerWidth || r.right <= 0) return false;
+  return el.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true;
+}
+
 // Последняя посчитанная страница. Первую Метрика считает сама при загрузке.
 let lastUrl: string | null = null;
 
@@ -45,6 +59,19 @@ export default function YandexMetrika() {
     lastUrl = url;
     if (!from || from === url) return;
     setTimeout(() => trackPage(url, from), 400);
+  }, [pathname]);
+
+  // Дошли до цен: один раз за страницу. Раз в секунду, а не на прокрутку:
+  // главы на компьютере листаются без неё.
+  useEffect(() => {
+    if (!YM_ID || priceSeen.has(pathname)) return;
+    const timer = setInterval(() => {
+      if (document.hidden || !Array.from(document.querySelectorAll(PRICE)).some(priceOnScreen)) return;
+      clearInterval(timer);
+      priceSeen.add(pathname);
+      trackGoal("price_view", pageParams());
+    }, 1000);
+    return () => clearInterval(timer);
   }, [pathname]);
 
   useEffect(() => {

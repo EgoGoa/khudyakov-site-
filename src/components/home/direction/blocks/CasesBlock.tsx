@@ -17,6 +17,7 @@ import { getWorkStatRows } from "@/lib/workStats";
 import type { DirectionContent } from "../types";
 import type { Work } from "@/lib/types";
 import { tr } from "@/i18n/tr";
+import { pageParams, trackGoal } from "@/lib/ym";
 
 // Портфолио: одна крупная работа в фокусе и список остальных рядом.
 //
@@ -73,7 +74,10 @@ function WorksCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
     pick && pick.taskId === taskId
       ? pick.id
       : active?.caseIds[0] ?? items[0]?.id ?? null;
-  const choose = (id: string) => setPick({ taskId, id });
+  const choose = (id: string) => {
+    if (id !== openId) trackGoal("case_open", { case: id, ...pageParams() });
+    setPick({ taskId, id });
+  };
 
   const current = items.find((w) => w.id === openId) ?? items[0];
   const statRows = current ? getWorkStatRows(current) : [];
@@ -309,7 +313,10 @@ function ReelsCases({ cases }: { cases: NonNullable<DirectionContent["cases"]> }
                 >
                   <button
                     type="button"
-                    onClick={() => setPick(n)}
+                    onClick={() => {
+                      if (n !== openN) trackGoal("case_open", { case: `reel-${n}`, ...pageParams() });
+                      setPick(n);
+                    }}
                     aria-pressed={on}
                     aria-label={`Рилс ${pad(n)}`}
                     className={`group relative block aspect-[9/16] w-[calc(90*var(--s))] overflow-hidden rounded-xl bg-ink transition ${

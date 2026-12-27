@@ -15,6 +15,7 @@ import TeamPulseChat, { type Phase } from "./TeamPulseChat";
 import { marks } from "./marks";
 import { useBodyScrollLock } from "@/lib/use-body-scroll-lock";
 import { useDialogFocus } from "@/lib/use-dialog-focus";
+import { useLeadOpen } from "@/lib/use-lead-open";
 import MobileClose from "@/components/ui/MobileClose";
 
 // Большое окно человека команды — нарочно собрано из тех же деталей, что
@@ -95,6 +96,9 @@ export default function TeamPulseWindow({
   // Общая блокировка прокрутки: страница не дёргается вбок, а CinematicStage
   // видит её и не листает главы под окном.
   useBodyScrollLock(open);
+  // Само окно — рассказ о человеке; связь — это форма заказа или чат в нём.
+  useLeadOpen(open && orderOpen && !chat, "team_order");
+  useLeadOpen(open && chat, "team_chat");
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogFocus(open && mounted, dialogRef);
   useEffect(() => {

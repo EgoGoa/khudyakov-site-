@@ -6,6 +6,7 @@ import CenterModal from "@/components/ui/CenterModal";
 import { MicIcon, SendIcon } from "@/components/ui/Icons";
 import { CONTACT_HINT, validContact } from "@/lib/lead";
 import { useDictation } from "@/lib/use-dictation";
+import { useLeadOpen } from "@/lib/use-lead-open";
 import { useResetAfterClose } from "@/lib/use-reset-after-close";
 
 const TELEGRAM_URL = "https://t.me/hdkv";
@@ -43,6 +44,7 @@ export default function BlockAssistant({ context }: { context: string }) {
   };
 
   useResetAfterClose(open, reset);
+  useLeadOpen(open, "question");
 
   const close = () => setOpen(false);
 
