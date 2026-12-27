@@ -13,7 +13,8 @@ import { useCinematicCurrent, useCinematicFirstId, useCinematicGoTo, useCinemati
 import { useHeaderMenu } from "@/lib/header-menu";
 import { serviceMeta, serviceOrder } from "@/lib/service-content";
 import { blocksFor } from "@/lib/welcome-blocks";
-import { CONTACTS, normalize, parseCommand, serviceFromPath, type VoiceAction } from "@/lib/voice/intents";
+import { serviceHref } from "@/features/brief/lib/navigate";
+import { contacts, normalize, parseCommand, serviceFromPath, type VoiceAction } from "@/lib/voice/intents";
 import { declineSay, greeting, notUnderstood, replyToOffer, smallTalk, type VoiceOffer } from "@/lib/voice/chat";
 import TeamConsultModal from "@/components/home/TeamConsultModal";
 import VoiceTour from "@/components/layout/VoiceTour";
@@ -478,7 +479,7 @@ export default function VoiceAssistant() {
       switch (a.type) {
         case "route":
           nav();
-          goHref(a.href);
+          goHref(serviceHref(a.href));
           return {};
         case "step":
           nav();
@@ -539,15 +540,15 @@ export default function VoiceAssistant() {
           if (!window.matchMedia("(pointer: coarse)").matches) return {};
           return {
             after: () => {
-              window.location.href = `tel:${CONTACTS.phone}`;
+              window.location.href = contacts().href;
             },
           };
         case "telegram":
           setVoiceState({ contact: "telegram" });
-          return { after: () => void window.open(CONTACTS.telegram, "_blank", "noopener") };
+          return { after: () => void window.open(contacts().telegram, "_blank", "noopener") };
         case "whatsapp":
           setVoiceState({ contact: "whatsapp" });
-          return { after: () => void window.open(CONTACTS.whatsapp, "_blank", "noopener") };
+          return { after: () => void window.open(contacts().whatsapp, "_blank", "noopener") };
         case "music":
           return musicAct(a);
         default:

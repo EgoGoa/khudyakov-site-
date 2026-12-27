@@ -13,6 +13,8 @@ import { PhoneIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { HERO_OFFERS } from "@/components/home/heroOffers";
 import { briefHrefForRoute } from "@/features/brief/registry";
 import { callOrForm } from "@/lib/lead";
+import { mainPhone } from "@/components/home/direction/contacts";
+import { useLocale } from "next-intl";
 import type { ServiceKey } from "@/lib/service-content";
 import { useCleanPathname } from "@/lib/use-clean-pathname";
 import { HERO_LEAD } from "@/lib/typography";
@@ -32,6 +34,7 @@ export default function Hero() {
   // Hero общий для четырёх разделов и не перемонтируется при переходе между
   // ними — оффер выбирается по адресу.
   const pathname = useCleanPathname();
+  const phone = mainPhone(useLocale());
   const section = pathname.slice(1) as ServiceKey;
   const offer = HERO_OFFERS[section] ?? HERO_OFFERS.content;
 
@@ -183,7 +186,7 @@ export default function Hero() {
           className="hero-contacts mt-6 flex items-center gap-3 sm:mt-8 sm:flex-wrap lg:mt-5"
         >
           <a
-            href="tel:+79925111812"
+            href={phone.href}
             onClick={callOrForm}
             className="btn-neon grid h-12 w-12 place-items-center !p-0 !text-[calc(9*var(--s))] sm:flex sm:h-auto sm:w-auto sm:!px-4 sm:!py-2"
             style={{ "--btn-neon-delay": "0s" } as CSSProperties}
@@ -202,7 +205,7 @@ export default function Hero() {
             <span className="sr-only sm:not-sr-only">Написать в Telegram</span>
           </a>
           <a
-            href="https://wa.me/79925111812"
+            href={phone.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-neon grid h-12 w-12 place-items-center !p-0 !text-[calc(9*var(--s))] sm:flex sm:h-auto sm:w-auto sm:!px-4 sm:!py-2"
@@ -242,7 +245,7 @@ export default function Hero() {
           the CTAs used to leave empty air. justify-between stretches it
           across the full width instead of clustering left like the CTAs. */}
       <div
-        className="relative mt-10 shrink-0"
+        className="relative mt-16 shrink-0 sm:mt-10"
       >
         {/* pb-24 — место под волну голосового
             ассистента (VoiceAssistant), которая стоит там по центру снизу. */}

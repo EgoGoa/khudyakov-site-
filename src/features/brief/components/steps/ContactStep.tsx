@@ -76,6 +76,8 @@ export default function ContactStep({
         <textarea id="hb-comment" rows={3} maxLength={1500} value={a.comment ?? ""} onChange={(e) => onChange({ comment: e.target.value })} className="hb-input" />
       </div>
 
+      <p className="text-sm font-semibold text-white">Продюсер изучит ответы и вернётся с вопросами или сметой.</p>
+
       <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-white">
         <input type="checkbox" checked={Boolean(a.consent)} onChange={(e) => onChange({ consent: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-[var(--hb-b)]" />
         <span>

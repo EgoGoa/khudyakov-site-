@@ -1,3 +1,5 @@
+import { mainPhone, TELEGRAM_URL } from "@/components/home/direction/contacts";
+import { currentLocale } from "@/i18n/href";
 import { serviceMeta, serviceOrder, type ServiceKey } from "@/lib/service-content";
 import { blocksFor, type BlockCard, type BlockRole } from "@/lib/welcome-blocks";
 import { ringOf } from "@/components/home/direction/siblings";
@@ -45,11 +47,8 @@ export type VoiceAction =
 
 export type VoiceReply = { say: string; action: VoiceAction };
 
-export const CONTACTS = {
-  phone: "+79925111812",
-  telegram: "https://t.me/hdkv",
-  whatsapp: "https://wa.me/79925111812",
-};
+/** Контакты по языку страницы: у английской главный номер — вьетнамский. */
+export const contacts = () => ({ ...mainPhone(currentLocale()), telegram: TELEGRAM_URL });
 
 export function normalize(text: string) {
   return ` ${text

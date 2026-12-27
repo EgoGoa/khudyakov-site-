@@ -1,10 +1,12 @@
 import { Link } from "@/i18n/navigation";
+import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import Container from "@/components/ui/Container";
 import FlareBackground from "@/components/ui/FlareBackground";
 import FooterBlog from "@/components/layout/FooterBlog";
 import FooterDirections from "@/components/layout/FooterDirections";
 import { EditIcon, InstagramIcon, TelegramIcon } from "@/components/ui/Icons";
+import { phonesFor, VIETNAM } from "@/components/home/direction/contacts";
 
 const navLinks = [
   { href: "/#works", label: "Работы" },
@@ -15,8 +17,6 @@ const navLinks = [
 ];
 
 const TELEGRAM_URL = "https://t.me/hdkv";
-const CALL_TEL = "tel:+79925111812";
-const CALL_DISPLAY = "+7 992 511-18-12";
 const EMAIL = "khudyakov.yegor@gmail.com";
 
 const pillClass =
@@ -24,6 +24,7 @@ const pillClass =
 
 export default function Footer({ decor }: { decor?: ReactNode } = {}) {
   const year = new Date().getFullYear();
+  const phones = phonesFor(useLocale());
 
   return (
     <footer id="footer" className="relative overflow-hidden bg-ink text-paper">
@@ -81,12 +82,24 @@ export default function Footer({ decor }: { decor?: ReactNode } = {}) {
           </p>
 
           <div className="mt-8">
-            <a
-              href={CALL_TEL}
-              className="block font-display text-2xl uppercase text-paper transition-colors hover:text-glow sm:text-3xl"
-            >
-              {CALL_DISPLAY}
-            </a>
+            {phones.map((p, i) => (
+              <div key={p.href} className="mb-5">
+                <div className="flex items-baseline gap-4 text-sm text-paper/60">
+                  {p.label}
+                  {p === VIETNAM && (
+                    <a href={p.whatsapp} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 transition-colors hover:text-glow">
+                      WhatsApp
+                    </a>
+                  )}
+                </div>
+                <a
+                  href={p.href}
+                  className={`mt-1 block whitespace-nowrap font-display text-paper transition-colors hover:text-glow ${i ? "text-lg lg:text-xl" : "text-xl lg:text-2xl"}`}
+                >
+                  {p.display}
+                </a>
+              </div>
+            ))}
             <a
               href={`mailto:${EMAIL}`}
               className="mt-2 block break-words text-sm text-paper/50 transition-colors hover:text-glow"

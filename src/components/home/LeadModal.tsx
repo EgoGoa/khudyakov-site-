@@ -194,6 +194,9 @@ async function submitLead(
   if (!res.ok) throw new Error("send_failed");
 }
 
+// Что будет после отправки — в формах и на экране «Спасибо».
+const AFTER_SEND = "Продюсер изучит ответы и вернётся с вопросами или сметой.";
+
 // Opened from a work card's "Обсудить" (Works.tsx) — the same glass window
 // every entry point on the site opens (CenterModal), so this reads as part
 // of the same flow as the welcome/service overlays rather than a
@@ -340,6 +343,7 @@ export default function LeadModal({
               <p className="flex items-center gap-1.5 text-xs text-paper/40">
                 <MicIcon className="h-3.5 w-3.5" /> В «Свой вариант» можно надиктовать ответ голосом.
               </p>
+              <p className="text-sm text-paper/75">{AFTER_SEND}</p>
               <ConsentCheckbox checked={consent} onChange={setConsent} accent={formType === "consult" ? "glow" : "rec"} />
             </div>
 
@@ -381,6 +385,7 @@ export default function LeadModal({
             <p className="mt-3 text-sm leading-relaxed text-paper/60">
               Ответим в течение одного рабочего дня на указанный контакт.
             </p>
+            <p className="mt-2 text-sm leading-relaxed text-paper/75">{AFTER_SEND}</p>
             <button
               type="button"
               onClick={close}

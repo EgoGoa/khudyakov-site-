@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { tr } from "@/i18n/tr";
 import Container from "@/components/ui/Container";
 
 export const metadata: Metadata = {
@@ -63,10 +64,26 @@ const SECTIONS: { title: string; body: string[] }[] = [
   {
     title: "8. Контакты",
     body: [
-      "По всем вопросам обработки персональных данных обращайтесь: khudyakov.yegor@gmail.com или +7 992 511-18-12.",
+      "По всем вопросам обработки персональных данных обращайтесь: khudyakov.yegor@gmail.com. Телефоны: +7 992 511-18-12 (Россия), +84 93 855 8761 (Вьетнам и Азия).",
     ],
   },
 ];
+
+/** Номера в тексте — ссылками на звонок. */
+function withPhones(text: string) {
+  if (!text.includes("+7 992")) return text;
+  return tr(text)
+    .split(/(\+\d[\d -]+\d)/)
+    .map((part, i) =>
+      i % 2 ? (
+        <a key={part} href={`tel:${part.replace(/[^+\d]/g, "")}`} className="whitespace-nowrap underline underline-offset-4">
+          {part}
+        </a>
+      ) : (
+        part
+      ),
+    );
+}
 
 export default function PrivacyPage() {
   return (
@@ -83,7 +100,7 @@ export default function PrivacyPage() {
               <h2 className="font-display text-lg uppercase tracking-tight text-glow">{s.title}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-paper/70">
                 {s.body.map((p) => (
-                  <p key={p}>{p}</p>
+                  <p key={p}>{withPhones(p)}</p>
                 ))}
               </div>
             </div>

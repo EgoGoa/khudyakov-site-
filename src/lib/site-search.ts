@@ -1,3 +1,6 @@
+import { phonesFor, VIETNAM } from "@/components/home/direction/contacts";
+import { currentLocale } from "@/i18n/href";
+import { tr } from "@/i18n/tr";
 import { PAGE_BLOCKS, type PageBlock } from "@/components/layout/page-sections";
 import { aiToolLinks, aiToolMeta } from "@/components/home/direction/toolRegistry";
 import { ringOf } from "@/components/home/direction/siblings";
@@ -24,6 +27,8 @@ export type SearchEntry = {
   /** Куда ведёт: страница или `/страница#глава`. Нет — значит действие. */
   href?: string;
   act?: SearchAction;
+  /** Номер для act: "call", если он не главный. */
+  tel?: string;
   group: SearchGroup;
   icon: SectionIconName | "telegram" | "whatsapp" | "phone";
   /** Синонимы и разговорные слова через пробел: «лендос», «таргет». */
@@ -41,9 +46,7 @@ export const GROUP_LABEL: Record<SearchGroup, string> = {
   pages: "Страницы",
 };
 
-export const PHONE_HREF = "tel:+79925111812";
 export const TELEGRAM_URL = "https://t.me/hdkv";
-export const WHATSAPP_URL = "https://wa.me/79925111812";
 
 const DIRECTION_KEYS: Record<ServiceKey, string> = {
   content: "контент видео съемка съёмка продакшн продакшен ролик ролики монтаж видеопродакшн клип",
@@ -117,7 +120,7 @@ const AI_TOOL_KEYS: Record<string, string> = {
   training: "обучение команды курс",
 };
 
-function buildIndex(): SearchEntry[] {
+function buildIndex(locale: string): SearchEntry[] {
   const out: SearchEntry[] = [];
 
   // Четыре направления — главное на сайте.
@@ -210,20 +213,32 @@ function buildIndex(): SearchEntry[] {
   ];
   pages.forEach((p) => out.push({ ...p, group: "pages" }));
 
+  const phones = phonesFor(locale);
+  const main = phones[0];
   const contact: Omit<SearchEntry, "group">[] = [
     { id: "lead", title: "Оставить заявку", sub: "Перезвоним и всё обсудим", act: "lead", icon: "brief", keys: "заявка заказать связаться обратный звонок консультация перезвонить", rank: 95 },
     { id: "telegram", title: "Написать в Telegram", sub: "@hdkv", act: "telegram", icon: "telegram", keys: "телеграм телеграмм тг telegram написать чат", rank: 70 },
-    { id: "whatsapp", title: "Написать в WhatsApp", sub: "+7 992 511-18-12", act: "whatsapp", icon: "whatsapp", keys: "ватсап вотсап вацап whatsapp написать", rank: 60 },
-    { id: "call", title: "Позвонить", sub: "+7 992 511-18-12", act: "call", icon: "phone", keys: "позвонить звонок телефон номер контакты", rank: 60 },
+    { id: "whatsapp", title: "Написать в WhatsApp", sub: main.display, act: "whatsapp", icon: "whatsapp", keys: "ватсап вотсап вацап whatsapp написать", rank: 60 },
+    ...phones.map((p, i) => ({
+      id: i ? "call-2" : "call",
+      title: "Позвонить",
+      sub: `${tr(p.label, locale)} · ${p.display}`,
+      act: "call" as const,
+      tel: p.href,
+      icon: "phone" as const,
+      keys: `позвонить звонок телефон номер контакты phone call ${p.href.slice(5)} ${p === VIETNAM ? "вьетнам вьетнамский азия нячанг vietnam asia nha trang 0938558761" : "россия российский russia"}`,
+      rank: i ? 55 : 60,
+    })),
   ];
   contact.forEach((c) => out.push({ ...c, group: "contact" }));
 
   return out;
 }
 
-let cache: SearchEntry[] | null = null;
-export function searchIndex(): SearchEntry[] {
-  return (cache ??= buildIndex());
+const cache: Record<string, SearchEntry[]> = {};
+/** Язык передаёт компонент: при сборке HTML адреса страницы ещё нет. */
+export function searchIndex(locale: string = currentLocale()): SearchEntry[] {
+  return (cache[locale] ??= buildIndex(locale));
 }
 
 /** Пусто в строке: что показать первым, по важности. */

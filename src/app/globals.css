@@ -10247,12 +10247,24 @@ html[data-mid] .hero-promo { transition: none; }
     pointer-events: none;
     background: linear-gradient(
       to top,
-      rgba(11, 11, 16, 1) 0,
-      rgba(11, 11, 16, 0.94) 14px,
-      rgba(11, 11, 16, 0.86) 30%,
-      rgba(11, 11, 16, 0.55) 62%,
+      rgb(11, 11, 16) 0,
+      rgb(11, 11, 16) calc(5.4rem + env(safe-area-inset-bottom)),
+      rgba(11, 11, 16, 0.7) 66%,
       rgba(11, 11, 16, 0) 100%
     );
+  }
+}
+/* Компьютер, страницы с обычной прокруткой (работы, калькулятор, политика):
+   строки гаснут до нижнего острова, а не проходят под ним. */
+@media (min-width: 1024px) {
+  body:has(.bottom-island[data-plain]) .bottom-fade {
+    display: block;
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 58;
+    height: calc(130 * var(--s));
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(11, 11, 16) 0, rgb(11, 11, 16) calc(78 * var(--s)), rgba(11, 11, 16, 0) 100%);
   }
 }
 
@@ -11373,6 +11385,10 @@ html[data-lite] .site-scrim {
   border-radius: calc(999 * var(--s)); font-weight: 700; font-size: calc(15 * var(--s)); color: #0b0b10; border: 0;
   background: linear-gradient(90deg, var(--hb-a), var(--hb-b)); transition: opacity .2s, box-shadow .2s;
 }
+/* У кнопок «Назад/Дальше» своя сплошная подложка: тень острова их гасила. */
+body:has(.hb-nav) .bottom-fade { display: none !important; }
+/* Нажали до загрузки скриптов: видно, что нажатие принято. */
+html[data-brief-wait] [data-brief-start] { opacity: .6; cursor: progress; }
 .hb-btn:disabled { opacity: .4; cursor: not-allowed; }
 .hb-btn-ghost { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,0.3); }
 @media (hover: hover) { .hb-btn:not(:disabled):hover { box-shadow: 0 0 22px -2px color-mix(in srgb, var(--hb-a) 60%, transparent), 0 0 22px -2px color-mix(in srgb, var(--hb-b) 50%, transparent); } }

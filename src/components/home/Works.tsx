@@ -21,6 +21,7 @@ import { TEAM } from "@/lib/team";
 import { useService } from "@/lib/service-context";
 import { worksByCategory } from "@/lib/service-content";
 import type { Work } from "@/lib/types";
+import { openLead } from "@/lib/lead";
 import { pageParams, trackGoal } from "@/lib/ym";
 import MobileClose from "@/components/ui/MobileClose";
 import { EYEBROW, CHAPTER_INTRO } from "@/lib/typography";
@@ -74,6 +75,16 @@ const ALL = "Все работы";
 // Первая вкладка формата: в ней одна свежая работа с разбором на карточке.
 const NEW = "Новые";
 const ALL_SPHERES = "Все сферы";
+// С чего открывается каталог /works: шесть работ из разных сфер, в этом порядке.
+const BEST = "Сильные работы";
+const BEST_IDS = [
+  "o4BJlevuewU", // «ТУРБИНА»
+  "04cOzeUw3A4", // отель ELOVOE
+  "qCMME_ZRnu0", // «Ивелла»
+  "esFKWcX1wIM", // медцентр VITOM
+  "dG75H7jiYq8", // ЖК SOLO
+  "iaHvMPD9xQs", // CARPOINT
+];
 
 // Segmented pill version of a filter axis, used inside a cinematic chapter.
 // Only the first VISIBLE_SEGMENTS options are shown; the rest live behind a
@@ -380,7 +391,10 @@ export default function Works({
       .map(([name]) => name);
     return sorted.length ? [ALL_SPHERES, ...sorted] : [];
   }, [works]);
-  const [filter, setFilter] = useState(hasNew ? NEW : ALL);
+  const best = useMemo(() => BEST_IDS.flatMap((id) => works.find((w) => w.id === id) ?? []), [works]);
+  const startFilter = !limit && best.length ? BEST : hasNew ? NEW : ALL;
+  const [filter, setFilter] = useState(startFilter);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [sphere, setSphere] = useState(ALL_SPHERES);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [visible, setVisible] = useState(PAGE_SIZE);
@@ -416,19 +430,19 @@ export default function Works({
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resets filters when the active service changes, not derivable during this render
-    setFilter(hasNew ? NEW : ALL);
+    setFilter(startFilter);
     setSphere(ALL_SPHERES);
-  }, [activeService, hasNew]);
+  }, [activeService, startFilter]);
 
   // Две оси независимы и складываются: формат И сфера.
   const filtered = useMemo(
     () =>
-      works.filter(
+      filter === BEST && sphere === ALL_SPHERES ? best : works.filter(
         (w) =>
-          (filter === ALL || (filter === NEW ? w.isNew : allCategories(w).includes(filter))) &&
+          (filter === ALL || filter === BEST || (filter === NEW ? w.isNew : allCategories(w).includes(filter))) &&
           (sphere === ALL_SPHERES || w.sphere === sphere)
       ),
-    [filter, sphere, works]
+    [best, filter, sphere, works]
   );
 
   // Collapse back to the first page whenever the visible set changes, so the
@@ -451,10 +465,18 @@ export default function Works({
 
   const shown = filtered.slice(0, limit ?? visible);
   // Во вкладке «Новые» под кейсом идут два шоурила — как раньше в сетке.
+  const isBest = filter === BEST && sphere === ALL_SPHERES;
   const isNewTab = filter === NEW && !!shown[0]?.caseStudy;
+  const lead = (isNewTab || isBest) && shown[0]?.caseStudy ? shown[0] : null;
+  const showAll = () => {
+    setFilter(ALL);
+    setSphere(ALL_SPHERES);
+  };
   const tiles = isNewTab
     ? works.filter((w) => w.category === "Шоурилы" && workVideo(w.id)).slice(0, 2)
-    : shown;
+    : lead
+      ? shown.slice(1)
+      : shown;
   const hasMore = !limit && filtered.length > shown.length;
 
   const active = works.find((w) => w.id === activeId) ?? null;
@@ -527,17 +549,28 @@ export default function Works({
           <>
             {!limit && (
               <Block delay={0.05}>
-                <div className="mt-8 font-display text-xs uppercase tracking-[0.18em] text-paper">
-                  {filter === NEW && sphere === ALL_SPHERES ? (
-                    // «Новые» открыты по умолчанию: «1 работа найдена» рядом с
-                    // обещанием всего каталога читалось как пустое портфолио.
-                    <button type="button" onClick={() => setFilter(ALL)} className="uppercase underline underline-offset-4">
+                <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 font-display text-xs uppercase tracking-[0.1em] text-paper">
+                  <button
+                    type="button"
+                    onClick={() => setFiltersOpen((v) => !v)}
+                    aria-expanded={filtersOpen}
+                    aria-controls="works-filters"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-paper/25 px-5 uppercase transition-colors hover:border-paper/60"
+                  >
+                    Фильтры
+                    <span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+                  </button>
+                  {isBest || filter === NEW ? (
+                    <button type="button" onClick={showAll} className="min-h-11 uppercase underline underline-offset-4">
                       Показать все работы: {works.length}
                     </button>
                   ) : (
-                    <>
+                    <span>
                       {filtered.length} {plural(filtered.length)}
-                    </>
+                      {[filter, sphere].filter((v) => v !== ALL && v !== BEST && v !== ALL_SPHERES).map((v) => (
+                        <span key={v} className="text-paper/60"> · {v}</span>
+                      ))}
+                    </span>
                   )}
                 </div>
               </Block>
@@ -547,8 +580,9 @@ export default function Works({
                 а не капсулами: при 13 рубриках капсулы занимают четыре строки.
                 В режиме главы (`limit`) обе оси идут одной строкой без верхней
                 линейки — иначе фильтры съедают половину экрана. */}
+            {(limit || filtersOpen) && (
             <Block delay={0.1}>
-              <div className={limit
+              <div id={limit ? undefined : "works-filters"} className={limit
                 ? "flex flex-wrap items-end justify-between gap-x-8 gap-y-4"
                 : "mt-8 grid gap-8 border-t border-paper/10 pt-6 lg:grid-cols-2 lg:gap-10"}>
                 {limit ? (
@@ -586,21 +620,22 @@ export default function Works({
                 {limit && filtersAside && <Appear from="right" delay={BEAT.controls}>{filtersAside}</Appear>}
               </div>
             </Block>
+            )}
 
             {/* The chapter variant (`limit`) is a 2x2 of tiles inside a pinned,
                 one-screen chapter, so on a short laptop it gives its own gaps
                 back rather than letting the bottom row be cropped by the fold.
                 The full /works catalogue below has a whole page to run down
                 and needs no such thing. */}
-            {isNewTab && shown[0]?.caseStudy && (
+            {lead && (
               <FeaturedCase
-                work={shown[0]}
+                work={lead}
                 tight={tight}
                 limit={!!limit}
                 withVideo={chapterEverActive}
                 preload={bootPreload}
-                onWatch={() => setActiveId(shown[0].id)}
-                onTalk={() => setLeadOpen(true)}
+                onWatch={() => setActiveId(lead.id)}
+                onTalk={() => (limit ? setLeadOpen(true) : openLead("/brief/content"))}
               />
             )}
             <div className={limit
@@ -702,7 +737,7 @@ export default function Works({
                     <div className={`absolute bottom-4 gap-3 sm:bottom-5 ${
                       limit
                         ? "left-4 right-4 flex flex-col items-start sm:left-5 sm:right-5"
-                        : "inset-x-4 flex flex-col items-start sm:inset-x-5 sm:flex-row sm:items-end sm:justify-between"
+                        : "inset-x-4 flex flex-col items-start sm:inset-x-5"
                     }`}>
                       <div className="min-w-0 max-w-full">
                         {work.title && (
@@ -717,7 +752,7 @@ export default function Works({
                         )}
                       </div>
                       <div className={`flex shrink-0 flex-wrap gap-1.5 ${
-                        limit ? "mt-2 justify-start" : "justify-start sm:justify-end"
+                        limit ? "mt-2 justify-start" : "justify-start"
                       }`}>
                         {/* Сфера — нейтральным чипом, чтобы не путать оси:
                             подсвеченные чипы = формат. */}
@@ -779,6 +814,17 @@ export default function Works({
                   </motion.div>
                 ))}
               </AnimatePresence>
+              {isBest && (
+                // Шестая ячейка сетки: дальше — весь каталог.
+                <button
+                  type="button"
+                  onClick={showAll}
+                  className="flex min-h-[calc(120*var(--s))] flex-col items-center justify-center gap-2 rounded-2xl bg-[color:var(--flat-card-bg)] p-6 font-display uppercase text-paper transition-colors [border:var(--flat-card-border)] hover:border-paper/45"
+                >
+                  <span className="text-3xl">{works.length}</span>
+                  <span className="text-xs tracking-[0.1em]">Показать все работы</span>
+                </button>
+              )}
             </div>
 
             {/* Оси складываются, поэтому пересечение вполне может быть пустым —

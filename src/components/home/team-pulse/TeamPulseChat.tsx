@@ -7,7 +7,8 @@ import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { SendIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import ConsentCheckbox from "@/components/ui/ConsentCheckbox";
-import { TELEGRAM_URL } from "@/components/home/direction/contacts";
+import { currentLocale } from "@/i18n/href";
+import { mainPhone, TELEGRAM_URL } from "@/components/home/direction/contacts";
 import type { TeamPulseChatVisual, TeamPulseData } from "./types";
 import { addOrderFromChat } from "@/components/cabinet/store";
 import { openCabinet } from "@/components/cabinet/CabinetWindow";
@@ -21,7 +22,6 @@ import { openCabinet } from "@/components/cabinet/CabinetWindow";
 //
 // Заявка уходит тем же `fetch("/api/lead"` — именно в такой записи: скрипт
 // статической сборки ищет эту строку и подменяет её на lead.php.
-const WHATSAPP_URL = "https://wa.me/79925111812";
 const TYPING_MS = 650;
 const CHOSEN_MS = 1100;
 
@@ -174,7 +174,7 @@ export default function TeamPulseChat({
           <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="team-pulse-messenger">
             <TelegramIcon className="h-3.5 w-3.5" /> Telegram
           </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="team-pulse-messenger">
+          <a href={mainPhone(currentLocale()).whatsapp} target="_blank" rel="noreferrer" className="team-pulse-messenger">
             <WhatsAppIcon className="h-3.5 w-3.5" /> WhatsApp
           </a>
         </span>
@@ -260,7 +260,7 @@ export default function TeamPulseChat({
             <a href={TELEGRAM_URL} target="_blank" rel="noreferrer" className="team-pulse-messenger !py-2 !text-[calc(12.5*var(--s))]">
               <TelegramIcon className="h-4 w-4" /> Продолжить в Telegram
             </a>
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="team-pulse-messenger !py-2 !text-[calc(12.5*var(--s))]">
+            <a href={mainPhone(currentLocale()).whatsapp} target="_blank" rel="noreferrer" className="team-pulse-messenger !py-2 !text-[calc(12.5*var(--s))]">
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp
             </a>
           </div>

@@ -68,6 +68,32 @@ function BriefInner({ briefId }: { briefId: AnyBriefId }) {
     if (s.stage !== "intro" && window.scrollY > 0) window.scrollTo(0, 0);
   }, [s.stage, s.step?.id]);
 
+  // Первый экран стоит в HTML сразу видимым: анимация начинается только со
+  // смены шага. Нажатие, сделанное до загрузки скриптов, помнит SiteShell.
+  const actions = useRef({ start: s.start, resume: s.resume, saved: s.saved });
+  useEffect(() => {
+    actions.current = { start: s.start, resume: s.resume, saved: s.saved };
+  });
+  useEffect(() => {
+    const html = document.documentElement;
+    const w = window as unknown as { __hdkvBriefStart?: string };
+    html.setAttribute("data-brief-live", "");
+    // Черновик читается первым эффектом, поэтому решаем чуть позже.
+    const timer = window.setTimeout(() => {
+      const early = w.__hdkvBriefStart;
+      delete w.__hdkvBriefStart;
+      html.removeAttribute("data-brief-wait");
+      if (!early) return;
+      // Есть незаконченный бриф — продолжаем его, а не затираем ответы.
+      if (actions.current.saved) actions.current.resume();
+      else actions.current.start(early === "full" ? "full" : "short");
+    }, 50);
+    return () => {
+      window.clearTimeout(timer);
+      html.removeAttribute("data-brief-live");
+    };
+  }, []);
+
   // Enter — дальше, Backspace / ← вне полей ввода — назад.
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -108,7 +134,7 @@ function BriefInner({ briefId }: { briefId: AnyBriefId }) {
   const anim = reduce
     ? { initial: false as const, animate: { opacity: 1, x: 0 }, transition: { duration: 0 } }
     : {
-        initial: { opacity: 0, x: 24 },
+        initial: s.stage === "intro" ? (false as const) : { opacity: 0, x: 24 },
         animate: { opacity: 1, x: 0 },
         transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] as const },
       };
@@ -167,9 +193,9 @@ function BriefInner({ briefId }: { briefId: AnyBriefId }) {
                   ≈ 1–2 минуты, {questionsLabel(shortCount)}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                  <button type="button" onClick={() => s.start("short")} className="hb-btn">Начать</button>
+                  <button type="button" data-brief-start="short" onClick={() => s.start("short")} className="hb-btn">Начать</button>
                   {longCount > shortCount && (
-                    <button type="button" onClick={() => s.start("full")} className="py-2 text-left text-sm font-semibold text-white underline underline-offset-4">
+                    <button type="button" data-brief-start="full" onClick={() => s.start("full")} className="py-2 text-left text-sm font-semibold text-white underline underline-offset-4">
                       Заполнить расширенный бриф
                     </button>
                   )}

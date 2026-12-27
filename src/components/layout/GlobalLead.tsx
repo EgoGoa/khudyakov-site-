@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "@/i18n/navigation";
 import LeadModal from "@/components/home/LeadModal";
 import { OPEN_LEAD_EVENT } from "@/lib/lead";
 import { currentBriefHref, rememberService } from "@/features/brief/registry";
-import { openBrief } from "@/features/brief/lib/navigate";
+import { openBrief, openService } from "@/features/brief/lib/navigate";
 import { stripLocale } from "@/i18n/href";
 
 // Единое окно заявки. Открывается событием openLead() и любой ссылкой на
@@ -40,6 +40,20 @@ export default function GlobalLead() {
       const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
       if (!a || a.hasAttribute("data-lead-direct")) return;
       const href = a.getAttribute("href") ?? "";
+      // Общая ссылка на калькулятор — сразу на калькулятор текущей услуги.
+      if (/^(\/en)?\/calculator\/?$/.test(href) && !a.closest(".crumbs")) {
+        e.preventDefault();
+        e.stopPropagation();
+        openService(router, "calculator");
+        return;
+      }
+      // Английские кнопки «Обсудить проект» без услуги — сразу в бриф услуги.
+      if (/^\/en\/brief\/?$/.test(href) && !a.closest(".crumbs")) {
+        e.preventDefault();
+        e.stopPropagation();
+        openBrief(router);
+        return;
+      }
       if (!/^\/brief(\/[a-z-]+)?\/?$/.test(href)) return;
       if (stripLocale(window.location.pathname).startsWith("/brief")) return;
       const bare = /^\/brief\/?$/.test(href);

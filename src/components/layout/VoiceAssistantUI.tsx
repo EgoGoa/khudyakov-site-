@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import NanoWave from "@/components/ui/NanoWave";
 import { CloseIcon, PhoneIcon, SendIcon, TelegramIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { CONTACTS } from "@/lib/voice/intents";
+import { contacts } from "@/lib/voice/intents";
 import { getVoiceLevel, setVoiceState, useVoiceState, voice } from "@/lib/voice/store";
 import { tr } from "@/i18n/tr";
 
@@ -391,9 +391,9 @@ function VoiceTicker() {
 
 function ContactButton({ kind }: { kind: "call" | "telegram" | "whatsapp" }) {
   const map = {
-    call: { href: `tel:${CONTACTS.phone}`, label: tr("Позвонить продюсеру"), icon: <PhoneIcon /> },
-    telegram: { href: CONTACTS.telegram, label: "Открыть Телеграм", icon: <TelegramIcon /> },
-    whatsapp: { href: CONTACTS.whatsapp, label: "Открыть WhatsApp", icon: <WhatsAppIcon /> },
+    call: { href: contacts().href, label: tr("Позвонить продюсеру"), icon: <PhoneIcon /> },
+    telegram: { href: contacts().telegram, label: "Открыть Телеграм", icon: <TelegramIcon /> },
+    whatsapp: { href: contacts().whatsapp, label: "Открыть WhatsApp", icon: <WhatsAppIcon /> },
   }[kind];
   return (
     <a

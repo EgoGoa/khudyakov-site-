@@ -1,6 +1,7 @@
 "use client";
 
 import { callOrForm } from "@/lib/lead";
+import { mainPhone, phonesFor, VIETNAM } from "@/components/home/direction/contacts";
 import { Link } from "@/i18n/navigation";
 import CabinetWindow, { openCabinet } from "@/components/cabinet/CabinetWindow";
 import LiveBrandWord from "@/components/layout/LiveBrandWord";
@@ -222,10 +223,10 @@ export default function Header() {
             и не отнимает у неё ширину. */}
         <div className="header-tools flex shrink-0 items-center gap-3 sm:gap-4">
           <a
-            href="tel:+79925111812"
+            href={mainPhone(locale).href}
             onClick={callOrForm}
-            aria-label={t("call", { phone: "+7 992 511-18-12" })}
-            title="+7 992 511-18-12"
+            aria-label={t("call", { phone: mainPhone(locale).display })}
+            title={mainPhone(locale).display}
             // Только значок, без номера (просьба Егора): номер остаётся в
             // aria-label и всплывает подсказкой при наведении.
             className="hidden items-center text-paper/80 transition-colors hover:text-paper sm:inline-flex land:!hidden"
@@ -308,7 +309,8 @@ export default function Header() {
             className="header-glass fixed inset-x-0 z-[49] overflow-y-auto rounded-b-[calc(28*var(--s))]"
             style={{ top: headerH, maxHeight: `calc(100dvh - ${headerH}px - 1rem)`, "--g-from": accent.from, "--g-to": accent.to } as React.CSSProperties}
           >
-            <Container className="grid gap-8 py-7 sm:py-8 lg:grid-cols-[1.25fr_1fr_1fr] lg:gap-14">
+            {/* Низ с запасом: последние строки прокручиваются выше острова и его тени. */}
+            <Container className="grid gap-8 pb-36 pt-7 sm:pt-8 lg:pb-8 lg:grid-cols-[1.25fr_1fr_1fr] lg:gap-14">
               <div className="-mb-3 grid max-w-md grid-cols-2 gap-2.5 lg:col-span-3">
                 <button
                   type="button"
@@ -401,9 +403,26 @@ export default function Header() {
                   <a href="https://t.me/hdkv" target="_blank" rel="noopener noreferrer" aria-label={t("writeTelegram")} className="menu-round">
                     <TelegramIcon className="h-[calc(18*var(--s))] w-[calc(18*var(--s))]" />
                   </a>
-                  <a href="https://wa.me/79925111812" target="_blank" rel="noopener noreferrer" aria-label={t("writeWhatsApp")} className="menu-round">
+                  <a href={mainPhone(locale).whatsapp} target="_blank" rel="noopener noreferrer" aria-label={t("writeWhatsApp")} className="menu-round">
                     <WhatsAppIcon className="h-[calc(18*var(--s))] w-[calc(18*var(--s))]" />
                   </a>
+                </div>
+                <div className="mt-5 space-y-3">
+                  {phonesFor(locale).map((p) => (
+                    <div key={p.href}>
+                      <div className="flex items-baseline gap-4 text-xs text-paper/60">
+                        {p.label}
+                        {p === VIETNAM && (
+                          <a href={p.whatsapp} target="_blank" rel="noopener noreferrer" className="py-1 underline underline-offset-4">
+                            WhatsApp
+                          </a>
+                        )}
+                      </div>
+                      <a href={p.href} className="inline-block whitespace-nowrap py-1 font-display text-sm text-paper">
+                        {p.display}
+                      </a>
+                    </div>
+                  ))}
                 </div>
               </div>
             </Container>

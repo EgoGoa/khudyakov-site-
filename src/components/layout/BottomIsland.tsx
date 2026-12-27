@@ -152,11 +152,23 @@ function Arrow({ hop, side, kind }: { hop: Hop; side: "prev" | "next"; kind: "pa
   );
 }
 
+// Страницы вне разделов: стрелок нет, поэтому в центре — короткое название.
+const PLAIN: Record<string, string> = {
+  works: "Работы",
+  calculator: "Калькулятор",
+  brief: "Бриф",
+  offer: "Лендинг",
+  bonus: "Подарок",
+  cabinet: "Кабинет",
+  privacy: "Политика",
+  terms: "Условия",
+};
+
 /** Подпись по центру: где посетитель и какая это страница по счёту. */
 function labelFor(path: string): { name: string; pos?: string } | null {
   const parts = path.split("/").filter(Boolean);
   const key = parts[0] ? slugToKey(parts[0]) : null;
-  if (!key) return null;
+  if (!key) return PLAIN[parts[0]] ? { name: PLAIN[parts[0]] } : null;
   if (parts.length === 1) {
     return { name: SHORT[key], pos: `${serviceOrder.indexOf(key) + 1}/${serviceOrder.length}` };
   }
@@ -211,7 +223,12 @@ export default function BottomIsland() {
   const hops = hopsFor(pathname);
 
   return (
-    <div className="bottom-island" data-wave={hasWave ? "" : undefined}>
+    <div
+      className="bottom-island"
+      data-wave={hasWave ? "" : undefined}
+      // Страница с обычной прокруткой: строки уходят в тень над островом (globals.css).
+      data-plain={!hops && !pathname.startsWith("/brief/") ? "" : undefined}
+    >
       <div className="bottom-island__side">
         {/* Гнездо волны: сама волна — своим элементом (VoiceAssistant),
             CSS ставит её ровно сюда. */}

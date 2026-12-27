@@ -1,5 +1,7 @@
 "use client";
 
+import { currentLocale } from "@/i18n/href";
+import { mainPhone } from "@/components/home/direction/contacts";
 import { validPhone } from "@/lib/lead";
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
@@ -185,7 +187,7 @@ export default function OrderMenu({
           )}
           {view === "error" && (
             <p className="font-display text-[calc(13*var(--s))] uppercase leading-snug tracking-tight text-white">
-              Не отправилось. Позвоните нам: <a href="tel:+79925111812" className="team-pulse-warm">+7 992 511-18-12</a>
+              Не отправилось. Позвоните нам: <a href={mainPhone(currentLocale()).href} className="team-pulse-warm">{mainPhone(currentLocale()).display}</a>
             </p>
           )}
         </motion.div>

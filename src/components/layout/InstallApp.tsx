@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceHref } from "@/features/brief/lib/navigate";
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "@/i18n/navigation";
@@ -235,7 +236,7 @@ export default function InstallApp() {
     const t = window.setTimeout(() => {
       if (act === "lead") openLead();
       else if (act === "cabinet") openCabinet();
-      else if (act === "brief") router.push("/brief");
+      else if (act === "brief") router.push(serviceHref("/brief"));
     }, 2800);
     return () => window.clearTimeout(t);
   }, [router]);

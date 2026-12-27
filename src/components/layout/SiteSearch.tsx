@@ -1,5 +1,9 @@
 "use client";
 
+import { useLocale } from "next-intl";
+import { currentLocale } from "@/i18n/href";
+import { mainPhone } from "@/components/home/direction/contacts";
+import { serviceHref } from "@/features/brief/lib/navigate";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { useRouter } from "@/i18n/navigation";
@@ -19,10 +23,8 @@ import {
   CLOSE_SEARCH_EVENT,
   GROUP_LABEL,
   OPEN_SEARCH_EVENT,
-  PHONE_HREF,
   POPULAR_IDS,
   TELEGRAM_URL,
-  WHATSAPP_URL,
   highlight,
   pushRecent,
   readRecent,
@@ -92,6 +94,7 @@ function Title({ text, query }: { text: string; query: string }) {
 export default function SiteSearch() {
   const pathname = useCleanPathname();
   const router = useRouter();
+  const locale = useLocale();
   const goToChapter = useCinematicGoTo();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -153,7 +156,7 @@ export default function SiteSearch() {
     setOpen(false);
   }
 
-  const index = useMemo(() => searchIndex(), []);
+  const index = useMemo(() => searchIndex(locale), [locale]);
   const byId = useMemo(() => new Map(index.map((e) => [e.id, e])), [index]);
   const hits = useMemo(() => search(query), [query]);
   const q = query.trim();
@@ -203,16 +206,16 @@ export default function SiteSearch() {
     setQuery("");
     setChip("all");
     if (e.act) {
-      if (e.act === "call") window.location.assign(PHONE_HREF);
+      if (e.act === "call") window.location.assign(e.tel ?? mainPhone(currentLocale()).href);
       else if (e.act === "telegram") window.open(TELEGRAM_URL, "_blank", "noopener");
-      else if (e.act === "whatsapp") window.open(WHATSAPP_URL, "_blank", "noopener");
+      else if (e.act === "whatsapp") window.open(mainPhone(currentLocale()).whatsapp, "_blank", "noopener");
       else if (e.act === "lead") openLead();
       else if (e.act === "cabinet") openCabinet();
       else if (e.act === "install") openInstall();
       return;
     }
     if (!e.href) return;
-    const [path, hash] = e.href.split("#");
+    const [path, hash] = serviceHref(e.href).split("#");
     if (path === pathname) {
       if (hash) {
         if (!goToChapter(hash)) document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
@@ -228,7 +231,7 @@ export default function SiteSearch() {
       sureNavigate(router, path, { scroll: !fromDeck });
       return;
     }
-    sureNavigate(router, e.href);
+    sureNavigate(router, serviceHref(e.href));
   };
 
   const onKeyDown = (ev: React.KeyboardEvent) => {

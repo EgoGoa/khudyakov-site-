@@ -26,6 +26,7 @@ import MotionTier from "@/components/layout/MotionTier";
 import { LITE_DETECT_SNIPPET } from "@/lib/lite";
 import { SITE_URL, BRAND } from "@/lib/site";
 import { BRIEF_EMAIL } from "@/lib/brief";
+import { phonesFor } from "@/components/home/direction/contacts";
 import OffscreenAnimationPause from "@/components/layout/OffscreenAnimationPause";
 import FluidSmoke from "@/components/layout/FluidSmoke";
 import CalmMode from "@/components/layout/CalmMode";
@@ -129,7 +130,7 @@ const ORGANIZATION_LD = {
   "@type": "ProfessionalService",
   name: BRAND,
   url: SITE_URL,
-  telephone: "+79925111812",
+  telephone: phonesFor("ru").map((p) => p.href.slice(4)),
   email: BRIEF_EMAIL,
   areaServed: { "@type": "Country", name: "Россия" },
   sameAs: ["https://t.me/hdkv", "https://instagram.com/hud.service"],
@@ -165,6 +166,11 @@ const SPLASH_GUARD_SNIPPET =
 // всплытия: если переход взял на себя React, событие уже отменено.
 const EARLY_NAV_SNIPPET =
   "window.addEventListener('click',function(e){var t=e.target,a=t&&t.closest&&t.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||(a.target&&a.target!=='_self')||a.hasAttribute('download')||a.origin!==location.origin||a.pathname===location.pathname||/\\.[a-z0-9]+$/i.test(a.pathname))return;document.documentElement.setAttribute('data-nav','');if(/^(\\/en)?\\/(content|ai|sites|smm)(\\/|$)/.test(a.pathname))try{sessionStorage.setItem('hdkv_soft_nav','1')}catch(x){}});window.addEventListener('pageshow',function(e){if(e.persisted)document.documentElement.removeAttribute('data-nav')})";
+
+// «Начать» в брифе нажали раньше, чем приехали скрипты: запоминаем нажатие,
+// Brief выполнит его, как только оживёт. Кнопка сразу показывает, что приняла.
+const EARLY_BRIEF_SNIPPET =
+  "document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-brief-start]'),h=document.documentElement;if(!b||h.hasAttribute('data-brief-live'))return;window.__hdkvBriefStart=b.getAttribute('data-brief-start');h.setAttribute('data-brief-wait','')},true)";
 
 export default async function SiteShell({
   locale,
@@ -214,6 +220,7 @@ export default async function SiteShell({
         <script dangerouslySetInnerHTML={{ __html: EARLY_CLOSE_SNIPPET }} />
         <script dangerouslySetInnerHTML={{ __html: SPLASH_GUARD_SNIPPET }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_NAV_SNIPPET }} />
+        <script dangerouslySetInnerHTML={{ __html: EARLY_BRIEF_SNIPPET }} />
         {/* Событие установки приходит один раз и рано — ловим до гидратации. */}
         <script dangerouslySetInnerHTML={{ __html: BIP_SNIPPET }} />
         <script

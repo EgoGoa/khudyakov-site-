@@ -11,6 +11,9 @@ export default function BriefSuccess({ home }: { home: string }) {
       <p className="mx-auto mt-5 max-w-md text-base font-semibold text-white">
         Свяжемся с вами в течение рабочего дня
       </p>
+      <p className="mx-auto mt-2 max-w-md text-base text-white/85">
+        Продюсер изучит ответы и вернётся с вопросами или сметой.
+      </p>
       <Link href={home} className="hb-btn mt-8 inline-flex">
         Вернуться к услугам
       </Link>
