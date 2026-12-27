@@ -54,7 +54,7 @@ export default function CasePage({ story }: { story: CaseStory }) {
 
           {story.result && (
             <>
-              <h2 className="font-display">Что получил клиент</h2>
+              <h2 className="font-display">{story.resultTitle ?? "Что получил клиент"}</h2>
               <ul className="case-result">
                 {story.result.map((r) => (
                   <li key={r}>{r}</li>

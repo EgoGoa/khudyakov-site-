@@ -48,11 +48,11 @@ const STATS: Record<string, WorkStats> = {
     timeline: "2 недели",
   },
   "04cOzeUw3A4": {
-    // Имиджевый фильм · отель ELOVOE
+    // Имиджевый фильм · отель ELOVOE — цифры от Егора 27.12.2026 (вместо сентябрьских)
     shootLabel: "Съёмка",
-    shootValue: "3 смены",
-    timeline: "2 недели",
-    budget: "420 000 ₽",
+    shootValue: "2 смены",
+    timeline: "3 недели",
+    budget: "около 300\u00a0000\u00a0₽",
   },
   "cHp-k-aBAgE": {
     // Фильм для Ani d. Zop

@@ -771,6 +771,17 @@ export default function Works({
                         ))}
                       </div>
 
+                      {/* Каталог /works: у работы есть разбор — ведём на него. */}
+                      {!limit && caseByWork(work.id) && (
+                        <Link
+                          href={`/works/${caseByWork(work.id)!.slug}`}
+                          onClick={(e) => e.stopPropagation()}
+                          className="case-more -mx-1 -my-2"
+                        >
+                          Как это сняли →
+                        </Link>
+                      )}
+
                       {/* Own row, in normal flow rather than absolutely
                           pinned beside the caption — pinning them to a fixed
                           right-hand reserve was what made "Смотреть" collide

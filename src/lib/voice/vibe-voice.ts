@@ -67,7 +67,9 @@ export function matchOptions(text: string, options: VibeOption[]): number[] {
   options.forEach((o, i) => {
     const tokens = words(o.label)
       .map((w) => SYN[w] ?? w)
-      .filter((w) => w.length >= 3 || w === "ai" || w === "smm");
+      .filter((w) => w.length >= 3 || w === "ai" || w === "smm")
+      // «красота» — это отдельная сфера «Красота», а не «Медицина и красота».
+      .filter((w, _, all) => !(w === "красота" && all[0] === "медицина"));
     if (tokens.some((t) => heardStems.has(stem(t)))) out.push(i);
   });
   return out;
