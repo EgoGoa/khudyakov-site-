@@ -78,6 +78,7 @@ cp "$SRC/scripts/static-public/lead.php" public/lead.php
 cp "$SRC/scripts/static-public/voice.php" public/voice.php
 cp "$SRC/scripts/static-public/tts.php" public/tts.php
 cp "$SRC/scripts/static-public/ask.php" public/ask.php
+cp "$SRC/scripts/static-public/lang.php" public/lang.php
 cp "$SRC/scripts/static-public/.htaccess" public/.htaccess
 
 npm run build

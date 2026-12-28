@@ -11809,17 +11809,15 @@ body:has(nav.header-glass) .cookie-bar { visibility: hidden; }
     font-size: 12px;
   }
   .cookie-bar button { min-height: 36px; padding: 0 12px; }
+  /* Открыли по ссылке на шаге брифа — выше кнопок «Назад/Дальше». */
+  body:has(.hb-nav) .cookie-bar { bottom: calc(148 * var(--s)); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   .cookie-bar { flex-direction: column; align-items: stretch; gap: 8px; }
-  body:has(.hb-nav) .cookie-bar { bottom: calc(148 * var(--s)); }
 }
 /* Шаги брифа: окно закрыло бы варианты ответа, поэтому само оно там не
-   появляется — только по ссылке «Настройки cookie». На широком экране
-   справа от острова место есть, там оно остаётся. */
-@media (max-width: 1279px) {
-  body:has(.hb-nav) .cookie-bar:not([data-asked]) { display: none; }
-}
+   появляется ни на одном размере — только по ссылке «Настройки cookie». */
+body:has(.hb-nav) .cookie-bar:not([data-asked]) { display: none; }
 /* Последняя строка подвала («Политика», «Настройки cookie») докручивается
    выше нижнего острова с затемнением, а пока окно открыто — и выше окна. */
 #footer { padding-bottom: calc(12rem + env(safe-area-inset-bottom)); }

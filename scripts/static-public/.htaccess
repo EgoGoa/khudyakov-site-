@@ -12,6 +12,17 @@ RewriteCond %{HTTP_HOST} ^(www\.)?hdkv-ai\.ru$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ https://hud-service.ru/$1 [R=301,L]
 
+# Язык главной по стране (lang.php): из СНГ и с русским браузером — русская,
+# из остальных стран — английская. Только «/» и «/content/»: корень давно отдавал 301, и браузеры,
+# которые его запомнили, приходят сразу на /content/. Мимо идут роботы (им обе
+# версии показывает hreflang), переходы внутри сайта и те, кто сам выбрал RU.
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteCond %{HTTP_USER_AGENT} .
+RewriteCond %{HTTP_USER_AGENT} !((?<!cu)bot|crawl|spider|slurp|yandex\.com/bots|mediapartners|google-|googleother|lighthouse|facebookexternalhit|meta-external|whatsapp|telegram|viber|skypeuri|vkshare|preview|embed|curl|wget|python|monitor|uptime) [NC]
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)NEXT_LOCALE=ru(;|$)
+RewriteCond %{HTTP_HOST}@@%{HTTP_REFERER} !^([^@]+)@@https?://\1(/|$) [NC]
+RewriteRule ^(content/)?$ /lang.php [L]
+
 # Корень сразу ведёт на «Создание контента» серверным 301. В статичной
 # версии redirect() из page.tsx срабатывает только в браузере, а робот
 # видел на главной пустую страницу-ошибку.
@@ -27,6 +38,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_headers.c>
   <FilesMatch "\.(html|txt|json)$">
     Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Выбор RU/EN в шапке пишет скрипт, а такие cookie Safari стирает через
+  # 7 дней. Сервер повторяет её от себя — выбор держится год.
+  <FilesMatch "\.html$">
+    Header append Set-Cookie "NEXT_LOCALE=ru; Path=/; Max-Age=31536000; SameSite=Lax" "expr=%{HTTP_COOKIE} =~ /(^|;\s*)NEXT_LOCALE=ru(;|$)/"
+    Header append Set-Cookie "NEXT_LOCALE=en; Path=/; Max-Age=31536000; SameSite=Lax" "expr=%{HTTP_COOKIE} =~ /(^|;\s*)NEXT_LOCALE=en(;|$)/"
   </FilesMatch>
 </IfModule>
 

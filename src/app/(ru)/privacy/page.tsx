@@ -30,6 +30,7 @@ const SECTIONS: { title: string; body: string[] }[] = [
       "Метрика также собирает сведения о действиях на сайте: клики, прокрутку, переходы по ссылкам и нажатия кнопок. Вебвизор записывает эти действия, чтобы их можно было просмотреть. Содержимое полей форм в Вебвизор не записывается.",
       "Когда Пользователь открывает форму или отправляет заявку, в Метрику передаётся только сам факт, вид формы, раздел и язык сайта. Имя, контакты и текст сообщения в этих событиях не передаются.",
       "Кроме Метрики, сайт хранит в браузере Пользователя технические данные: решение о cookie, выбранный язык, настройки, черновик брифа и контакт, указанный при подборе решения, чтобы не вводить их заново.",
+      "Когда Пользователь заходит на главную страницу, сервер сайта учитывает язык браузера и страну, которую определяет по IP-адресу, и открывает русскую или английскую версию. Для определения страны используется база DB-IP.com, которая находится на самом сервере: IP-адрес никому не передаётся и для этой цели не сохраняется. Язык можно сменить в меню сайта, сайт запомнит выбор.",
       "Решение можно изменить в любой момент: ссылка «Настройки cookie» находится внизу страницы. После отказа Метрика отключается, а её файлы cookie на сайте удаляются. Cookie и данные сайта можно также удалить или запретить в настройках браузера, сайт продолжит работать. От сбора статистики можно отказаться и с помощью Блокировщика Яндекс Метрики — официального дополнения для браузера.",
     ],
   },
@@ -69,8 +70,20 @@ const SECTIONS: { title: string; body: string[] }[] = [
   },
 ];
 
-/** Номера в тексте — ссылками на звонок. */
-function withPhones(text: string) {
+/** Номера — ссылками на звонок, DB-IP.com — ссылкой на источник (условие лицензии базы). */
+function withLinks(text: string) {
+  if (text.includes("DB-IP.com")) {
+    const [before, after] = tr(text).split("DB-IP.com");
+    return (
+      <>
+        {before}
+        <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" className="whitespace-nowrap underline underline-offset-4">
+          DB-IP.com
+        </a>
+        {after}
+      </>
+    );
+  }
   if (!text.includes("+7 992")) return text;
   return tr(text)
     .split(/(\+\d[\d -]+\d)/)
@@ -92,7 +105,7 @@ export default function PrivacyPage() {
         <h1 className="font-display text-[clamp(1.25rem,5.85vw,1.688rem)] uppercase tracking-tight text-paper sm:text-[2.025rem]">
           Политика обработки персональных данных
         </h1>
-        <p className="mt-4 text-sm text-paper/50">Действует с 27 декабря 2026 года</p>
+        <p className="mt-4 text-sm text-paper/50">Действует с 28 декабря 2026 года</p>
 
         <div className="mt-12 space-y-10">
           {SECTIONS.map((s) => (
@@ -100,7 +113,7 @@ export default function PrivacyPage() {
               <h2 className="font-display text-lg uppercase tracking-tight text-glow">{s.title}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-paper/70">
                 {s.body.map((p) => (
-                  <p key={p}>{withPhones(p)}</p>
+                  <p key={p}>{withLinks(p)}</p>
                 ))}
               </div>
             </div>
