@@ -84,7 +84,7 @@ const BLOCKS: Record<ServiceKey, BlockCard[]> = {
     { id: "why", num: "03", title: "Именно мы", keyword: "мы", subtitle: "Команда художников вместо большого сервиса", role: "why", image: "/images/blocks/stock-crew.jpg" },
     { id: "services", num: "04", title: "Сильные в этом", keyword: "этом", subtitle: "Что входит в работу и чем она отличается", role: "offer", image: "/images/blocks/stock-lights.jpg" },
     { id: "process", num: "05", title: "PRO хронология", keyword: "хронология", subtitle: "Путь от брифа до готового ролика по шагам", role: "process", image: "/images/blocks/stock-briefing.jpg" },
-    { id: "contact", num: "06", title: "Персональные условия", keyword: "условия", subtitle: "Смета под задачу и ответ в течение дня", role: "close", image: "/images/blocks/stock-papers.jpg" },
+    { id: "contact", num: "06", title: "Персональные условия", keyword: "условия", subtitle: "Смета под задачу и ответ в течение рабочего дня", role: "close", image: "/images/blocks/stock-papers.jpg" },
   ],
   ai: [
     { id: "pitch", num: "01", title: "AI-решения быстрее рынка", keyword: "AI-решения", subtitle: "Инструменты в продакшн, а не презентация про нейросети", role: "intro", image: "/images/blocks/ai-neon-desk.jpg" },
@@ -94,7 +94,7 @@ const BLOCKS: Record<ServiceKey, BlockCard[]> = {
     { id: "offer", num: "05", title: "Лучшие в AI", keyword: "AI", subtitle: "Одиннадцать инструментов и что каждый из них делает", role: "offer", image: "/images/blocks/ai-keyboard-neon.jpg" },
     { id: "guarantees", num: "06", title: "Условия и гарантии", keyword: "гарантии", subtitle: "Что фиксируем в договоре до старта", role: "guarantees", image: "/images/blocks/ai-server-green.jpg" },
     { id: "process", num: "07", title: "Как проходит внедрение", keyword: "внедрение", subtitle: "От пилота на одной задаче до работы в контуре", role: "process", image: "/images/stock/holo-keyboard.webp" },
-    { id: "close", num: "08", title: "Персональные условия", keyword: "условия", subtitle: "Расчёт под ваш объём и ответ в течение дня", role: "close", image: "/images/stock/robot-hand-chip.webp" },
+    { id: "close", num: "08", title: "Персональные условия", keyword: "условия", subtitle: "Расчёт под ваш объём и ответ в течение рабочего дня", role: "close", image: "/images/stock/robot-hand-chip.webp" },
   ],
   sites: [
     { id: "pitch", num: "01", title: "Сайты на AI — дни, не месяцы", keyword: "AI", subtitle: "Срок и цена вместо трёхмесячной разработки", role: "intro", image: "/images/stock/hologram-laptop.webp" },
@@ -102,7 +102,7 @@ const BLOCKS: Record<ServiceKey, BlockCard[]> = {
     { id: "offer", num: "03", title: "Что мы делаем", keyword: "делаем", subtitle: "Лендинг, визитка, сайт под ключ, редизайн", role: "offer", image: "/images/stock/desk-aerial.webp" },
     { id: "process", num: "04", title: "Как проходит работа", keyword: "работа", subtitle: "Этапы от брифа до передачи доступов", role: "process", image: "/images/stock/planner-desk.webp" },
     { id: "guarantees", num: "05", title: "Почему мы", keyword: "мы", subtitle: "Что берём на себя и что фиксируем", role: "guarantees", image: "/images/stock/platform-speed.webp" },
-    { id: "close", num: "06", title: "Персональные условия", keyword: "условия", subtitle: "Смета под задачу и ответ в течение дня", role: "close", image: "/images/stock/man-laptop-dark.webp" },
+    { id: "close", num: "06", title: "Персональные условия", keyword: "условия", subtitle: "Смета под задачу и ответ в течение рабочего дня", role: "close", image: "/images/stock/man-laptop-dark.webp" },
   ],
   smm: [
     { id: "pitch", num: "01", title: "SMM силами продакшена", keyword: "продакшена", subtitle: "Контент снимает та же команда, что снимает рекламу", role: "intro", image: "/images/stock/smm-collage-phone.webp" },

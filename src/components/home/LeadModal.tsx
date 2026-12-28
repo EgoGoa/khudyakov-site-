@@ -272,7 +272,7 @@ export default function LeadModal({
               Как удобнее обсудить проект?
             </h3>
             <p className="mt-3 text-sm text-paper/60">
-              Выберите вариант — ответим в течение одного рабочего дня.
+              Выберите вариант — ответим в течение рабочего дня.
             </p>
             <div className="mx-auto mt-8 flex w-full max-w-[calc(260*var(--s))] flex-col gap-3">
               <Link href={briefHref} data-lead-direct onClick={close} className="lead-choice-btn lead-choice-call">
@@ -383,7 +383,7 @@ export default function LeadModal({
               Спасибо, {name || "мы получили заявку"}!
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-paper/60">
-              Ответим в течение одного рабочего дня на указанный контакт.
+              Ответим в течение рабочего дня на указанный контакт.
             </p>
             <p className="mt-2 text-sm leading-relaxed text-paper/75">{AFTER_SEND}</p>
             <button

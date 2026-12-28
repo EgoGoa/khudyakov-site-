@@ -601,7 +601,7 @@ function Gift({ state }: { state: CabinetState }) {
 function TeamChat({ state }: { state: CabinetState }) {
   const [text, setText] = useState("");
   const [msgs, setMsgs] = useState<{ me: boolean; t: string }[]>([
-    { me: false, t: `${state.name ? `${state.name}, я` : "Я"} на связи — пиши сюда, отвечу в течение дня.` },
+    { me: false, t: `${state.name ? `${state.name}, я` : "Я"} на связи — пиши сюда, отвечу в течение рабочего дня.` },
   ]);
   const send = async () => {
     const t = text.trim();
@@ -610,7 +610,7 @@ function TeamChat({ state }: { state: CabinetState }) {
     setMsgs((m) => [...m, { me: true, t }]);
     try {
       await sendToTeam(t);
-      setMsgs((m) => [...m, { me: false, t: "Получил ✓ Отвечу в течение дня." }]);
+      setMsgs((m) => [...m, { me: false, t: "Получил ✓ Отвечу в течение рабочего дня." }]);
     } catch {
       setMsgs((m) => [...m, { me: false, t: "Не отправилось — напиши в Telegram, там отвечу сразу." }]);
     }

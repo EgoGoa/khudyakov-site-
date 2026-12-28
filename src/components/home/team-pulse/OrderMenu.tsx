@@ -181,7 +181,7 @@ export default function OrderMenu({
           {view === "done" && (
             <p className="font-display text-[calc(13*var(--s))] uppercase leading-snug tracking-tight text-white">
               {kind === "call"
-                ? `Готово! ${data.member.name} перезвонит вам в ближайшее время.`
+                ? `Готово! ${data.member.name} перезвонит вам в течение рабочего дня.`
                 : "Готово! Мы свяжемся и подтвердим время креатив-сессии."}
             </p>
           )}

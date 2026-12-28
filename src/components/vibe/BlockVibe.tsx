@@ -355,7 +355,7 @@ export default function BlockVibe({
                 <h3 className="block-vibe__title">
                   Куда прислать <Accent text="*разбор*?" />
                 </h3>
-                <p className="block-vibe__hint">Блок соберётся сразу, продюсер напишет в течение часа</p>
+                <p className="block-vibe__hint">Блок соберётся сразу, продюсер напишет в течение рабочего дня</p>
                 <div className="mt-4 flex flex-col gap-2">
                   <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Как к тебе обращаться" autoComplete="name" className="vibe-mode__field block-vibe__field" />
                   <input value={contact} onChange={(e) => setContact(e.target.value)} placeholder="Telegram или телефон" autoComplete="tel" className="vibe-mode__field block-vibe__field" />
@@ -385,7 +385,7 @@ export default function BlockVibe({
                   {sent === "fail"
                     ? "Бриф не ушёл — напиши в Telegram, продюсер ответит сразу."
                     : sent === "ok"
-                    ? "Продюсер получил бриф — напишет в течение часа."
+                    ? "Продюсер получил бриф — напишет в течение рабочего дня."
                     : "Он уже на странице. Обсудим детали?"}
                 </p>
                 {/* Что учли — бриф, который получил продюсер. */}

@@ -164,7 +164,7 @@ export default function TeamConsultModal({
               Спасибо, {name || "мы получили сообщение"}!
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-paper/60">
-              {member.name} ответит в течение одного рабочего дня на указанный контакт.
+              {member.name} ответит в течение рабочего дня на указанный контакт.
             </p>
             <button
               type="button"

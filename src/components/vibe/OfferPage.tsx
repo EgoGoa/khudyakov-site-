@@ -282,7 +282,7 @@ function Offer({ answers, contact, onContact }: { answers: VibeAnswers; contact:
         <h2 className="offer-h2 mt-8">
           Запускаем <span className="offer-kw">твой проект?</span>
         </h2>
-        <p className="offer-lead mt-4 max-w-[calc(560*var(--s))]">Выбери план — продюсер свяжется в течение часа и уточнит детали.</p>
+        <p className="offer-lead mt-4 max-w-[calc(560*var(--s))]">Выбери план — продюсер свяжется в течение рабочего дня и уточнит детали.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2.5">
           <button type="button" onClick={() => setOrderTier(offer.tier)} className="vibe-mode__cta">
             Заказать «{offer.tier.name}»
@@ -377,7 +377,7 @@ function OrderSheet({
         {state === "done" ? (
           <>
             <h2 className="vibe-mode__title vibe-mode__title--q mt-6">Заявка принята</h2>
-            <p className="vibe-mode__lead mt-3">План «{tier.name}». Продюсер свяжется в течение часа.</p>
+            <p className="vibe-mode__lead mt-3">План «{tier.name}». Продюсер свяжется в течение рабочего дня.</p>
             <button type="button" onClick={onClose} className="vibe-mode__cta mt-8">
               Вернуться к лендингу
             </button>

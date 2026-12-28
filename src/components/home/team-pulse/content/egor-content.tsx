@@ -43,7 +43,7 @@ export const EGOR_CONTENT: TeamPulseData = {
         </>
       ),
       chip: "связь",
-      chipWord: "^в течение дня^",
+      chipWord: "^в течение рабочего дня^",
       chipText: "Telegram, созвон или почта — как тебе удобнее.",
       scene: "contentContact",
     },

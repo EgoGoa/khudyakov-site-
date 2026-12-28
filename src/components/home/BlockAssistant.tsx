@@ -248,7 +248,7 @@ export default function BlockAssistant({ context }: { context: string }) {
             <>
               <h3 className="font-display text-xl uppercase tracking-tight text-paper">Вопрос отправлен</h3>
               <p className="mt-2 text-sm leading-relaxed text-paper/60">
-                Ответим в течение одного рабочего дня на указанный контакт.
+                Ответим в течение рабочего дня на указанный контакт.
               </p>
             </>
           )}

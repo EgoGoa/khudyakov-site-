@@ -11744,3 +11744,88 @@ html[data-quick] .hero-split [style*="clip-path"] { clip-path: none !important; 
   .case-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   .case-cta { flex-direction: row; align-items: center; justify-content: space-between; }
 }
+
+/* ── Окно согласия на cookie (CookieConsent) ─────────────────────────────
+   Телефон и планшет: полоса над нижним островом, в брифе — над кнопками
+   «Назад/Дальше». Компьютер: справа от острова, ниже цифр первого экрана.
+   До конца заставки и при открытом меню окна нет. */
+.cookie-bar {
+  position: fixed;
+  z-index: 59;
+  left: 12px;
+  right: 12px;
+  bottom: calc(calc(88 * var(--s)) + env(safe-area-inset-bottom));
+  max-width: 34rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: var(--flat-card-border);
+  border-radius: 16px;
+  background: var(--flat-card-bg);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.cookie-bar a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.cookie-bar > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex-shrink: 0; }
+.cookie-bar button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #fff;
+  color: #0b0b10;
+  font-weight: 700;
+}
+.cookie-bar button:hover { background: #e4e4ea; }
+.cookie-bar :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+body:has(.hb-nav) .cookie-bar { bottom: calc(calc(148 * var(--s)) + env(safe-area-inset-bottom)); }
+html:is(:not([data-boot]), [data-boot="0"], [data-boot="1"], [data-boot="2"], [data-boot="3"], [data-boot="4"], [data-boot="5"]) .cookie-bar,
+html[data-welcome-open] .cookie-bar,
+body:has(nav.header-glass) .cookie-bar { visibility: hidden; }
+@media (min-width: 640px) {
+  .cookie-bar { flex-direction: row; align-items: center; }
+}
+/* Телефон боком: ниже и шире, чтобы не достать до кнопки первого экрана. */
+@media (max-width: 1023px) and (max-height: 480px) {
+  .cookie-bar { max-width: 42rem; padding: 6px 10px 6px 14px; font-size: 12px; }
+}
+/* Невысокий телефон: внизу первого экрана главная кнопка, поэтому окно
+   встаёт под шапку, поверх слогана. */
+@media (max-width: 639px) and (max-height: 760px) {
+  body:has(.hero-cta) .cookie-bar { top: calc(62 * var(--s)); bottom: auto; }
+  body:has(.hero-cta):has(.cookie-bar) .scroll-top-btn { visibility: hidden; }
+}
+@media (min-width: 1024px) {
+  .cookie-bar,
+  body:has(.hb-nav) .cookie-bar {
+    left: auto;
+    right: 24px;
+    bottom: 16px;
+    width: min(32rem, calc(50vw - calc(156 * var(--s)) - 40px));
+    margin: 0;
+    padding: 8px 10px 8px 14px;
+    font-size: 12px;
+  }
+  .cookie-bar button { min-height: 36px; padding: 0 12px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .cookie-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+  body:has(.hb-nav) .cookie-bar { bottom: calc(148 * var(--s)); }
+}
+/* Шаги брифа: окно закрыло бы варианты ответа, поэтому само оно там не
+   появляется — только по ссылке «Настройки cookie». На широком экране
+   справа от острова место есть, там оно остаётся. */
+@media (max-width: 1279px) {
+  body:has(.hb-nav) .cookie-bar:not([data-asked]) { display: none; }
+}
+/* Последняя строка подвала («Политика», «Настройки cookie») докручивается
+   выше нижнего острова с затемнением, а пока окно открыто — и выше окна. */
+#footer { padding-bottom: calc(12rem + env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) {
+  body:has(.cookie-bar) #footer { padding-bottom: calc(calc(88 * var(--s)) + 150px + env(safe-area-inset-bottom)); }
+}
+@media (min-width: 1024px) {
+  #footer { padding-bottom: calc(112 * var(--s)); }
+}

@@ -120,7 +120,7 @@ export default function Contact() {
           </h2>
           <p className="mt-4 max-w-2xl text-sm text-paper/60 sm:text-base">
             Начнём с бесплатной консультации, сметы и подготовки концепций.
-            Ответим в течение одного рабочего дня.
+            Ответим в течение рабочего дня.
           </p>
         </Reveal>
 

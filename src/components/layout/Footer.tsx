@@ -1,4 +1,7 @@
+"use client";
+
 import { Link } from "@/i18n/navigation";
+import { askConsent } from "@/lib/consent";
 import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import Container from "@/components/ui/Container";
@@ -153,10 +156,18 @@ export default function Footer({ decor }: { decor?: ReactNode } = {}) {
         </p>
       </Container>
 
-      <Container className="border-t border-paper/10 py-6">
+      <Container className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-paper/10 py-6">
         <p className="font-display text-xs text-paper/30">
           © {year} HUD.SERVICE. Все права защищены.
         </p>
+        <div className="flex flex-wrap gap-x-6 text-xs text-paper/60">
+          <Link href="/privacy" className="py-2 underline underline-offset-4 transition-colors hover:text-paper">
+            Политика
+          </Link>
+          <button type="button" onClick={askConsent} className="py-2 underline underline-offset-4 transition-colors hover:text-paper">
+            Настройки cookie
+          </button>
+        </div>
       </Container>
       </div>
     </footer>

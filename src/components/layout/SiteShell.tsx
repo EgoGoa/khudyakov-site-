@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Unbounded, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import CookieConsent from "@/components/layout/CookieConsent";
 import YandexMetrika from "@/components/layout/YandexMetrika";
 import Header from "@/components/layout/Header";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -277,6 +278,7 @@ export default async function SiteShell({
               <SiteSearch />
               <InstallApp />
               <GlobalLead />
+              <CookieConsent />
               <NavPilot />
               <SkipIntro />
               {/* Лишние стрелки вверх-вниз у края на телефоне убраны (Егор, 2026-10-03). */}

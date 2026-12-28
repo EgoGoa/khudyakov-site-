@@ -3,10 +3,12 @@
 import Script from "next/script";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { clearYm, getConsent, useConsent } from "@/lib/consent";
 import { pageParams, trackGoal, trackPage } from "@/lib/ym";
 
 const YM_ID = process.env.NEXT_PUBLIC_YM_ID;
 
+// Счётчик загружается только после согласия (lib/consent, CookieConsent).
 // Яндекс Метрика (открывается без VPN у российской аудитории): визиты,
 // Вебвизор, карта кликов и скроллинга. Цели, которые не привязаны к одному
 // месту в коде, ловятся здесь общим слушателем — так новая форма или кнопка
@@ -50,6 +52,22 @@ let lastUrl: string | null = null;
 
 export default function YandexMetrika() {
   const pathname = usePathname();
+  const allowed = useConsent() === "yes";
+
+  // Согласия нет — убираем cookie Метрики, оставшиеся от прошлых посещений или
+  // дописанные счётчиком в момент отказа. Отказались в соседней вкладке —
+  // останавливаем счётчик и здесь, без перезагрузки, чтобы не стереть начатую
+  // форму. Смотрим getConsent, а не allowed: при первой отрисовке allowed
+  // всегда false, и согласившийся терял бы cookie на каждой странице.
+  useEffect(() => {
+    if (!YM_ID || getConsent() === "yes") return;
+    const w = window as unknown as Record<string, unknown> & { ym?: (id: number, method: string) => void };
+    if (w.ym) {
+      w[`disableYaCounter${YM_ID}`] = true;
+      w.ym(Number(YM_ID), "destruct");
+    }
+    clearYm();
+  }, [allowed]);
 
   // Внутри сайта страницы сменяются без перезагрузки, поэтому о каждой
   // следующей сообщаем сами. Небольшая пауза — чтобы успел смениться заголовок.
@@ -64,7 +82,7 @@ export default function YandexMetrika() {
   // Дошли до цен: один раз за страницу. Раз в секунду, а не на прокрутку:
   // главы на компьютере листаются без неё.
   useEffect(() => {
-    if (!YM_ID || priceSeen.has(pathname)) return;
+    if (!YM_ID || !allowed || priceSeen.has(pathname)) return;
     const timer = setInterval(() => {
       if (document.hidden || !Array.from(document.querySelectorAll(PRICE)).some(priceOnScreen)) return;
       clearInterval(timer);
@@ -72,7 +90,7 @@ export default function YandexMetrika() {
       trackGoal("price_view", pageParams());
     }, 1000);
     return () => clearInterval(timer);
-  }, [pathname]);
+  }, [pathname, allowed]);
 
   useEffect(() => {
     if (!YM_ID) return;
@@ -117,9 +135,8 @@ export default function YandexMetrika() {
     };
   }, []);
 
-  if (!YM_ID) return null;
+  if (!YM_ID || !allowed) return null;
   return (
-    <>
       <Script id="ym-init" strategy="afterInteractive">{`
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
 m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return}}
@@ -127,12 +144,5 @@ k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNo
 (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
 ym(${Number(YM_ID)},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true,ecommerce:false});
 `}</Script>
-      <noscript>
-        <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`https://mc.yandex.ru/watch/${Number(YM_ID)}`} style={{ position: "absolute", left: "-9999px" }} alt="" />
-        </div>
-      </noscript>
-    </>
   );
 }

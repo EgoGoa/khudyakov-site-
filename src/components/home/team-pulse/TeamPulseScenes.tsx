@@ -1982,7 +1982,7 @@ function ChatShootTone({ chosen }: { chosen?: number }) {
 function ChatBrief({ answers, done, who }: { answers: string[]; done: boolean; who: string }) {
   return (
     <Stage>
-      <Head title={done ? `Заявка ^у ${who}^` : "*Бриф* ^собран^"} sub={done ? "Напишу ^в течение дня^ — можно продолжить в мессенджере" : "Выбирай: ^полный бриф^ или *сразу заказ*"} />
+      <Head title={done ? `Заявка ^у ${who}^` : "*Бриф* ^собран^"} sub={done ? "Напишу ^в течение рабочего дня^ — можно продолжить в мессенджере" : "Выбирай: ^полный бриф^ или *сразу заказ*"} />
       <Body>
         <div className="absolute left-[calc(50*var(--s))] top-[calc(6*var(--s))] w-[calc(380*var(--s))] rounded-[calc(20*var(--s))] bg-white/[0.05] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,.14),0_30px_60px_rgba(0,0,0,.45)]">
           <div className="flex flex-col gap-2.5">

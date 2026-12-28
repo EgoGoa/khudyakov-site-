@@ -127,7 +127,7 @@ export default function HotelVideoBriefForm() {
           </h1>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-white">
             Мы получили бриф на {BRIEF_EMAIL} и{" "}
-            <span className="font-medium text-orange">свяжемся в течение одного рабочего дня</span>.
+            <span className="font-medium text-orange">свяжемся в течение рабочего дня</span>.
           </p>
           <Link href="/" className="btn-neon btn-warm btn-3d mt-8 inline-block !py-3.5 !px-7">
             На главную
